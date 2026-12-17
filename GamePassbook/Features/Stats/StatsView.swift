@@ -25,6 +25,10 @@ struct StatsView: View {
         ScrollView {
             VStack(spacing: 16) {
                 summaryGrid(stats)
+                SpendingChart(monthly: stats.monthly, yearly: stats.yearly)
+                if !stats.genres.isEmpty {
+                    GenreChart(slices: stats.genres)
+                }
             }
             .padding()
         }

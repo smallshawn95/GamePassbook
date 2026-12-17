@@ -61,4 +61,19 @@ final class ScreenshotTests: XCTestCase {
         Thread.sleep(forTimeInterval: 2)
         snap(app, "purchase-form")
     }
+
+    @MainActor
+    func testStats() {
+        let app = launch()
+        let statsTab = app.tabBars.buttons.element(boundBy: 1)
+        XCTAssertTrue(statsTab.waitForExistence(timeout: 10))
+        statsTab.tap()
+        snap(app, "stats-top")
+
+        app.swipeUp()
+        snap(app, "stats-middle")
+
+        app.swipeUp()
+        snap(app, "stats-bottom")
+    }
 }
