@@ -20,6 +20,7 @@
 		261C1C3C273B1DAA1AF634E5 /* MockLeaderboardService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75DBB66CCA2F7E2453CB8F07 /* MockLeaderboardService.swift */; };
 		26AA57B646B392651228BD36 /* LeaderboardGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 662224EA7843A6E2C4572602 /* LeaderboardGroup.swift */; };
 		26E839E1ACAB5B30324E7DDB /* SteamDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB0C3550ED23A4E1549E01A0 /* SteamDTO.swift */; };
+		2D75D06DC13A7F22E2ED083A /* StatsCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 058C1009E6B307C2416A3424 /* StatsCalculator.swift */; };
 		349081938FF04404173608E4 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 145FE8DB8B7F17FAF03854A0 /* Localizable.xcstrings */; };
 		392C37C4CCF243F4B2553562 /* AddGameModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC667C651A151B484F2A1DAC /* AddGameModel.swift */; };
 		43AE78302A08C4BCE44AC89B /* Report.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5833E2A621CA318CE581B448 /* Report.swift */; };
@@ -96,6 +97,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		058C1009E6B307C2416A3424 /* StatsCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsCalculator.swift; sourceTree = "<group>"; };
 		08839D0137C192C7A9E21DC6 /* GamePassbookUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GamePassbookUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1161552AF85C3E596C6F29D5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		145FE8DB8B7F17FAF03854A0 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -353,6 +355,7 @@
 				B85D1E02950957F619CA7B6B /* LibrarySyncService.swift */,
 				204FAFB353791B81906DF626 /* ReportService.swift */,
 				4D9210AE14217ADE2132C131 /* ServiceError.swift */,
+				058C1009E6B307C2416A3424 /* StatsCalculator.swift */,
 				F8FC341AC1444ED32AD5FC10 /* SteamPlaytimeService.swift */,
 				64A350034C74E523E923AD0B /* SteamStoreService.swift */,
 			);
@@ -570,6 +573,7 @@
 				20452FA93D53361620D33AE3 /* ServiceError.swift in Sources */,
 				79DE110364EDBAF39BC912F9 /* SettingsView.swift in Sources */,
 				2403E7AC849708A72EEF50B5 /* StatCard.swift in Sources */,
+				2D75D06DC13A7F22E2ED083A /* StatsCalculator.swift in Sources */,
 				26E839E1ACAB5B30324E7DDB /* SteamDTO.swift in Sources */,
 				EB029AC19831D968DCB2C6C1 /* SteamPlaytime.swift in Sources */,
 				0E14599464E06D0D17EA45FF /* SteamPlaytimeService.swift in Sources */,
