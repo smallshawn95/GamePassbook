@@ -12,6 +12,7 @@ struct LibraryRepository {
         context.insert(game)
         try context.save()
         session?.recordSaved(game.record)
+        session?.scheduleStatsUpload(context: context)
     }
 
     /// 呼叫前先改好 game 的欄位
@@ -19,6 +20,7 @@ struct LibraryRepository {
         game.updatedAt = .now
         try context.save()
         session?.recordSaved(game.record)
+        session?.scheduleStatsUpload(context: context)
     }
 
     func delete(_ game: OwnedGame) throws {
@@ -26,5 +28,6 @@ struct LibraryRepository {
         context.delete(game)
         try context.save()
         session?.recordDeleted(id: id)
+        session?.scheduleStatsUpload(context: context)
     }
 }

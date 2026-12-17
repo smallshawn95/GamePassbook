@@ -19,14 +19,18 @@ final class SessionStore {
     private(set) var isSyncing = false
     /// 最近一次合併失敗（例如沒有網路），設定頁會顯示重試按鈕
     private(set) var lastSyncFailed = false
+    /// 是否在排行榜公開金額。預設不公開：花費屬於個人隱私，由使用者自己決定要不要公開
+    private(set) var showAmounts: Bool
 
     @ObservationIgnored private let auth: any AuthServicing
     @ObservationIgnored private let sync: any LibrarySyncing
     @ObservationIgnored private let leaderboard: any LeaderboardServicing
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let logger = Logger(subsystem: "com.example.gamepassbook", category: "Session")
+    @ObservationIgnored private var statsUploadTask: Task<Void, Never>?
 
     private static let guestKey = "session.guest"
+    private static let showAmountsKey = "leaderboard.showAmounts"
 
     init(
         auth: any AuthServicing,
@@ -38,6 +42,7 @@ final class SessionStore {
         self.sync = sync
         self.leaderboard = leaderboard
         self.defaults = defaults
+        showAmounts = defaults.bool(forKey: Self.showAmountsKey)
 
         if let user = auth.currentUser {
             state = .signedIn(user)
@@ -75,6 +80,7 @@ final class SessionStore {
     /// - Parameter keepLocalData: false 時清空這支手機上的收藏庫（雲端備份不受影響）
     func signOut(keepLocalData: Bool, context: ModelContext) throws {
         try auth.signOut()
+        statsUploadTask?.cancel()
         if !keepLocalData {
             try deleteLocalLibrary(context: context)
         }
@@ -92,8 +98,11 @@ final class SessionStore {
         try await sync.deleteAll(uid: uid)
         try await leaderboard.removeProfile(uid: uid)
         try await auth.deleteAccount()
+        statsUploadTask?.cancel()
         try deleteLocalLibrary(context: context)
         defaults.removeObject(forKey: Self.guestKey)
+        defaults.removeObject(forKey: Self.showAmountsKey)
+        showAmounts = false
         state = .signedOut
         logger.info("帳號已刪除")
     }
@@ -122,6 +131,7 @@ final class SessionStore {
             lastSyncFailed = true
             logger.error("收藏庫合併失敗：\(error.localizedDescription, privacy: .public)")
         }
+        uploadProfileNow(context: context)
     }
 
     private func apply(_ plan: LibraryMerge.Plan, to games: [OwnedGame], context: ModelContext) throws {
@@ -140,6 +150,50 @@ final class SessionStore {
             }
         }
         try context.save()
+    }
+
+    // MARK: - 排行榜資料
+
+    func setShowAmounts(_ value: Bool, context: ModelContext) {
+        showAmounts = value
+        defaults.set(value, forKey: Self.showAmountsKey)
+        uploadProfileNow(context: context)
+    }
+
+    func updateDisplayName(_ raw: String, context: ModelContext) async throws {
+        let name = try NicknameValidator.validate(raw).get()
+        try await auth.updateDisplayName(name)
+        if case .signedIn(var user) = state {
+            user.displayName = name
+            state = .signedIn(user)
+        }
+        uploadProfileNow(context: context)
+    }
+
+    /// 收藏庫變動後呼叫。延遲 3 秒再上傳，連續修改時只會上傳最後一次。
+    func scheduleStatsUpload(context: ModelContext) {
+        guard user != nil else { return }
+        statsUploadTask?.cancel()
+        statsUploadTask = Task {
+            try? await Task.sleep(for: .seconds(3))
+            guard !Task.isCancelled else { return }
+            uploadProfileNow(context: context)
+        }
+    }
+
+    /// 計算目前的統計並上傳到 `users/{uid}`
+    func uploadProfileNow(context: ModelContext) {
+        guard let user else { return }
+        let records = (try? context.fetch(FetchDescriptor<OwnedGame>()))?.map(\.record) ?? []
+        let stats = StatsCalculator.compute(records).userStats
+        let leaderboard = leaderboard, logger = logger, showAmounts = showAmounts
+        Task {
+            do {
+                try await leaderboard.uploadProfile(uid: user.uid, displayName: user.displayName, showAmounts: showAmounts, stats: stats)
+            } catch {
+                logger.error("上傳排行榜資料失敗：\(error.localizedDescription, privacy: .public)")
+            }
+        }
     }
 
     // MARK: - 收藏庫變動時上傳

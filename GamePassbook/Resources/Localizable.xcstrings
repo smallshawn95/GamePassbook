@@ -1820,6 +1820,57 @@
         }
       }
     },
+    "nickname.error.invalidCharacters" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicknames can’t contain line breaks."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暱稱不能換行。"
+          }
+        }
+      }
+    },
+    "nickname.error.tooLong" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicknames can be up to 20 characters."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暱稱最多 20 個字。"
+          }
+        }
+      }
+    },
+    "nickname.error.tooShort" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicknames need at least 2 characters."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暱稱至少要 2 個字。"
+          }
+        }
+      }
+    },
     "purchase.duplicate %lld" : {
       "extractionState" : "manual",
       "localizations" : {

@@ -23,7 +23,14 @@ actor MockLeaderboardService: LeaderboardServicing {
     }
 
     func uploadProfile(uid: String, displayName: String, showAmounts: Bool, stats: UserStats) async throws {
-        players[uid] = LeaderboardEntry(uid: uid, displayName: displayName, showAmounts: showAmounts, stats: stats)
+        // 和正式版一樣：不公開金額時連數字都不保存
+        var stored = stats
+        if !showAmounts {
+            stored.totalSpent = 0
+            stored.totalValue = 0
+            stored.totalSaved = 0
+        }
+        players[uid] = LeaderboardEntry(uid: uid, displayName: displayName, showAmounts: showAmounts, stats: stored)
     }
 
     func entries(metric: LeaderboardMetric, scope: LeaderboardScope) async throws -> [LeaderboardEntry] {
