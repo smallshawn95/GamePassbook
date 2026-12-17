@@ -33,8 +33,8 @@ struct FirebaseAIService: AIServicing {
     func parsePurchases(from sentence: String, today: Date) async throws -> [ParsedPurchase] {
         let model = ai.generativeModel(
             modelName: Self.modelName,
+            // Gemini 3 以後不支援 temperature 等取樣參數，只設定輸出格式
             generationConfig: GenerationConfig(
-                temperature: 0,
                 responseMIMEType: "application/json",
                 responseSchema: Self.purchaseSchema
             ),
@@ -52,7 +52,7 @@ struct FirebaseAIService: AIServicing {
     func analyzeSpending(_ summary: SpendingSummary, language: AIResponseLanguage) -> AsyncThrowingStream<String, Error> {
         let model = ai.generativeModel(
             modelName: Self.modelName,
-            generationConfig: GenerationConfig(temperature: 0.7, maxOutputTokens: 1024),
+            generationConfig: GenerationConfig(maxOutputTokens: 1024),
             systemInstruction: ModelContent(role: "system", parts: AIPrompts.analysisInstruction(language: language))
         )
         return AsyncThrowingStream { continuation in
