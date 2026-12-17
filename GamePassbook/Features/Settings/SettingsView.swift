@@ -6,6 +6,8 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
+                AccountSection()
+
                 Section("settings.section.about") {
                     LabeledContent("settings.version", value: Bundle.main.versionDescription)
                 }

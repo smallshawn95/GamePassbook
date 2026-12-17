@@ -90,6 +90,31 @@ final class ScreenshotTests: XCTestCase {
 
         apple.tap()
         XCTAssertTrue(app.buttons["library.add"].waitForExistence(timeout: 10))
-        snap(app, "login-done")
+
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        XCTAssertTrue(app.buttons["settings.signOut"].waitForExistence(timeout: 5))
+        snap(app, "settings-signed-in")
+
+        app.buttons["settings.signOut"].tap()
+        snap(app, "sign-out-dialog")
+    }
+
+    @MainActor
+    func testGuestSettings() {
+        let app = launch()
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        let signIn = app.buttons["settings.signIn"]
+        XCTAssertTrue(signIn.waitForExistence(timeout: 5))
+        snap(app, "settings-guest")
+
+        signIn.tap()
+        let apple = app.buttons["login.apple"]
+        XCTAssertTrue(apple.waitForExistence(timeout: 5))
+        snap(app, "login-sheet")
+
+        // 訪客登入後，設定頁改成顯示帳號
+        apple.tap()
+        XCTAssertTrue(app.buttons["settings.signOut"].waitForExistence(timeout: 10))
+        snap(app, "settings-after-guest-sign-in")
     }
 }

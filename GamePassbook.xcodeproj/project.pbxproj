@@ -21,6 +21,7 @@
 		26AA57B646B392651228BD36 /* LeaderboardGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 662224EA7843A6E2C4572602 /* LeaderboardGroup.swift */; };
 		26E839E1ACAB5B30324E7DDB /* SteamDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB0C3550ED23A4E1549E01A0 /* SteamDTO.swift */; };
 		2D75D06DC13A7F22E2ED083A /* StatsCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 058C1009E6B307C2416A3424 /* StatsCalculator.swift */; };
+		325355DD8CA0974D672E066F /* AccountSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1986ED82AC255424FDC90276 /* AccountSection.swift */; };
 		34253338E3F9E08148CE267E /* LibraryMerge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85A5F52B2D5394DB8C93CAAF /* LibraryMerge.swift */; };
 		349081938FF04404173608E4 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 145FE8DB8B7F17FAF03854A0 /* Localizable.xcstrings */; };
 		392C37C4CCF243F4B2553562 /* AddGameModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC667C651A151B484F2A1DAC /* AddGameModel.swift */; };
@@ -118,6 +119,7 @@
 		1161552AF85C3E596C6F29D5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		145FE8DB8B7F17FAF03854A0 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		1654E9253BD5E5345BD9E932 /* FirestoreGameCatalogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirestoreGameCatalogService.swift; sourceTree = "<group>"; };
+		1986ED82AC255424FDC90276 /* AccountSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountSection.swift; sourceTree = "<group>"; };
 		1A7E346C81F617B692CE791A /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		1F17DF1A0DC0FE2711695B93 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
 		204FAFB353791B81906DF626 /* ReportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportService.swift; sourceTree = "<group>"; };
@@ -284,6 +286,7 @@
 		4B5B841E4F847A611EB5E37C /* Settings */ = {
 			isa = PBXGroup;
 			children = (
+				1986ED82AC255424FDC90276 /* AccountSection.swift */,
 				1161552AF85C3E596C6F29D5 /* SettingsView.swift */,
 			);
 			path = Settings;
@@ -588,6 +591,7 @@
 			files = (
 				9492F7A38F0C9E254565ED70 /* AIModels.swift in Sources */,
 				1A9A5159C6DA7B56405FAE7C /* AIService.swift in Sources */,
+				325355DD8CA0974D672E066F /* AccountSection.swift in Sources */,
 				392C37C4CCF243F4B2553562 /* AddGameModel.swift in Sources */,
 				46E0569FA23604BB121667A8 /* AddGameView.swift in Sources */,
 				F980A4E8AF8D28E80C89F859 /* AppConfiguration.swift in Sources */,
