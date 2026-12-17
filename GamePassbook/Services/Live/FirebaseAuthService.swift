@@ -28,11 +28,14 @@ final class FirebaseAuthService: AuthServicing {
         let firebaseCredential = try await makeCredential(credential)
         let result = try await mapErrors { try await self.auth.signIn(with: firebaseCredential) }
 
-        // Apple 只有第一次授權時會給名字，要自己存成 Firebase 的 displayName
-        if case .apple(_, _, let fullName?, _) = credential, (result.user.displayName ?? "").isEmpty {
-            let name = PersonNameComponentsFormatter.localizedString(from: fullName, style: .default)
-            if !name.isEmpty {
-                try? await updateDisplayName(name)
+        // displayName 會當成排行榜暱稱公開給所有人看，所以新帳號不沿用 Google 帳號名稱或
+        // Apple 提供的姓名（可能是真實姓名），改用「玩家 1234」，使用者可以在設定頁修改。
+        // 更新失敗時（例如網路中斷）只記錄下來，不擋登入。
+        if result.additionalUserInfo?.isNewUser == true {
+            do {
+                try await updateDisplayName(NicknameValidator.defaultNickname())
+            } catch {
+                logger.error("Setting default nickname failed: \(error.localizedDescription, privacy: .public)")
             }
         }
         return Self.makeUser(auth.currentUser ?? result.user)

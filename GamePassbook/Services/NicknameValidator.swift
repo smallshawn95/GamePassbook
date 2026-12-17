@@ -18,6 +18,11 @@ enum NicknameValidator {
         }
     }
 
+    /// 新帳號的預設暱稱，例如「玩家 4821」。不用登入帳號上的姓名，因為排行榜是公開的。
+    static func defaultNickname(number: Int = Int.random(in: 1000...9999)) -> String {
+        String(localized: "auth.defaultDisplayName") + " " + String(number)
+    }
+
     /// 通過時回傳整理過（去掉前後空白）的暱稱
     static func validate(_ raw: String) -> Result<String, Problem> {
         let name = raw.trimmingCharacters(in: .whitespacesAndNewlines)

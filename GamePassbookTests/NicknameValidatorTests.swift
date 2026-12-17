@@ -27,4 +27,10 @@ struct NicknameValidatorTests {
     @Test func rejectsLineBreaksInside() {
         #expect(NicknameValidator.validate("Game\nPlayer") == .failure(.invalidCharacters))
     }
+
+    @Test func defaultNicknameIsValidAndHasNoPersonalName() {
+        let name = NicknameValidator.defaultNickname(number: 4821)
+        #expect(name.hasSuffix(" 4821"))
+        #expect(NicknameValidator.validate(name) == .success(name))
+    }
 }
