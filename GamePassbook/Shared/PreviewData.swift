@@ -36,3 +36,9 @@ extension SessionStore {
         )
     }
 }
+
+extension SteamStore {
+    static func preview() -> SteamStore {
+        SteamStore(playtime: MockSteamPlaytimeService(), links: MockSteamLinkService(suiteName: "preview.session"))
+    }
+}

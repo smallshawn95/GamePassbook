@@ -31,5 +31,6 @@ struct RootView: View {
     RootView()
         .environment(AppEnvironment.mock())
         .environment(SessionStore.preview())
+        .environment(SteamStore.preview())
         .modelContainer(PreviewData.container)
 }

@@ -6,6 +6,7 @@ import SwiftUI
 struct GamePassbookApp: App {
     @State private var environment: AppEnvironment
     @State private var session: SessionStore
+    @State private var steam: SteamStore
 
     init() {
         let environment = AppEnvironment.bootstrap()
@@ -16,6 +17,7 @@ struct GamePassbookApp: App {
             leaderboard: environment.leaderboard,
             steamLinks: environment.steamLinks
         ))
+        _steam = State(initialValue: SteamStore(playtime: environment.steamPlaytime, links: environment.steamLinks))
     }
 
     var body: some Scene {
@@ -23,6 +25,7 @@ struct GamePassbookApp: App {
             RootView()
                 .environment(environment)
                 .environment(session)
+                .environment(steam)
                 // Google 登入完成後從瀏覽器回到 App
                 .onOpenURL { url in
                     GIDSignIn.sharedInstance.handle(url)

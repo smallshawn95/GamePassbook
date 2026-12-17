@@ -13,6 +13,8 @@ struct SettingsView: View {
                     LeaderboardSettingsSection(user: user)
                 }
 
+                SteamSettingsSection()
+
                 Section("settings.section.about") {
                     LabeledContent("settings.version", value: Bundle.main.versionDescription)
                 }
@@ -56,4 +58,5 @@ private extension Bundle {
     SettingsView()
         .environment(AppEnvironment.mock())
         .environment(SessionStore.preview())
+        .environment(SteamStore.preview())
 }

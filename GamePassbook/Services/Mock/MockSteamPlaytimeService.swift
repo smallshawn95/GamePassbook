@@ -1,8 +1,10 @@
 import Foundation
 
 /// 示範模式的 Steam 遊玩時數：輸入任何 Steam ID 都回傳同一組遊戲和時數。
+/// 兩個特殊值用來示範錯誤畫面：`privateSteamID` 回報資料未公開，自訂名稱 `nobody` 回報找不到。
 struct MockSteamPlaytimeService: SteamPlaytimeServicing {
     static let mockSteamID = "76561198000000000"
+    static let privateSteamID = "76561198000000002"
 
     static let games: [SteamOwnedGame] = [
         SteamOwnedGame(appID: 1145360, name: "Hades", playtimeMinutes: 3_720, iconURL: nil),
@@ -19,11 +21,13 @@ struct MockSteamPlaytimeService: SteamPlaytimeServicing {
 
     func resolveVanity(_ vanity: String) async throws -> String {
         try await Task.sleep(for: .milliseconds(300))
+        if vanity.lowercased() == "nobody" { throw ServiceError.notFound }
         return Self.mockSteamID
     }
 
     func ownedGames(steamID: String) async throws -> [SteamOwnedGame] {
         try await Task.sleep(for: .milliseconds(600))
+        if steamID == Self.privateSteamID { throw ServiceError.steamProfilePrivate }
         return Self.games
     }
 }

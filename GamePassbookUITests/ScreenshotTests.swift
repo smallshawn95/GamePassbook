@@ -259,4 +259,62 @@ final class ScreenshotTests: XCTestCase {
         Thread.sleep(forTimeInterval: 1.5)
         snap(app, "leaderboard-public-amounts")
     }
+
+    @MainActor
+    func testSteamID() {
+        let app = launchSignedIn()
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        let steamRow = app.buttons["settings.steam"].firstMatch
+
+        /// 每個情境都重新開啟頁面，拿到空白的輸入欄位；送出用鍵盤的「前往」（輸入結尾的 \n）
+        func submit(_ text: String) {
+            XCTAssertTrue(steamRow.waitForExistence(timeout: 5))
+            steamRow.tap()
+            let field = app.textFields["steamID.field"].firstMatch
+            XCTAssertTrue(field.waitForExistence(timeout: 5))
+            field.tap()
+            field.typeText(text + "\n")
+        }
+
+        func goBack() {
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+        }
+
+        XCTAssertTrue(steamRow.waitForExistence(timeout: 5))
+        steamRow.tap()
+        XCTAssertTrue(app.textFields["steamID.field"].firstMatch.waitForExistence(timeout: 5))
+        snap(app, "steam-empty")
+        goBack()
+
+        // 資料未公開
+        submit("76561198000000002")
+        XCTAssertTrue(app.links.firstMatch.waitForExistence(timeout: 5))
+        snap(app, "steam-private")
+        goBack()
+
+        // 已被其他帳號使用 → 申訴
+        submit("https://steamcommunity.com/profiles/76561198000000001")
+        let appeal = app.buttons["steamID.appeal"].firstMatch
+        XCTAssertTrue(appeal.waitForExistence(timeout: 5))
+        snap(app, "steam-taken")
+        appeal.tap()
+        let message = app.textFields["appeal.message"].firstMatch
+        XCTAssertTrue(message.waitForExistence(timeout: 5))
+        message.tap()
+        message.typeText("This is my Steam account. I added GamePassbook to my profile summary.")
+        snap(app, "steam-appeal")
+        app.buttons["appeal.submit"].firstMatch.tap()
+        let ok = app.buttons["appeal.submitted.ok"].firstMatch
+        XCTAssertTrue(ok.waitForExistence(timeout: 5))
+        ok.tap()
+        goBack()
+
+        // 自訂網址 → 成功連結
+        submit("steamcommunity.com/id/gaben")
+        XCTAssertTrue(app.buttons["steamID.unlink"].firstMatch.waitForExistence(timeout: 8) || app.staticTexts["76561198000000000"].firstMatch.waitForExistence(timeout: 2))
+        snap(app, "steam-linked")
+        goBack()
+        XCTAssertTrue(app.buttons["settings.steamImport"].firstMatch.waitForExistence(timeout: 5))
+        snap(app, "steam-settings")
+    }
 }

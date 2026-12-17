@@ -23,5 +23,6 @@ struct MainTabView: View {
     MainTabView()
         .environment(AppEnvironment.mock())
         .environment(SessionStore.preview())
+        .environment(SteamStore.preview())
         .modelContainer(PreviewData.container)
 }
