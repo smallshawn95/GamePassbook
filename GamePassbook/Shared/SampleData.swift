@@ -31,12 +31,18 @@ enum SampleData {
     }
 
     #if DEBUG
-    /// 啟動參數 `-seedSampleData YES` 且收藏庫是空的時候，放入範例資料
+    /// 啟動參數 `-seedSampleData YES` 且收藏庫是空的時候，放入範例資料。
+    /// UI 測試（同時有 `-uiTestSession`）每次啟動都重設成範例資料，避免上一個測試新增的遊戲影響下一個測試。
     @MainActor
     static func seedIfRequested(into context: ModelContext) {
-        guard UserDefaults.standard.bool(forKey: "seedSampleData") else { return }
-        let count = (try? context.fetchCount(FetchDescriptor<OwnedGame>())) ?? 0
-        guard count == 0 else { return }
+        let defaults = UserDefaults.standard
+        guard defaults.bool(forKey: "seedSampleData") else { return }
+        if defaults.string(forKey: "uiTestSession") != nil {
+            try? context.delete(model: OwnedGame.self)
+        } else {
+            let count = (try? context.fetchCount(FetchDescriptor<OwnedGame>())) ?? 0
+            guard count == 0 else { return }
+        }
         for game in games() { context.insert(game) }
         try? context.save()
     }
