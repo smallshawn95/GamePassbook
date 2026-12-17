@@ -124,6 +124,15 @@ describe("GET /playtime", () => {
     expect(kv.ttls.get(`playtime:${STEAM_ID}`)).toBe(CACHE_TTL_SECONDS);
   });
 
+  it("still answers when the KV cache fails", async () => {
+    steamResponse = () => Response.json(ownedGames);
+    kv.failing = true;
+    const response = await get(`/playtime?steamid=${STEAM_ID}`);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("X-Cache")).toBe("MISS");
+    expect(((await response.json()) as { games: unknown[] }).games).toHaveLength(2);
+  });
+
   it("reports private profiles with 403 and does not cache them", async () => {
     steamResponse = () => Response.json({ response: {} });
     const response = await get(`/playtime?steamid=${STEAM_ID}`);

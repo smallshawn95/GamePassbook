@@ -65,12 +65,16 @@ export function base64UrlEncode(bytes: Uint8Array): string {
 export class FakeKV {
   readonly store = new Map<string, string>();
   readonly ttls = new Map<string, number | undefined>();
+  /** 模擬 KV 故障或超過免費方案的額度 */
+  failing = false;
 
   async get(key: string): Promise<string | null> {
+    if (this.failing) throw new Error("KV get failed");
     return this.store.get(key) ?? null;
   }
 
   async put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void> {
+    if (this.failing) throw new Error("KV put limit exceeded");
     this.store.set(key, value);
     this.ttls.set(key, options?.expirationTtl);
   }

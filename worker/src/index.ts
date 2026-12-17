@@ -88,7 +88,7 @@ async function handlePlaytime(url: URL, env: Env, deps: Dependencies): Promise<R
   if (!STEAM_ID_PATTERN.test(steamId)) return json({ error: "invalid_steamid" }, 400);
 
   const cacheKey = `playtime:${steamId}`;
-  const cached = await env.CACHE.get(cacheKey);
+  const cached = await readCache(env, cacheKey);
   if (cached) return jsonText(cached, 200, { "X-Cache": "HIT" });
 
   const games = await getOwnedGames(steamId, env.STEAM_API_KEY, deps.fetch);
@@ -96,7 +96,7 @@ async function handlePlaytime(url: URL, env: Env, deps: Dependencies): Promise<R
   if (games === "private") return json({ error: "private" }, 403);
 
   const body = JSON.stringify({ games });
-  await env.CACHE.put(cacheKey, body, { expirationTtl: CACHE_TTL_SECONDS });
+  await writeCache(env, cacheKey, body);
   return jsonText(body, 200, { "X-Cache": "MISS" });
 }
 
@@ -106,15 +106,34 @@ async function handleResolve(url: URL, env: Env, deps: Dependencies): Promise<Re
 
   // Steam 的自訂網址不分大小寫
   const cacheKey = `resolve:${vanity.toLowerCase()}`;
-  const cached = await env.CACHE.get(cacheKey);
+  const cached = await readCache(env, cacheKey);
   if (cached) return jsonText(cached, 200, { "X-Cache": "HIT" });
 
   const steamId = await resolveVanity(vanity, env.STEAM_API_KEY, deps.fetch);
   if (!steamId) return json({ error: "not_found" }, 404);
 
   const body = JSON.stringify({ steamid: steamId });
-  await env.CACHE.put(cacheKey, body, { expirationTtl: CACHE_TTL_SECONDS });
+  await writeCache(env, cacheKey, body);
   return jsonText(body, 200, { "X-Cache": "MISS" });
+}
+
+// 快取只是為了少呼叫 Steam，讀寫失敗（例如超過 KV 免費方案每天 1000 次寫入）時
+// 照樣回傳 Steam 的結果，不讓整個請求失敗。
+async function readCache(env: Env, key: string): Promise<string | null> {
+  try {
+    return await env.CACHE.get(key);
+  } catch (error) {
+    console.error("KV read failed", error);
+    return null;
+  }
+}
+
+async function writeCache(env: Env, key: string, value: string): Promise<void> {
+  try {
+    await env.CACHE.put(key, value, { expirationTtl: CACHE_TTL_SECONDS });
+  } catch (error) {
+    console.error("KV write failed", error);
+  }
 }
 
 function json(body: unknown, status: number, headers: Record<string, string> = {}): Response {
