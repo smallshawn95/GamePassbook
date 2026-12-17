@@ -7,7 +7,7 @@ struct MainTabView: View {
                 LibraryView()
             }
             Tab("tab.stats", systemImage: "chart.bar.xaxis") {
-                ComingSoonView(title: "tab.stats")
+                StatsView()
             }
             Tab("tab.leaderboard", systemImage: "trophy") {
                 ComingSoonView(title: "tab.leaderboard")

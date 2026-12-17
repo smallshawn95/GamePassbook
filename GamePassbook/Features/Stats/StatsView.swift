@@ -1,0 +1,78 @@
+import SwiftData
+import SwiftUI
+
+struct StatsView: View {
+    @Query private var games: [OwnedGame]
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if games.isEmpty {
+                    ContentUnavailableView {
+                        Label("stats.empty.title", systemImage: "chart.bar.xaxis")
+                    } description: {
+                        Text("stats.empty.message")
+                    }
+                } else {
+                    content(StatsCalculator.compute(games.map(\.record)))
+                }
+            }
+            .navigationTitle("tab.stats")
+        }
+    }
+
+    private func content(_ stats: LibraryStats) -> some View {
+        ScrollView {
+            VStack(spacing: 16) {
+                summaryGrid(stats)
+            }
+            .padding()
+        }
+        .background(Color(.systemGroupedBackground))
+    }
+
+    private func summaryGrid(_ stats: LibraryStats) -> some View {
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+            StatCard(title: "stats.totalSpent", value: stats.totalSpent.twd, systemImage: "creditcard")
+            StatCard(title: "stats.totalValue", value: stats.totalValue.twd, systemImage: "shippingbox")
+            StatCard(title: "stats.totalSaved", value: stats.totalSaved.twd, systemImage: "arrow.down.circle", tint: .green)
+            StatCard(
+                title: "stats.averageDiscount",
+                value: stats.averageDiscount?.percentText ?? "—",
+                systemImage: "percent",
+                tint: .orange
+            )
+        }
+    }
+}
+
+/// 統計頁的一個區塊：標題＋圓角背景
+struct StatsSection<Content: View>: View {
+    let title: LocalizedStringKey
+    var subtitle: LocalizedStringKey?
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                if let subtitle {
+                    Text(subtitle)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            content
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 16))
+    }
+}
+
+#Preview {
+    StatsView()
+        .modelContainer(PreviewData.container)
+}
