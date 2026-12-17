@@ -163,14 +163,6 @@ struct LibrarySummaryView: View {
     }
 }
 
-extension Optional where Wrapped == String {
-    /// 讓 `String?` 可以直接綁定到 alert 的 isPresented
-    var isPresent: Bool {
-        get { self != nil }
-        set { if !newValue { self = nil } }
-    }
-}
-
 #Preview {
     LibraryView()
         .environment(AppEnvironment.mock())

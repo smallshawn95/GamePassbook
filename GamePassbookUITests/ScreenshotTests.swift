@@ -174,4 +174,37 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.buttons["leaderboard.signIn"].waitForExistence(timeout: 5))
         snap(app, "leaderboard-guest")
     }
+
+    @MainActor
+    func testGroups() {
+        let app = launchSignedIn()
+        app.tabBars.buttons.element(boundBy: 2).tap()
+        let groupsButton = app.buttons["leaderboard.groups"]
+        XCTAssertTrue(groupsButton.waitForExistence(timeout: 10))
+        groupsButton.tap()
+        XCTAssertTrue(app.buttons["groups.create"].waitForExistence(timeout: 5))
+        snap(app, "groups")
+
+        app.buttons["groups.create"].tap()
+        let field = app.alerts.textFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.typeText("Speedrun Club")
+        snap(app, "groups-create")
+        app.buttons["groups.create.confirm"].firstMatch.tap()
+        let ok = app.buttons["groups.created.ok"].firstMatch
+        XCTAssertTrue(ok.waitForExistence(timeout: 5))
+        snap(app, "groups-created")
+        ok.tap()
+        snap(app, "groups-after-create")
+
+        // 回到排行榜，切換到「宿舍 304」群組
+        app.buttons["common.done.button"].firstMatch.tap()
+        app.buttons["leaderboard.scope"].firstMatch.tap()
+        let dorm = app.buttons["宿舍 304"].firstMatch
+        if dorm.waitForExistence(timeout: 5) {
+            dorm.tap()
+            Thread.sleep(forTimeInterval: 1.5)
+            snap(app, "leaderboard-group")
+        }
+    }
 }

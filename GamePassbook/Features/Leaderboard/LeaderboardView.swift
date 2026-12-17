@@ -45,6 +45,7 @@ private struct LeaderboardContent: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(SessionStore.self) private var session
     @State private var model = LeaderboardModel()
+    @State private var isShowingGroups = false
 
     var body: some View {
         List {
@@ -68,6 +69,33 @@ private struct LeaderboardContent: View {
         .refreshable {
             await model.loadGroups(service: environment.leaderboard, uid: user.uid)
             await model.load(service: environment.leaderboard)
+        }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    isShowingGroups = true
+                } label: {
+                    Image(systemName: "person.3")
+                }
+                .accessibilityLabel("groups.title")
+                .accessibilityIdentifier("leaderboard.groups")
+            }
+        }
+        .sheet(isPresented: $isShowingGroups) {
+            NavigationStack {
+                GroupsView {
+                    Task {
+                        await model.loadGroups(service: environment.leaderboard, uid: user.uid)
+                        await model.load(service: environment.leaderboard)
+                    }
+                }
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("common.done") { isShowingGroups = false }
+                            .accessibilityIdentifier("common.done.button")
+                    }
+                }
+            }
         }
     }
 
