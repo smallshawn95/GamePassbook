@@ -342,4 +342,40 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(message.waitForExistence(timeout: 8))
         snap(app, "steam-cooldown")
     }
+
+    @MainActor
+    func testSteamImport() {
+        let app = launchSignedIn()
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        let steamRow = app.buttons["settings.steam"].firstMatch
+        XCTAssertTrue(steamRow.waitForExistence(timeout: 5))
+        steamRow.tap()
+        let field = app.textFields["steamID.field"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("76561198000000000\n")
+        XCTAssertTrue(app.buttons["steamID.unlink"].firstMatch.waitForExistence(timeout: 8))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        let importRow = app.buttons["settings.steamImport"].firstMatch
+        XCTAssertTrue(importRow.waitForExistence(timeout: 5))
+        importRow.tap()
+
+        let firstGame = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'steamImport.game.'")).firstMatch
+        _ = firstGame.waitForExistence(timeout: 8)
+        snap(app, "import-list")
+        XCTAssertTrue(firstGame.exists)
+        firstGame.tap()
+        let price = app.textFields.firstMatch
+        XCTAssertTrue(price.waitForExistence(timeout: 5))
+        price.tap()
+        price.typeText("299")
+        snap(app, "import-selected")
+
+        app.buttons["steamImport.import"].firstMatch.tap()
+        let ok = app.buttons["steamImport.done.ok"].firstMatch
+        XCTAssertTrue(ok.waitForExistence(timeout: 10))
+        snap(app, "import-done")
+        ok.tap()
+    }
 }

@@ -91,4 +91,45 @@ struct PlaytimeMergeTests {
         )
         #expect(candidates.map(\.appID) == [3, 4, 2])
     }
+
+    @Test func importedRecordUsesCatalogData() {
+        let catalog = CatalogGame(
+            appID: 1145360, name: "Hades", headerImage: "https://example.com/h.jpg", originalPrice: 468,
+            isFree: false, genres: ["Action"], developers: [], releaseDate: nil
+        )
+        let date = Date(timeIntervalSince1970: 1_000)
+        let record = PlaytimeMerge.importedRecord(
+            steam: steam(1145360, minutes: 3720, name: "Hades (Steam)"),
+            catalog: catalog, purchasePrice: 187, purchaseDate: date
+        )
+        #expect(record.name == "Hades")
+        #expect(record.headerImageURL == "https://example.com/h.jpg")
+        #expect(record.originalPrice == 468)
+        #expect(record.purchasePrice == 187)
+        #expect(record.genres == ["Action"])
+        #expect(record.purchaseDate == date)
+        #expect(record.playtimeHours == 62)
+        #expect(record.playtimeFromSteam)
+    }
+
+    @Test func importedRecordFallsBackToSteamName() {
+        let record = PlaytimeMerge.importedRecord(
+            steam: steam(42, minutes: 30, name: "Delisted Game"),
+            catalog: nil, purchasePrice: 120, purchaseDate: .now
+        )
+        #expect(record.name == "Delisted Game")
+        #expect(record.originalPrice == 120)
+        #expect(record.headerImageURL == nil)
+        #expect(record.playtimeHours == 0.5)
+    }
+
+    @Test func importedRecordNeverHasOriginalPriceBelowPurchasePrice() {
+        // 共用資料的原價可能是 0（後來改成免費），購買金額較高時原價至少等於購買金額
+        let catalog = CatalogGame(
+            appID: 1, name: "Now Free", headerImage: nil, originalPrice: 0,
+            isFree: true, genres: [], developers: [], releaseDate: nil
+        )
+        let record = PlaytimeMerge.importedRecord(steam: steam(1, minutes: 0), catalog: catalog, purchasePrice: 300, purchaseDate: .now)
+        #expect(record.originalPrice == 300)
+    }
 }

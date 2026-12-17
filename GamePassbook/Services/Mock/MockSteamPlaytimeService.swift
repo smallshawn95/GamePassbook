@@ -17,6 +17,13 @@ struct MockSteamPlaytimeService: SteamPlaytimeServicing {
         SteamOwnedGame(appID: 1245620, name: "ELDEN RING", playtimeMinutes: 8_100, iconURL: nil),
         SteamOwnedGame(appID: 1086940, name: "Baldur's Gate 3", playtimeMinutes: 6_300, iconURL: nil),
         SteamOwnedGame(appID: 1091500, name: "Cyberpunk 2077", playtimeMinutes: 0, iconURL: nil),
+        // 以下是範例收藏庫裡沒有的遊戲，用來示範「從 Steam 匯入」
+        SteamOwnedGame(appID: 588650, name: "Dead Cells", playtimeMinutes: 2_940, iconURL: nil),
+        SteamOwnedGame(appID: 753640, name: "Outer Wilds", playtimeMinutes: 1_320, iconURL: nil),
+        SteamOwnedGame(appID: 1092790, name: "Inscryption", playtimeMinutes: 960, iconURL: nil),
+        SteamOwnedGame(appID: 632470, name: "Disco Elysium", playtimeMinutes: 2_100, iconURL: nil),
+        SteamOwnedGame(appID: 264710, name: "Subnautica", playtimeMinutes: 3_480, iconURL: nil),
+        SteamOwnedGame(appID: 1145350, name: "Hades II", playtimeMinutes: 45, iconURL: nil),
     ]
 
     func resolveVanity(_ vanity: String) async throws -> String {

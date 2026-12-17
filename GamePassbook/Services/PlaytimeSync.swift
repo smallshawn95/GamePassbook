@@ -62,4 +62,30 @@ enum PlaytimeMerge {
                     : $0.name.localizedStandardCompare($1.name) == .orderedAscending
             }
     }
+
+    /// 把一款 Steam 遊戲轉成收藏庫紀錄。共用資料查得到就用它的名稱、封面、原價和類型；
+    /// 查不到（例如已下架）就用 Steam 清單上的名稱，原價先填購買金額。
+    static func importedRecord(
+        steam: SteamOwnedGame,
+        catalog: CatalogGame?,
+        purchasePrice: Int,
+        purchaseDate: Date,
+        now: Date = .now
+    ) -> OwnedGameRecord {
+        OwnedGameRecord(
+            id: UUID(),
+            appID: steam.appID,
+            name: catalog?.name ?? steam.name,
+            headerImageURL: catalog?.headerImage,
+            originalPrice: catalog.map { max($0.originalPrice, purchasePrice) } ?? purchasePrice,
+            genres: catalog?.genres ?? [],
+            purchasePrice: purchasePrice,
+            purchaseDate: purchaseDate,
+            playtimeHours: hours(fromMinutes: steam.playtimeMinutes),
+            playtimeFromSteam: true,
+            note: nil,
+            createdAt: now,
+            updatedAt: now
+        )
+    }
 }
