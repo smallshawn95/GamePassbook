@@ -80,6 +80,11 @@ struct PurchaseFormView: View {
             Section("form.section.note") {
                 TextField("form.note", text: $draft.note, axis: .vertical)
                     .lineLimit(3...6)
+                    .onChange(of: draft.note) { _, newValue in
+                        if newValue.count > GameDraft.maxNoteLength {
+                            draft.note = String(newValue.prefix(GameDraft.maxNoteLength))
+                        }
+                    }
             }
         }
         .navigationTitle("purchase.title")

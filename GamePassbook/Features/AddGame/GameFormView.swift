@@ -38,6 +38,11 @@ struct GameFormView: View {
                 Section {
                     TextField("form.name", text: $draft.name)
                         .disabled(draft.appID != nil)
+                        .onChange(of: draft.name) { _, newValue in
+                            if newValue.count > GameDraft.maxNameLength {
+                                draft.name = String(newValue.prefix(GameDraft.maxNameLength))
+                            }
+                        }
                     TextField("form.genres", text: $draft.genresText)
                 } header: {
                     Text("form.section.game")
@@ -62,6 +67,11 @@ struct GameFormView: View {
                 Section("form.section.note") {
                     TextField("form.note", text: $draft.note, axis: .vertical)
                         .lineLimit(3...6)
+                        .onChange(of: draft.note) { _, newValue in
+                            if newValue.count > GameDraft.maxNoteLength {
+                                draft.note = String(newValue.prefix(GameDraft.maxNoteLength))
+                            }
+                        }
                 }
             }
             .navigationTitle(isEditing ? "form.title.edit" : "form.title.add")

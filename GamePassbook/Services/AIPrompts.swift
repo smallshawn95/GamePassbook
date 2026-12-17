@@ -72,7 +72,7 @@ enum AIResponseParser {
         let latest = calendar.startOfDay(for: today)
 
         return response.games.prefix(AIPrompts.maxPurchases).compactMap { game in
-            let name = (game.name ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            let name = String((game.name ?? "").trimmingCharacters(in: .whitespacesAndNewlines).prefix(GameDraft.maxNameLength))
             guard !name.isEmpty else { return nil }
 
             // 不合理的金額當成沒提到，讓使用者自己填

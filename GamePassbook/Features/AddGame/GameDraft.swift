@@ -11,6 +11,10 @@ struct GameDraft: Equatable {
 
     /// 和 Firestore rules 一致：原價必須介於 0 到 100000
     static let priceRange = 0...100_000
+    /// 和 Firestore rules 一致：名稱最多 200 字、備註最多 2000 字、類型最多 20 個
+    static let maxNameLength = 200
+    static let maxNoteLength = 2000
+    static let maxGenres = 20
 
     var name = ""
     var originalPrice: Int?
@@ -44,7 +48,9 @@ struct GameDraft: Equatable {
         initialPlaytime = game.playtimeHours
     }
 
-    var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+    var trimmedName: String {
+        String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(Self.maxNameLength))
+    }
 
     /// 支援半形逗號、全形逗號和頓號分隔，去掉空白和重複
     var genres: [String] {
@@ -53,6 +59,8 @@ struct GameDraft: Equatable {
             .split(whereSeparator: { $0 == "," || $0 == "，" || $0 == "、" })
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty && seen.insert($0).inserted }
+            .prefix(Self.maxGenres)
+            .map { $0 }
     }
 
     var issues: [Issue] {

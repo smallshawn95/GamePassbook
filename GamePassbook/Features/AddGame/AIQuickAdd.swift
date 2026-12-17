@@ -38,7 +38,7 @@ enum AIQuickAdd {
         return OwnedGameRecord(
             id: UUID(),
             appID: catalog?.appID,
-            name: catalog?.name ?? name,
+            name: String((catalog?.name ?? name).prefix(GameDraft.maxNameLength)),
             headerImageURL: catalog?.headerImage,
             originalPrice: originalPrice,
             genres: catalog?.genres ?? [],
