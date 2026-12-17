@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# 在 Windows（Git Bash）開發、透過 SSH 到 Mac 編譯的輔助腳本。
+#
+# 用法：scripts/remote-build.sh [generate|build|test]   （預設 build）
+#   generate：只執行 xcodegen generate，並把 GamePassbook.xcodeproj 傳回本機
+#   build   ：generate ＋ xcodebuild build
+#   test    ：generate ＋ xcodebuild test
+#
+# 可用環境變數覆寫：
+#   REMOTE_HOST   SSH 主機別名（預設 mac-mini）
+#   REMOTE_DIR    Mac 上的工作資料夾（預設 ~/GamePassbookBuild）
+#   SIM_DEST      xcodebuild 的 -destination（預設 iPhone 17、iOS 27.2）
+set -euo pipefail
+
+ACTION="${1:-build}"
+REMOTE_HOST="${REMOTE_HOST:-mac-mini}"
+REMOTE_DIR="${REMOTE_DIR:-GamePassbookBuild}"
+SIM_DEST="${SIM_DEST:-platform=iOS Simulator,name=iPhone 17,OS=27.2}"
+
+cd "$(dirname "$0")/.."
+
+echo "==> 傳送原始碼到 $REMOTE_HOST:~/$REMOTE_DIR/src"
+# 只傳 git 會追蹤的檔案（含尚未 commit、但沒有被 .gitignore 排除的檔案），
+# 另外補上本機的 Secrets.xcconfig 和 GoogleService-Info.plist（如果有的話）。
+FILES=$(mktemp)
+git ls-files --cached --others --exclude-standard -z \
+  | tr '\0' '\n' | grep -v '^GamePassbook.xcodeproj/' > "$FILES" || true
+for extra in Configs/Secrets.xcconfig GamePassbook/Resources/GoogleService-Info.plist; do
+  [ -f "$extra" ] && echo "$extra" >> "$FILES"
+done
+tar -cf - -T "$FILES" | ssh "$REMOTE_HOST" "rm -rf ~/$REMOTE_DIR/src && mkdir -p ~/$REMOTE_DIR/src && tar -xf - -C ~/$REMOTE_DIR/src"
+rm -f "$FILES"
+
+case "$ACTION" in
+  generate) XCB="" ;;
+  build)    XCB="build" ;;
+  test)     XCB="test" ;;
+  *) echo "未知的動作：$ACTION"; exit 2 ;;
+esac
+
+echo "==> 在 Mac 上執行 xcodegen generate ${XCB:+和 xcodebuild $XCB}"
+set +e
+ssh "$REMOTE_HOST" bash -s -- "$REMOTE_DIR" "$XCB" "$SIM_DEST" <<'REMOTE'
+set -o pipefail
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+DIR="$HOME/$1"; XCB="$2"; DEST="$3"
+cd "$DIR/src"
+xcodegen generate --quiet || exit 1
+[ -z "$XCB" ] && exit 0
+LOG="$DIR/last-$XCB.log"
+xcodebuild -project GamePassbook.xcodeproj -scheme GamePassbook \
+  -destination "$DEST" \
+  -derivedDataPath "$DIR/DerivedData" \
+  -clonedSourcePackagesDirPath "$DIR/SourcePackages" \
+  "$XCB" > "$LOG" 2>&1
+STATUS=$?
+# 只印出重要的行，完整 log 留在 Mac 上
+grep -E "error:|warning: .*(deprecated|Sendable|concurrency)|\*\* (BUILD|TEST)|Test Case .* failed|Executed [0-9]+ test|✘|✔ Test run|Test run with" "$LOG" | sort -u | head -120
+echo "（完整 log：$LOG）"
+exit $STATUS
+REMOTE
+STATUS=$?
+set -e
+
+echo "==> 取回 GamePassbook.xcodeproj"
+if ssh "$REMOTE_HOST" "test -d ~/$REMOTE_DIR/src/GamePassbook.xcodeproj"; then
+  rm -rf GamePassbook.xcodeproj
+  ssh "$REMOTE_HOST" "cd ~/$REMOTE_DIR/src && tar -cf - GamePassbook.xcodeproj" | tar -xf -
+fi
+
+if [ $STATUS -eq 0 ]; then echo "==> 成功（$ACTION）"; else echo "==> 失敗（$ACTION，exit $STATUS）"; fi
+exit $STATUS
