@@ -75,5 +75,8 @@ final class ScreenshotTests: XCTestCase {
 
         app.swipeUp()
         snap(app, "stats-bottom")
+
+        app.swipeUp()
+        snap(app, "stats-end")
     }
 }

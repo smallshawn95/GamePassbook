@@ -29,6 +29,7 @@ struct StatsView: View {
                 if !stats.genres.isEmpty {
                     GenreChart(slices: stats.genres)
                 }
+                CostPerHourList(best: stats.bestValue, worst: stats.worstValue)
             }
             .padding()
         }
