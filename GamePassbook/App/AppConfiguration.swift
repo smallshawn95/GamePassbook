@@ -6,21 +6,25 @@ struct AppConfiguration: Equatable, Sendable {
     var hasFirebaseConfig: Bool
     /// Info.plist 的 WORKER_BASE_URL；空字串或格式錯誤時為 nil
     var workerBaseURL: URL?
+    /// Info.plist 的 PRIVACY_POLICY_URL；沒設定時設定頁不顯示隱私權政策連結
+    var privacyPolicyURL: URL?
 
     static let empty = AppConfiguration(hasFirebaseConfig: false, workerBaseURL: nil)
 
-    init(hasFirebaseConfig: Bool, workerBaseURL: URL?) {
+    init(hasFirebaseConfig: Bool, workerBaseURL: URL?, privacyPolicyURL: URL? = nil) {
         self.hasFirebaseConfig = hasFirebaseConfig
         self.workerBaseURL = workerBaseURL
+        self.privacyPolicyURL = privacyPolicyURL
     }
 
     init(bundle: Bundle) {
         hasFirebaseConfig = bundle.url(forResource: "GoogleService-Info", withExtension: "plist") != nil
-        workerBaseURL = Self.parseWorkerURL(bundle.object(forInfoDictionaryKey: "WORKER_BASE_URL") as? String)
+        workerBaseURL = Self.parseURL(bundle.object(forInfoDictionaryKey: "WORKER_BASE_URL") as? String)
+        privacyPolicyURL = Self.parseURL(bundle.object(forInfoDictionaryKey: "PRIVACY_POLICY_URL") as? String)
     }
 
-    /// xcconfig 沒設定時 Info.plist 會是空字串；沒加 https:// 時自動補上
-    static func parseWorkerURL(_ raw: String?) -> URL? {
+    /// 解析 xcconfig 填的網址。沒設定時 Info.plist 會是空字串；沒加 https:// 時自動補上
+    static func parseURL(_ raw: String?) -> URL? {
         guard let raw else { return nil }
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         // "$(WORKER_BASE_URL)" 代表變數沒有被展開

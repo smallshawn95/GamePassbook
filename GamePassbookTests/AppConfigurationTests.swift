@@ -5,21 +5,27 @@ import Testing
 struct AppConfigurationTests {
     @Test(arguments: [nil, "", "   ", "$(WORKER_BASE_URL)"])
     func emptyWorkerURLMeansMock(raw: String?) {
-        #expect(AppConfiguration.parseWorkerURL(raw) == nil)
+        #expect(AppConfiguration.parseURL(raw) == nil)
     }
 
     @Test func fullWorkerURLIsKept() {
-        let url = AppConfiguration.parseWorkerURL("https://gp.example.workers.dev")
+        let url = AppConfiguration.parseURL("https://gp.example.workers.dev")
         #expect(url?.absoluteString == "https://gp.example.workers.dev")
     }
 
     @Test func missingSchemeGetsHTTPS() {
-        let url = AppConfiguration.parseWorkerURL("gp.example.workers.dev")
+        let url = AppConfiguration.parseURL("gp.example.workers.dev")
         #expect(url?.absoluteString == "https://gp.example.workers.dev")
     }
 
     @Test func nonHTTPSchemeIsRejected() {
-        #expect(AppConfiguration.parseWorkerURL("ftp://gp.example.workers.dev") == nil)
+        #expect(AppConfiguration.parseURL("ftp://gp.example.workers.dev") == nil)
+    }
+
+    @Test func privacyPolicyURLIsParsedTheSameWay() {
+        let url = AppConfiguration.parseURL("username.github.io/GamePassbook/privacy")
+        #expect(url?.absoluteString == "https://username.github.io/GamePassbook/privacy")
+        #expect(AppConfiguration.parseURL("$(PRIVACY_POLICY_URL)") == nil)
     }
 
     @Test func testBundleHasNoFirebaseConfig() {

@@ -3,6 +3,9 @@
 // Cloudflare Worker 網址，空字串代表使用 Mock。
 WORKER_BASE_URL =
 
+// 隱私權政策網址（例如 GitHub Pages），空字串時設定頁不顯示連結。
+PRIVACY_POLICY_URL =
+
 // Google 登入的 URL scheme（GoogleService-Info.plist 的 REVERSED_CLIENT_ID）。
 // 示範模式用不到，先放一個不會和其他 App 衝突的值。
 GOOGLE_REVERSED_CLIENT_ID = com.example.gamepassbook.google-unset

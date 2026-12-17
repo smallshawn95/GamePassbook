@@ -17,6 +17,12 @@ struct SettingsView: View {
 
                 Section("settings.section.about") {
                     LabeledContent("settings.version", value: Bundle.main.versionDescription)
+                    // 網址來自 Secrets.xcconfig 的 PRIVACY_POLICY_URL（見 docs/SETUP.md）
+                    if let url = environment.configuration.privacyPolicyURL {
+                        Link(destination: url) {
+                            Label("settings.privacyPolicy", systemImage: "hand.raised")
+                        }
+                    }
                 }
 
                 if session.user != nil {
