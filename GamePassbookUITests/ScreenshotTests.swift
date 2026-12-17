@@ -139,6 +139,10 @@ final class ScreenshotTests: XCTestCase {
 
         app.tabBars.buttons.element(boundBy: 3).tap()
         let delete = app.buttons["settings.deleteAccount"]
+        // 刪除帳號在設定頁最下方，清單是延遲建立的，要先捲過去
+        for _ in 0..<4 where !delete.exists {
+            app.swipeUp()
+        }
         XCTAssertTrue(delete.waitForExistence(timeout: 5))
         snap(app, "settings-delete-section")
 
