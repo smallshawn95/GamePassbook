@@ -98,13 +98,18 @@ struct PurchaseFormView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
             GameCoverView(url: game.headerImageURL, cornerRadius: 12)
-            Text(game.name)
-                .font(.title3.weight(.semibold))
-            if !game.genres.isEmpty || !game.developers.isEmpty {
-                Text((game.developers + game.genres).joined(separator: " · "))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+            // 這一列沒有內距，而且列表的圓角會遮住左下角，文字要自己留邊
+            VStack(alignment: .leading, spacing: 4) {
+                Text(game.name)
+                    .font(.title3.weight(.semibold))
+                if !game.genres.isEmpty || !game.developers.isEmpty {
+                    Text((game.developers + game.genres).joined(separator: " · "))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
             }
+            .padding(.horizontal, 6)
+            .padding(.bottom, 16)
         }
         .accessibilityElement(children: .combine)
     }
