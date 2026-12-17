@@ -31,3 +31,8 @@ worker/.wrangler/
 
 # UI 測試截圖
 .screenshots/
+
+# Firestore 規則測試
+firestore-tests/node_modules/
+firebase-debug.log
+firestore-debug.log
