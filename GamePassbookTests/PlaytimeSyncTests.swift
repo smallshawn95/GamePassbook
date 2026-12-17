@@ -25,7 +25,9 @@ struct PlaytimeSyncPolicyTests {
     }
 
     @Test func manualSyncHasTenMinuteCooldown() {
-        #expect(PlaytimeSyncPolicy.manualCooldownRemaining(lastSync: now.addingTimeInterval(-4 * 60), now: now) == 6 * 60)
+        // Date 運算有極小的浮點誤差，所以比較時允許 1 毫秒的差距
+        let remaining = PlaytimeSyncPolicy.manualCooldownRemaining(lastSync: now.addingTimeInterval(-4 * 60), now: now)
+        #expect(abs((remaining ?? 0) - 6 * 60) < 0.001)
         #expect(PlaytimeSyncPolicy.manualCooldownRemaining(lastSync: now.addingTimeInterval(-10 * 60), now: now) == nil)
         #expect(PlaytimeSyncPolicy.manualCooldownRemaining(lastSync: now.addingTimeInterval(-60 * 60), now: now) == nil)
     }
