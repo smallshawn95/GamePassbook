@@ -23,8 +23,8 @@ echo "==> 傳送原始碼到 $REMOTE_HOST:~/$REMOTE_DIR/src"
 # 只傳 git 會追蹤的檔案（含尚未 commit、但沒有被 .gitignore 排除的檔案），
 # 另外補上本機的 Secrets.xcconfig 和 GoogleService-Info.plist（如果有的話）。
 FILES=$(mktemp)
-git ls-files --cached --others --exclude-standard -z \
-  | tr '\0' '\n' | grep -v '^GamePassbook.xcodeproj/' > "$FILES" || true
+# xcodeproj 也一起傳，讓 Package.resolved 固定套件版本；xcodegen 會重新產生 project.pbxproj
+git ls-files --cached --others --exclude-standard -z | tr '\0' '\n' > "$FILES"
 for extra in Configs/Secrets.xcconfig GamePassbook/Resources/GoogleService-Info.plist; do
   [ -f "$extra" ] && echo "$extra" >> "$FILES"
 done
