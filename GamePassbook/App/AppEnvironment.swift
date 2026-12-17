@@ -63,7 +63,6 @@ final class AppEnvironment {
             FirebaseApp.configure()
         }
 
-        // 還沒有正式實作的服務暫時使用 Mock，之後的階段陸續替換
         let mock = mock(configuration: configuration)
         let auth = FirebaseAuthService()
 
