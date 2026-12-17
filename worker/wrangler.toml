@@ -1,0 +1,18 @@
+# Cloudflare Worker 設定（部署步驟見 docs/SETUP.md）
+name = "gamepassbook-worker"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# 快取 Steam 回應 1 小時。
+# id 用 `npx wrangler kv namespace create CACHE` 建立後，把輸出的 id 貼到這裡。
+[[kv_namespaces]]
+binding = "CACHE"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# 秘密不寫在這個檔案，用指令設定（不會進 git）：
+#   npx wrangler secret put STEAM_API_KEY
+#   npx wrangler secret put FIREBASE_PROJECT_ID
+# 本機 `npx wrangler dev` 時改讀 .dev.vars（參考 .dev.vars.example）
+
+[observability]
+enabled = true

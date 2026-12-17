@@ -1,0 +1,19 @@
+{
+  "name": "gamepassbook-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GamePassbook 的 Cloudflare Worker：驗證 Firebase 登入後替 App 呼叫 Steam Web API",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.158.0"
+  }
+}

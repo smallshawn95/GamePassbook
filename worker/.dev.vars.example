@@ -1,0 +1,3 @@
+# 複製成 .dev.vars 給 `npx wrangler dev` 使用（.dev.vars 已列入 .gitignore，不會進 git）
+STEAM_API_KEY=你的 Steam Web API key
+FIREBASE_PROJECT_ID=你的 Firebase 專案 ID
