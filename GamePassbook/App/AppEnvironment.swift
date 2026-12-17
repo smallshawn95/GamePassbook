@@ -52,12 +52,26 @@ final class AppEnvironment {
         let configuration = AppConfiguration(bundle: bundle)
 
         // 沒有 GoogleService-Info.plist 時絕對不能呼叫 configure()，否則會閃退
-        if configuration.hasFirebaseConfig, FirebaseApp.app() == nil {
+        guard configuration.hasFirebaseConfig else {
+            return mock(configuration: configuration)
+        }
+        if FirebaseApp.app() == nil {
             FirebaseApp.configure()
         }
 
-        // 正式實作在之後的階段陸續加入，目前一律使用 Mock
-        return mock(configuration: configuration)
+        // 還沒有正式實作的服務暫時使用 Mock，之後的階段陸續替換
+        let mock = mock(configuration: configuration)
+        return AppEnvironment(
+            mode: .live,
+            configuration: configuration,
+            auth: mock.auth,
+            catalog: FirestoreGameCatalogService(),
+            librarySync: mock.librarySync,
+            leaderboard: mock.leaderboard,
+            steamPlaytime: mock.steamPlaytime,
+            ai: mock.ai,
+            reports: mock.reports
+        )
     }
 
     /// 全部使用 Mock，給示範模式、Preview 和測試用
