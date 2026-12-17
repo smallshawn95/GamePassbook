@@ -53,6 +53,10 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         WORKER_BASE_URL: $(WORKER_BASE_URL)
+        # Google 登入完成後用這個 URL scheme 回到 App
+        CFBundleURLTypes:
+          - CFBundleURLName: google-sign-in
+            CFBundleURLSchemes: [$(GOOGLE_REVERSED_CLIENT_ID)]
     entitlements:
       path: GamePassbook/GamePassbook.entitlements
       properties:

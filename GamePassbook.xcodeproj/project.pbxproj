@@ -64,6 +64,7 @@
 		B60BFF1BF0CCF8747EC00868 /* SteamStoreService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64A350034C74E523E923AD0B /* SteamStoreService.swift */; };
 		B672824624A1BF2D2FA85B98 /* LibraryFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77F0C3BBEFDF484E353BFF5C /* LibraryFilter.swift */; };
 		B7C5FB7EED804C569288B791 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 00897B7C48B2EFCB315B368B /* FirebaseFirestore */; };
+		BABF6C9140849947EA3EB50B /* FirebaseAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A3C0694971A69CA3E46A050 /* FirebaseAuthService.swift */; };
 		C0B221FE8E6E63D336789E83 /* AppUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F08AAFE05922E96DF161C673 /* AppUser.swift */; };
 		C4994C2863CDEB00142E93AF /* AppleSignInNonce.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21CA5319EA01CEB7DDB158A2 /* AppleSignInNonce.swift */; };
 		C6873CBF862B86E52003C817 /* FormFields.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287632185D1D23C38EFA9CA0 /* FormFields.swift */; };
@@ -138,6 +139,7 @@
 		64A350034C74E523E923AD0B /* SteamStoreService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamStoreService.swift; sourceTree = "<group>"; };
 		662224EA7843A6E2C4572602 /* LeaderboardGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaderboardGroup.swift; sourceTree = "<group>"; };
 		66895543D47A4D05B6CD189B /* AddGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddGameView.swift; sourceTree = "<group>"; };
+		6A3C0694971A69CA3E46A050 /* FirebaseAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseAuthService.swift; sourceTree = "<group>"; };
 		6C8314B910F86741BF31772B /* GamePassbookTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GamePassbookTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		71C282A52E0C2606B2387C62 /* GameFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameFormView.swift; sourceTree = "<group>"; };
 		759716DC432B475D895E8FCE /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
@@ -266,6 +268,7 @@
 		44E90C08C6CC00A2226AAD85 /* Live */ = {
 			isa = PBXGroup;
 			children = (
+				6A3C0694971A69CA3E46A050 /* FirebaseAuthService.swift */,
 				1654E9253BD5E5345BD9E932 /* FirestoreGameCatalogService.swift */,
 			);
 			path = Live;
@@ -586,6 +589,7 @@
 				88F166B17F4205CD38298E59 /* CatalogGame+Firestore.swift in Sources */,
 				AEAEEF7757482A488624E714 /* CatalogGame.swift in Sources */,
 				97B54E7484F04213951DEE64 /* CostPerHourList.swift in Sources */,
+				BABF6C9140849947EA3EB50B /* FirebaseAuthService.swift in Sources */,
 				7B8E8EFDDCB2058282BBAB61 /* FirestoreGameCatalogService.swift in Sources */,
 				C6873CBF862B86E52003C817 /* FormFields.swift in Sources */,
 				EAA252F05D23AEFFA60FB732 /* Formatters.swift in Sources */,

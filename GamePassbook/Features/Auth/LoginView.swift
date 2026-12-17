@@ -119,6 +119,8 @@ struct LoginView: View {
             do {
                 try await session.signIn(with: credential, context: modelContext)
                 if !allowsGuest { dismiss() }
+            } catch is CancellationError {
+                // 使用者在 Google 登入畫面按了取消
             } catch {
                 errorMessage = error.localizedDescription
             }

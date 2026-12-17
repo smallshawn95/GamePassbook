@@ -1,3 +1,4 @@
+import GoogleSignIn
 import SwiftData
 import SwiftUI
 
@@ -17,6 +18,10 @@ struct GamePassbookApp: App {
             RootView()
                 .environment(environment)
                 .environment(session)
+                // Google 登入完成後從瀏覽器回到 App
+                .onOpenURL { url in
+                    GIDSignIn.sharedInstance.handle(url)
+                }
         }
         .modelContainer(for: OwnedGame.self)
     }

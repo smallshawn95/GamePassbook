@@ -64,7 +64,7 @@ final class AppEnvironment {
         return AppEnvironment(
             mode: .live,
             configuration: configuration,
-            auth: mock.auth,
+            auth: FirebaseAuthService(),
             catalog: FirestoreGameCatalogService(),
             librarySync: mock.librarySync,
             leaderboard: mock.leaderboard,
