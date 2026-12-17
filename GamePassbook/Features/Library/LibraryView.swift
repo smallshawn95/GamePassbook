@@ -5,6 +5,8 @@ struct LibraryView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \OwnedGame.purchaseDate, order: .reverse) private var games: [OwnedGame]
 
+    @State private var isAdding = false
+    @State private var editingGame: OwnedGame?
     @State private var errorMessage: String?
 
     var body: some View {
@@ -17,6 +19,17 @@ struct LibraryView: View {
                 }
             }
             .navigationTitle("tab.library")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button("library.add", systemImage: "plus") { isAdding = true }
+                }
+            }
+            .sheet(isPresented: $isAdding) {
+                GameFormView(mode: .add())
+            }
+            .sheet(item: $editingGame) { game in
+                GameFormView(mode: .edit(game))
+            }
             .alert("common.error", isPresented: $errorMessage.isPresent) {
                 Button("common.ok", role: .cancel) {}
             } message: {
@@ -30,6 +43,9 @@ struct LibraryView: View {
             Label("library.empty.title", systemImage: "books.vertical")
         } description: {
             Text("library.empty.message")
+        } actions: {
+            Button("library.add") { isAdding = true }
+                .buttonStyle(.borderedProminent)
         }
     }
 
@@ -48,6 +64,12 @@ struct LibraryView: View {
                             Button("common.delete", systemImage: "trash", role: .destructive) {
                                 delete(game)
                             }
+                        }
+                        .swipeActions(edge: .leading) {
+                            Button("common.edit", systemImage: "pencil") {
+                                editingGame = game
+                            }
+                            .tint(.accentColor)
                         }
                 }
             }
