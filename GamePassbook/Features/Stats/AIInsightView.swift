@@ -178,6 +178,7 @@ struct AIInsightCard: View {
                     .font(.title2)
                     .foregroundStyle(.tint)
                     .frame(width: 36)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("aiInsight.card.title")
                         .font(.headline)
@@ -190,6 +191,7 @@ struct AIInsightCard: View {
                 Image(systemName: "chevron.right")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
             }
             .padding()
             .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 16))

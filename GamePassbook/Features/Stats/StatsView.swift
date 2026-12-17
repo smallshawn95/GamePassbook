@@ -3,6 +3,7 @@ import SwiftUI
 
 struct StatsView: View {
     @Query private var games: [OwnedGame]
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// 按下「AI 分析」時，當下的統計摘要
     @State private var insightSummary: SpendingSummary?
 
@@ -45,7 +46,9 @@ struct StatsView: View {
     }
 
     private func summaryGrid(_ stats: LibraryStats) -> some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+        // 無障礙大字級時改成一欄，避免標題被拆成好幾行
+        let columnCount = dynamicTypeSize.isAccessibilitySize ? 1 : 2
+        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: columnCount), spacing: 12) {
             StatCard(title: "stats.totalSpent", value: stats.totalSpent.twd, systemImage: "creditcard")
             StatCard(title: "stats.totalValue", value: stats.totalValue.twd, systemImage: "shippingbox")
             StatCard(title: "stats.totalSaved", value: stats.totalSaved.twd, systemImage: "arrow.down.circle", tint: .green)

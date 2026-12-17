@@ -136,6 +136,8 @@ struct SteamImportView: View {
                     Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                         .font(.title3)
                         .foregroundStyle(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                        // 選取狀態由 .isSelected 告訴 VoiceOver，不用再念圖示名稱
+                        .accessibilityHidden(true)
                     GameCoverView(url: Self.headerURL(appID: game.appID), cornerRadius: 4)
                         .frame(width: 72)
                     VStack(alignment: .leading, spacing: 2) {

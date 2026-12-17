@@ -145,6 +145,8 @@ private struct AIQuickAddItemRow: View {
                     Image(systemName: item.isIncluded ? "checkmark.circle.fill" : "circle")
                         .font(.title3)
                         .foregroundStyle(item.isIncluded ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                        // 選取狀態由 .isSelected 告訴 VoiceOver，不用再念圖示名稱
+                        .accessibilityHidden(true)
                     GameCoverView(url: item.game?.headerImageURL, cornerRadius: 4)
                         .frame(width: 72)
                     VStack(alignment: .leading, spacing: 2) {

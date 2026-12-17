@@ -485,4 +485,20 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.buttons["add.ai"].firstMatch.waitForExistence(timeout: 5))
         snap(app, "en-add")
     }
+
+    @MainActor
+    func testLargeText() {
+        // 無障礙超大字級，檢查文字會不會被截斷或重疊
+        let app = launch(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"])
+        XCTAssertTrue(app.buttons["library.add"].firstMatch.waitForExistence(timeout: 10))
+        snap(app, "xl-library")
+        app.tabBars.buttons.element(boundBy: 1).tap()
+        snap(app, "xl-stats")
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        snap(app, "xl-settings")
+        app.tabBars.buttons.element(boundBy: 0).tap()
+        app.buttons["library.add"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["add.ai"].firstMatch.waitForExistence(timeout: 5))
+        snap(app, "xl-add")
+    }
 }
