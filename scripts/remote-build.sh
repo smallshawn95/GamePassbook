@@ -40,7 +40,8 @@ esac
 
 echo "==> 在 Mac 上執行 xcodegen generate ${XCB:+和 xcodebuild $XCB}"
 set +e
-ssh "$REMOTE_HOST" bash -s -- "$REMOTE_DIR" "$XCB" "$SIM_DEST" <<'REMOTE'
+# ssh 會把參數再交給遠端 shell 拆字，所以先用 printf %q 加上跳脫
+ssh "$REMOTE_HOST" bash -s -- "$(printf '%q' "$REMOTE_DIR")" "$(printf '%q' "$XCB")" "$(printf '%q' "$SIM_DEST")" <<'REMOTE'
 set -o pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 DIR="$HOME/$1"; XCB="$2"; DEST="$3"
@@ -62,10 +63,12 @@ REMOTE
 STATUS=$?
 set -e
 
-echo "==> 取回 GamePassbook.xcodeproj"
+# xcodegen 產生的檔案也要 commit，讓沒有 XcodeGen 的人能直接開啟專案
+GENERATED="GamePassbook.xcodeproj GamePassbook/Info.plist GamePassbook/GamePassbook.entitlements"
+echo "==> 取回 XcodeGen 產生的檔案"
 if ssh "$REMOTE_HOST" "test -d ~/$REMOTE_DIR/src/GamePassbook.xcodeproj"; then
   rm -rf GamePassbook.xcodeproj
-  ssh "$REMOTE_HOST" "cd ~/$REMOTE_DIR/src && tar -cf - GamePassbook.xcodeproj" | tar -xf -
+  ssh "$REMOTE_HOST" "cd ~/$REMOTE_DIR/src && COPYFILE_DISABLE=1 tar --no-xattrs -cf - $GENERATED 2>/dev/null" | tar -xf -
 fi
 
 if [ $STATUS -eq 0 ]; then echo "==> 成功（$ACTION）"; else echo "==> 失敗（$ACTION，exit $STATUS）"; fi
