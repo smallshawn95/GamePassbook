@@ -2772,6 +2772,23 @@
         }
       }
     },
+    "nickname.footer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other players see this nickname on leaderboards. 2 to 20 characters."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "其他玩家會在排行榜看到這個暱稱。2 到 20 個字。"
+          }
+        }
+      }
+    },
     "purchase.duplicate %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3299,6 +3316,23 @@
         }
       }
     },
+    "settings.nickname" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nickname"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暱稱"
+          }
+        }
+      }
+    },
     "settings.section.about" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3329,6 +3363,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "帳號"
+          }
+        }
+      }
+    },
+    "settings.section.leaderboard" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leaderboard"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "排行榜"
+          }
+        }
+      }
+    },
+    "settings.showAmounts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share Amounts"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公開金額"
+          }
+        }
+      }
+    },
+    "settings.showAmounts.footer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When off, your spending, library value, and savings aren’t uploaded, and you only appear in game-count and playtime rankings."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉時，你的總花費、收藏總價值和省下金額都不會上傳，只參加遊戲數量和遊玩時數排行。"
           }
         }
       }

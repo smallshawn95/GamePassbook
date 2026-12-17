@@ -9,6 +9,10 @@ struct SettingsView: View {
             List {
                 AccountSection()
 
+                if let user = session.user {
+                    LeaderboardSettingsSection(user: user)
+                }
+
                 Section("settings.section.about") {
                     LabeledContent("settings.version", value: Bundle.main.versionDescription)
                 }

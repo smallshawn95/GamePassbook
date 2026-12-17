@@ -226,4 +226,37 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.buttons["report.submitted.ok"].firstMatch.waitForExistence(timeout: 5))
         snap(app, "report-submitted")
     }
+
+    @MainActor
+    func testLeaderboardSettings() {
+        let app = launchSignedIn()
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        let toggle = app.switches["settings.showAmounts"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        snap(app, "settings-leaderboard")
+
+        // 改暱稱
+        app.buttons["settings.nickname"].firstMatch.tap()
+        let field = app.textFields["nickname.field"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.press(forDuration: 1.0)
+        if app.menuItems.firstMatch.waitForExistence(timeout: 2) {
+            app.menuItems.element(boundBy: 0).tap()
+        }
+        field.typeText(XCUIKeyboardKey.delete.rawValue)
+        snap(app, "nickname-invalid")
+        field.typeText("我是測試玩家")
+        snap(app, "nickname")
+        app.navigationBars.buttons.element(boundBy: app.navigationBars.buttons.count - 1).tap()
+
+        // 公開金額後，金額排行就會出現自己
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        toggle.switches.firstMatch.tap()
+        app.tabBars.buttons.element(boundBy: 2).tap()
+        XCTAssertTrue(app.buttons["metric.totalSpent"].waitForExistence(timeout: 10))
+        app.buttons["metric.totalSpent"].tap()
+        Thread.sleep(forTimeInterval: 1.5)
+        snap(app, "leaderboard-public-amounts")
+    }
 }

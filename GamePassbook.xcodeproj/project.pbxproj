@@ -89,6 +89,7 @@
 		D237ADF8AF2623BA97BD400B /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A7E346C81F617B692CE791A /* RootView.swift */; };
 		D2B6D3D1CC76199EF1B23136 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA8FAEB8FD82859BB0E1711C /* InfoPlist.xcstrings */; };
 		D5D9299FE57E037BE4E81061 /* LocalGameCatalogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAD6780BFA31C79E97B37AA5 /* LocalGameCatalogService.swift */; };
+		D7F57A5F08B67E97B5A92717 /* LeaderboardSettingsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD3E701170A8798E6DF5CF6A /* LeaderboardSettingsSection.swift */; };
 		D9FF85CF8ED3F29BB2D28702 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C78294333576FB2BCA31E389 /* AuthService.swift */; };
 		DA793B2D80495F7563E0638F /* PreviewData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5122DA1043C67355AF2ED7C3 /* PreviewData.swift */; };
 		DE5A2AAD39F997E9E90DE59E /* LibrarySyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B85D1E02950957F619CA7B6B /* LibrarySyncService.swift */; };
@@ -211,6 +212,7 @@
 		D00342D0821EF17B1322D4E2 /* StatCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatCard.swift; sourceTree = "<group>"; };
 		D1F6B45CBB9EFA51D5CCDF21 /* UserStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserStats.swift; sourceTree = "<group>"; };
 		DC404909D137AB08486839F7 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+		DD3E701170A8798E6DF5CF6A /* LeaderboardSettingsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaderboardSettingsSection.swift; sourceTree = "<group>"; };
 		DEED2D658610DBD8879A3D08 /* SteamStoreParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamStoreParserTests.swift; sourceTree = "<group>"; };
 		E1CBA02F6C498789A7A178DF /* GameDraftTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameDraftTests.swift; sourceTree = "<group>"; };
 		E39834FC81E01723D82C8A3F /* CatalogGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogGame.swift; sourceTree = "<group>"; };
@@ -333,6 +335,7 @@
 			children = (
 				1986ED82AC255424FDC90276 /* AccountSection.swift */,
 				6727EF865001DD4E297315C3 /* DeleteAccountView.swift */,
+				DD3E701170A8798E6DF5CF6A /* LeaderboardSettingsSection.swift */,
 				1161552AF85C3E596C6F29D5 /* SettingsView.swift */,
 			);
 			path = Settings;
@@ -673,6 +676,7 @@
 				61987CA9732A227509EE4581 /* LeaderboardModel.swift in Sources */,
 				934019B60E764A980C336635 /* LeaderboardRanking.swift in Sources */,
 				51345ED37183FE8545ED4CBE /* LeaderboardService.swift in Sources */,
+				D7F57A5F08B67E97B5A92717 /* LeaderboardSettingsSection.swift in Sources */,
 				11FE3DA61A21E0D554E6F606 /* LeaderboardView.swift in Sources */,
 				B672824624A1BF2D2FA85B98 /* LibraryFilter.swift in Sources */,
 				34253338E3F9E08148CE267E /* LibraryMerge.swift in Sources */,
