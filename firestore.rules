@@ -1,0 +1,220 @@
+rules_version = '2';
+
+// 遊戲存摺 GamePassbook 的 Firestore 安全規則（docs/ARCHITECTURE.md 3.3）
+// 部署：firebase deploy --only firestore（見 docs/SETUP.md）
+// 測試：firestore-tests/（用 Firebase 模擬器執行，不會連到正式專案）
+//
+// 原則：
+// - 預設全部拒絕，只開放 App 實際用到的讀寫
+// - 寫入時檢查欄位名稱、型別和範圍，避免有人繞過 App 直接寫入奇怪的資料
+// - 金額上限和 App 一致：0 到 100000（GameDraft.priceRange）
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // MARK: - 共用函式
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isText(value, minLength, maxLength) {
+      return value is string && value.size() >= minLength && value.size() <= maxLength;
+    }
+
+    function isPrice(value) {
+      return value is int && value >= 0 && value <= 100000;
+    }
+
+    function isSteamID(value) {
+      return value is string && value.matches('^7656119[0-9]{10}$');
+    }
+
+    // 選填欄位：沒有這個欄位、值是 null，或是符合長度的字串
+    function optionalText(map, key, maxLength) {
+      return !(key in map) || map[key] == null || isText(map[key], 0, maxLength);
+    }
+
+    // MARK: - games/{appID}：所有人共用的遊戲資料
+
+    // 訪客也會搜尋共用資料，所以讀取不需要登入（App Check 開啟後只有我們的 App 能呼叫）。
+    // 登入後才能新增；新增後不能修改或刪除，避免共用資料被竄改。
+    match /games/{appID} {
+      allow read: if true;
+      allow create: if signedIn()
+        && appID.matches('^[0-9]{1,10}$')
+        && incoming().keys().hasAll(['name', 'nameLower', 'originalPrice', 'isFree', 'genres', 'developers', 'createdAt', 'createdBy'])
+        && incoming().keys().hasOnly(['name', 'nameLower', 'headerImage', 'originalPrice', 'isFree', 'genres', 'developers', 'releaseDate', 'createdAt', 'createdBy'])
+        && isText(incoming().name, 1, 200)
+        && isText(incoming().nameLower, 1, 200)
+        && isPrice(incoming().originalPrice)
+        && incoming().isFree is bool
+        && incoming().genres is list && incoming().genres.size() <= 20
+        && incoming().developers is list && incoming().developers.size() <= 20
+        && optionalText(incoming(), 'headerImage', 500)
+        && optionalText(incoming(), 'releaseDate', 50)
+        && incoming().createdAt == request.time
+        && incoming().createdBy == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // MARK: - users/{uid}：排行榜用的公開資料
+
+    // 所有登入使用者都能讀（排行榜要用），所以這裡只放願意公開的資料。
+    // 群組的邀請碼不能放在這裡，否則別人讀得到就能加入你的私人群組。
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create, update: if isSelf(uid) && validProfile(incoming()) && steamIDBelongsTo(uid);
+      allow delete: if isSelf(uid);
+
+      function validProfile(profile) {
+        return profile.keys().hasOnly(['displayName', 'showAmounts', 'stats', 'updatedAt', 'steamID', 'lastPlaytimeSync'])
+          && (!('displayName' in profile) || isText(profile.displayName, 1, 30))
+          && (!('showAmounts' in profile) || profile.showAmounts is bool)
+          && (!('stats' in profile) || validStats(profile.stats, profile.get('showAmounts', false) == true))
+          && (!('updatedAt' in profile) || profile.updatedAt is timestamp)
+          && (!('steamID' in profile) || isSteamID(profile.steamID))
+          && (!('lastPlaytimeSync' in profile) || profile.lastPlaytimeSync is timestamp);
+      }
+
+      // 關閉「公開金額」時，金額欄位不能出現（App 會用 FieldValue.delete() 刪掉）
+      function validStats(stats, showAmounts) {
+        return stats is map
+          && stats.keys().hasOnly(['gameCount', 'totalHours', 'totalSpent', 'totalValue', 'totalSaved'])
+          && (!('gameCount' in stats) || (stats.gameCount is int && stats.gameCount >= 0))
+          && (!('totalHours' in stats) || (stats.totalHours is number && stats.totalHours >= 0))
+          && validAmount(stats, 'totalSpent', showAmounts)
+          && validAmount(stats, 'totalValue', showAmounts)
+          && validAmount(stats, 'totalSaved', showAmounts);
+      }
+
+      function validAmount(stats, key, showAmounts) {
+        return !(key in stats) || (showAmounts && stats[key] is int && stats[key] >= 0);
+      }
+
+      // 設定 steamID 時，steamLinks 必須已經登記在自己名下（先登記先贏，避免冒用）
+      function steamIDBelongsTo(uid) {
+        return !('steamID' in incoming())
+          || (resource != null && resource.data.get('steamID', null) == incoming().steamID)
+          || get(/databases/$(database)/documents/steamLinks/$(incoming().steamID)).data.uid == uid;
+      }
+
+      // MARK: users/{uid}/library/{gameID}：收藏庫備份，只有本人能讀寫
+      match /library/{gameID} {
+        allow read, delete: if isSelf(uid);
+        allow create, update: if isSelf(uid) && validLibraryGame(incoming(), gameID);
+
+        // 欄位和 App 的 OwnedGameRecord 相同；Date 會存成 Timestamp，UUID 存成字串
+        function validLibraryGame(game, gameID) {
+          return game.keys().hasAll(['id', 'name', 'originalPrice', 'genres', 'purchasePrice', 'purchaseDate', 'playtimeFromSteam', 'createdAt', 'updatedAt'])
+            && game.keys().hasOnly(['id', 'appID', 'name', 'headerImageURL', 'originalPrice', 'genres', 'purchasePrice', 'purchaseDate', 'playtimeHours', 'playtimeFromSteam', 'note', 'createdAt', 'updatedAt'])
+            && game.id == gameID
+            && isText(game.name, 1, 200)
+            && isPrice(game.originalPrice)
+            && isPrice(game.purchasePrice)
+            && game.genres is list && game.genres.size() <= 20
+            && game.purchaseDate is timestamp
+            && game.playtimeFromSteam is bool
+            && game.createdAt is timestamp
+            && game.updatedAt is timestamp
+            && (!('appID' in game) || game.appID == null || (game.appID is int && game.appID >= 0))
+            && optionalText(game, 'headerImageURL', 500)
+            && (!('playtimeHours' in game) || game.playtimeHours == null
+                || (game.playtimeHours is number && game.playtimeHours >= 0 && game.playtimeHours <= 100000))
+            && optionalText(game, 'note', 2000);
+        }
+      }
+
+      // 第二階段（願望清單、推播）會用到；先只開放本人讀寫
+      match /wishlist/{appID} {
+        allow read, write: if isSelf(uid);
+      }
+      match /private/{document} {
+        allow read, write: if isSelf(uid);
+      }
+    }
+
+    // MARK: - groups/{inviteCode}：好友群組
+
+    // 成員才能讀；查詢時一定要帶 memberUids array-contains 自己的 uid。
+    // 加入群組時，非成員只能把「自己的 uid」加進 memberUids，其他欄位都不能改。
+    match /groups/{code} {
+      allow read: if signedIn() && request.auth.uid in resource.data.memberUids;
+      allow create: if signedIn()
+        && code.matches('^[A-Z0-9]{6}$')
+        && incoming().keys().hasOnly(['name', 'ownerUid', 'memberUids', 'createdAt'])
+        && isText(incoming().name, 1, 30)
+        && incoming().ownerUid == request.auth.uid
+        && incoming().memberUids == [request.auth.uid]
+        && incoming().createdAt == request.time;
+      allow update: if signedIn()
+        && incoming().diff(resource.data).affectedKeys().hasOnly(['memberUids'])
+        && incoming().memberUids is list
+        && (joining() || leaving() || alreadyMember());
+      allow delete: if false;
+
+      function members() {
+        return resource.data.memberUids;
+      }
+
+      function joining() {
+        return !(request.auth.uid in members())
+          && request.auth.uid in incoming().memberUids
+          && incoming().memberUids.hasAll(members())
+          && incoming().memberUids.size() == members().size() + 1
+          && incoming().memberUids.size() <= 100;
+      }
+
+      function leaving() {
+        return request.auth.uid in members()
+          && !(request.auth.uid in incoming().memberUids)
+          && members().hasAll(incoming().memberUids)
+          && incoming().memberUids.size() == members().size() - 1;
+      }
+
+      // 用邀請碼加入一個已經在裡面的群組：arrayUnion 不會改變內容，視為成功
+      function alreadyMember() {
+        return request.auth.uid in members() && incoming().memberUids == members();
+      }
+    }
+
+    // MARK: - steamLinks/{steamID}：一個 Steam ID 只能被一個帳號使用
+
+    // 文件存在時 setData 算是 update，一律拒絕，所以只有第一個登記的人能建立（先登記先贏）。
+    match /steamLinks/{steamID} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && isSteamID(steamID)
+        && incoming().keys().hasOnly(['uid', 'createdAt'])
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+      allow update: if false;
+    }
+
+    // MARK: - reports/{reportID}：申訴與檢舉
+
+    // 登入就能新增，reporterUid 必須是自己；一般使用者不能讀取或修改，由管理者在 Firebase 主控台處理。
+    match /reports/{reportID} {
+      allow create: if signedIn()
+        && incoming().keys().hasAll(['type', 'reporterUid', 'message', 'status', 'createdAt'])
+        && incoming().keys().hasOnly(['type', 'reporterUid', 'message', 'status', 'createdAt', 'targetUid', 'steamID'])
+        && incoming().type in ['steamIDClaim', 'nickname']
+        && incoming().reporterUid == request.auth.uid
+        && isText(incoming().message, 1, 1000)
+        && incoming().status == 'open'
+        && incoming().createdAt == request.time
+        && (!('targetUid' in incoming()) || isText(incoming().targetUid, 1, 128))
+        && (!('steamID' in incoming()) || isSteamID(incoming().steamID));
+      allow read, update, delete: if false;
+    }
+  }
+}
