@@ -1,0 +1,77 @@
+import FirebaseCore
+import Foundation
+import Observation
+
+/// App 用到的所有服務。啟動時依照 Bundle 裡的設定檔決定用正式實作還是 Mock，
+/// 再用 `.environment(_:)` 傳給所有畫面。
+@MainActor
+@Observable
+final class AppEnvironment {
+    enum Mode: Sendable {
+        /// 沒有 GoogleService-Info.plist，全部使用 Mock
+        case mock
+        /// 使用 Firebase 正式實作
+        case live
+    }
+
+    let mode: Mode
+    let configuration: AppConfiguration
+
+    let auth: any AuthServicing
+    let catalog: any GameCatalogServicing
+    let librarySync: any LibrarySyncing
+    let leaderboard: any LeaderboardServicing
+    let steamPlaytime: any SteamPlaytimeServicing
+    let ai: any AIServicing
+    let reports: any ReportServicing
+
+    init(
+        mode: Mode,
+        configuration: AppConfiguration,
+        auth: any AuthServicing,
+        catalog: any GameCatalogServicing,
+        librarySync: any LibrarySyncing,
+        leaderboard: any LeaderboardServicing,
+        steamPlaytime: any SteamPlaytimeServicing,
+        ai: any AIServicing,
+        reports: any ReportServicing
+    ) {
+        self.mode = mode
+        self.configuration = configuration
+        self.auth = auth
+        self.catalog = catalog
+        self.librarySync = librarySync
+        self.leaderboard = leaderboard
+        self.steamPlaytime = steamPlaytime
+        self.ai = ai
+        self.reports = reports
+    }
+
+    /// App 啟動時呼叫一次
+    static func bootstrap(bundle: Bundle = .main) -> AppEnvironment {
+        let configuration = AppConfiguration(bundle: bundle)
+
+        // 沒有 GoogleService-Info.plist 時絕對不能呼叫 configure()，否則會閃退
+        if configuration.hasFirebaseConfig, FirebaseApp.app() == nil {
+            FirebaseApp.configure()
+        }
+
+        // 正式實作在之後的階段陸續加入，目前一律使用 Mock
+        return mock(configuration: configuration)
+    }
+
+    /// 全部使用 Mock，給示範模式、Preview 和測試用
+    static func mock(configuration: AppConfiguration = .empty) -> AppEnvironment {
+        AppEnvironment(
+            mode: .mock,
+            configuration: configuration,
+            auth: MockAuthService(),
+            catalog: LocalGameCatalogService(),
+            librarySync: NoopLibrarySync(),
+            leaderboard: MockLeaderboardService(),
+            steamPlaytime: MockSteamPlaytimeService(),
+            ai: MockAIService(),
+            reports: MockReportService()
+        )
+    }
+}
