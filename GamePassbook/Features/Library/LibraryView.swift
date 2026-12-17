@@ -3,8 +3,9 @@ import SwiftUI
 
 struct LibraryView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query(sort: \OwnedGame.purchaseDate, order: .reverse) private var games: [OwnedGame]
+    @Query private var games: [OwnedGame]
 
+    @State private var filter = LibraryFilter()
     @State private var isAdding = false
     @State private var editingGame: OwnedGame?
     @State private var errorMessage: String?
@@ -23,6 +24,9 @@ struct LibraryView: View {
                 GameDetailView(game: game)
             }
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    if !games.isEmpty { sortFilterMenu }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button("library.add", systemImage: "plus") { isAdding = true }
                 }
@@ -53,31 +57,81 @@ struct LibraryView: View {
     }
 
     private var list: some View {
-        List {
+        let visible = filter.apply(to: games)
+        return List {
             Section {
-                LibrarySummaryView(games: games)
+                LibrarySummaryView(games: visible)
                     .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+            } footer: {
+                if filter.isFiltering {
+                    Button("library.filter.clear") { filter.clearFilters() }
+                        .font(.footnote)
+                }
+            }
+
+            if visible.isEmpty {
+                ContentUnavailableView.search(text: filter.searchText)
                     .listRowBackground(Color.clear)
             }
 
             Section {
-                ForEach(games) { game in
+                ForEach(visible) { game in
                     NavigationLink(value: game) {
                         LibraryRow(game: game)
                     }
-                        .swipeActions(edge: .trailing) {
-                            Button("common.delete", systemImage: "trash", role: .destructive) {
-                                delete(game)
-                            }
+                    .swipeActions(edge: .trailing) {
+                        Button("common.delete", systemImage: "trash", role: .destructive) {
+                            delete(game)
                         }
-                        .swipeActions(edge: .leading) {
-                            Button("common.edit", systemImage: "pencil") {
-                                editingGame = game
-                            }
-                            .tint(.accentColor)
+                    }
+                    .swipeActions(edge: .leading) {
+                        Button("common.edit", systemImage: "pencil") {
+                            editingGame = game
                         }
+                        .tint(.accentColor)
+                    }
                 }
             }
+        }
+        .searchable(text: $filter.searchText, prompt: Text("library.search.prompt"))
+    }
+
+    private var sortFilterMenu: some View {
+        Menu {
+            Picker("library.sort", selection: $filter.sort) {
+                ForEach(LibrarySort.allCases) { sort in
+                    Text(sort.title).tag(sort)
+                }
+            }
+            .pickerStyle(.menu)
+
+            Picker("library.filter.genre", selection: $filter.genre) {
+                Text("library.filter.all").tag(String?.none)
+                ForEach(LibraryFilter.availableGenres(in: games), id: \.self) { genre in
+                    Text(verbatim: genre).tag(String?.some(genre))
+                }
+            }
+            .pickerStyle(.menu)
+
+            Picker("library.filter.year", selection: $filter.year) {
+                Text("library.filter.all").tag(Int?.none)
+                ForEach(LibraryFilter.availableYears(in: games), id: \.self) { year in
+                    Text(verbatim: String(year)).tag(Int?.some(year))
+                }
+            }
+            .pickerStyle(.menu)
+
+            if filter.isFiltering {
+                Button("library.filter.clear", systemImage: "xmark.circle") { filter.clearFilters() }
+            }
+        } label: {
+            Label(
+                "library.sortFilter",
+                systemImage: filter.isFiltering
+                    ? "line.3.horizontal.decrease.circle.fill"
+                    : "line.3.horizontal.decrease.circle"
+            )
         }
     }
 
