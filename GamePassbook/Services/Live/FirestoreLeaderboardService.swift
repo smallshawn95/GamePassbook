@@ -32,6 +32,9 @@ struct FirestoreLeaderboardService: LeaderboardServicing {
         users.document(uid).setData(data, merge: true, completion: nil)
     }
 
+    // 隱私：不在公開的 users/{uid} 記錄加入了哪些群組。所有登入使用者都能讀 users 文件，
+    // 記下邀請碼等於讓別人可以加入你的私人群組；需要時一律用 memberUids 查詢。
+
     func removeProfile(uid: String) async throws {
         for group in try await groups(uid: uid) {
             try await leaveGroup(inviteCode: group.inviteCode, uid: uid)
@@ -98,7 +101,6 @@ struct FirestoreLeaderboardService: LeaderboardServicing {
             } catch let error as NSError where error.code == FirestoreErrorCode.permissionDenied.rawValue {
                 continue
             }
-            try await users.document(uid).setData(["joinedGroups": FieldValue.arrayUnion([code])], merge: true)
             return group
         }
         throw ServiceError.invalidResponse
@@ -116,7 +118,6 @@ struct FirestoreLeaderboardService: LeaderboardServicing {
             // 不存在的文件，update 會因為規則讀不到 resource 而被拒絕，兩種錯誤都當作邀請碼錯誤
             throw ServiceError.groupNotFound
         }
-        try await users.document(uid).setData(["joinedGroups": FieldValue.arrayUnion([code])], merge: true)
 
         let snapshot = try await reference.getDocument()
         guard let group = Self.group(from: snapshot) else { throw ServiceError.groupNotFound }
@@ -126,8 +127,6 @@ struct FirestoreLeaderboardService: LeaderboardServicing {
     func leaveGroup(inviteCode: String, uid: String) async throws {
         try await groupsCollection.document(inviteCode)
             .updateData(["memberUids": FieldValue.arrayRemove([uid])])
-        try await users.document(uid)
-            .setData(["joinedGroups": FieldValue.arrayRemove([inviteCode])], merge: true)
     }
 
     // MARK: - 解析
