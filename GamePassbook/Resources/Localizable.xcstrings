@@ -273,23 +273,6 @@
         }
       }
     },
-    "common.comingSoon" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Coming Soon"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "即將推出"
-          }
-        }
-      }
-    },
     "common.delete" : {
       "extractionState" : "manual",
       "localizations" : {
