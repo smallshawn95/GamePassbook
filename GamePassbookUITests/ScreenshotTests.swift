@@ -501,4 +501,14 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.buttons["add.ai"].firstMatch.waitForExistence(timeout: 5))
         snap(app, "xl-add")
     }
+
+    @MainActor
+    func testHomeScreenIcon() {
+        let app = launch()
+        XCTAssertTrue(app.buttons["library.add"].firstMatch.waitForExistence(timeout: 10))
+        XCUIDevice.shared.press(.home)
+        Thread.sleep(forTimeInterval: 2)
+        try? FileManager.default.createDirectory(at: shotsDirectory, withIntermediateDirectories: true)
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: shotsDirectory.appendingPathComponent("home-icon.png"))
+    }
 }
