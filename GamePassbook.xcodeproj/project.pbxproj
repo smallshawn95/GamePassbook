@@ -1,0 +1,567 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0F42348D14723C4B1E283DE1 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = EE7915F1D72616B4E888902C /* GoogleSignIn */; };
+		349081938FF04404173608E4 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 145FE8DB8B7F17FAF03854A0 /* Localizable.xcstrings */; };
+		66B5F925E171E380CE75FC03 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F96E47062382607BD647C5A9 /* Assets.xcassets */; };
+		75803B9265CDC21F7F5EDB12 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 00897B7C48B2EFCB315B368B /* FirebaseFirestore */; };
+		80EC3ADB50BB20124328BB9D /* GamePassbookApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C60323F22DC9F16C9590E330 /* GamePassbookApp.swift */; };
+		826802F92DDAF1B6BBB4D01D /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = B734DB4E69134946295881CE /* GoogleSignInSwift */; };
+		88EE2C006A60FE394AADB747 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 9EE38C3AA598A703FAF9F47C /* Kingfisher */; };
+		92DFE8AC8B80E44087D7E9F3 /* GamePassbookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFAFF18DF2ABA5BED4AEB568 /* GamePassbookTests.swift */; };
+		A893C7F8EF24506E98F7AEE4 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 4B2453B0A290CBDCB177EE19 /* FirebaseAuth */; };
+		B7C5FB7EED804C569288B791 /* FirebaseAILogic in Frameworks */ = {isa = PBXBuildFile; productRef = 26D9824E143F6BB4D978E74B /* FirebaseAILogic */; };
+		D237ADF8AF2623BA97BD400B /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A7E346C81F617B692CE791A /* RootView.swift */; };
+		D2B6D3D1CC76199EF1B23136 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA8FAEB8FD82859BB0E1711C /* InfoPlist.xcstrings */; };
+		FF8AF646715F718BE7D21736 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = A7D7134B6838254C0B2142AF /* FirebaseAppCheck */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C059349CD36C21456717B572 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 74D65441B552EF545F57CEE8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 058EDD89A9F57E4998189641;
+			remoteInfo = GamePassbook;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		145FE8DB8B7F17FAF03854A0 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		1A7E346C81F617B692CE791A /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		4EC888AFB6B97048A104A6E6 /* GamePassbook.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GamePassbook.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6C8314B910F86741BF31772B /* GamePassbookTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GamePassbookTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		75A44CD93146A92CED9C24ED /* GamePassbook.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GamePassbook.entitlements; sourceTree = "<group>"; };
+		988133F1055ADF029AA9F539 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		AA8FAEB8FD82859BB0E1711C /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		C54794DDF098FA78D63F4CAB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C60323F22DC9F16C9590E330 /* GamePassbookApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamePassbookApp.swift; sourceTree = "<group>"; };
+		EFAFF18DF2ABA5BED4AEB568 /* GamePassbookTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamePassbookTests.swift; sourceTree = "<group>"; };
+		F96E47062382607BD647C5A9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3188FD1B2F986E07C32B13D2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				88EE2C006A60FE394AADB747 /* Kingfisher in Frameworks */,
+				A893C7F8EF24506E98F7AEE4 /* FirebaseAuth in Frameworks */,
+				75803B9265CDC21F7F5EDB12 /* FirebaseFirestore in Frameworks */,
+				B7C5FB7EED804C569288B791 /* FirebaseAILogic in Frameworks */,
+				FF8AF646715F718BE7D21736 /* FirebaseAppCheck in Frameworks */,
+				0F42348D14723C4B1E283DE1 /* GoogleSignIn in Frameworks */,
+				826802F92DDAF1B6BBB4D01D /* GoogleSignInSwift in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1417A5BB3631484D77A5B4E5 /* GamePassbook */ = {
+			isa = PBXGroup;
+			children = (
+				6BC30D45BF46D679A03C8CBC /* App */,
+				A9AF4D0EA901DEE00AF546EF /* Resources */,
+				75A44CD93146A92CED9C24ED /* GamePassbook.entitlements */,
+				C54794DDF098FA78D63F4CAB /* Info.plist */,
+			);
+			path = GamePassbook;
+			sourceTree = "<group>";
+		};
+		392653F71DD6590364CFB828 /* Configs */ = {
+			isa = PBXGroup;
+			children = (
+				988133F1055ADF029AA9F539 /* Base.xcconfig */,
+			);
+			path = Configs;
+			sourceTree = "<group>";
+		};
+		6BC30D45BF46D679A03C8CBC /* App */ = {
+			isa = PBXGroup;
+			children = (
+				C60323F22DC9F16C9590E330 /* GamePassbookApp.swift */,
+				1A7E346C81F617B692CE791A /* RootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A9AF4D0EA901DEE00AF546EF /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F96E47062382607BD647C5A9 /* Assets.xcassets */,
+				AA8FAEB8FD82859BB0E1711C /* InfoPlist.xcstrings */,
+				145FE8DB8B7F17FAF03854A0 /* Localizable.xcstrings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		ABEF9C79845782AE5A370FC4 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4EC888AFB6B97048A104A6E6 /* GamePassbook.app */,
+				6C8314B910F86741BF31772B /* GamePassbookTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CEA11D982DA2924ABC993F06 /* GamePassbookTests */ = {
+			isa = PBXGroup;
+			children = (
+				EFAFF18DF2ABA5BED4AEB568 /* GamePassbookTests.swift */,
+			);
+			path = GamePassbookTests;
+			sourceTree = "<group>";
+		};
+		E37F3F61672D55BACC1C831A = {
+			isa = PBXGroup;
+			children = (
+				392653F71DD6590364CFB828 /* Configs */,
+				1417A5BB3631484D77A5B4E5 /* GamePassbook */,
+				CEA11D982DA2924ABC993F06 /* GamePassbookTests */,
+				ABEF9C79845782AE5A370FC4 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		058EDD89A9F57E4998189641 /* GamePassbook */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DFAB7150EC5C9375A951CD33 /* Build configuration list for PBXNativeTarget "GamePassbook" */;
+			buildPhases = (
+				20CE02371BC90890638FB373 /* Sources */,
+				1974AF37FD4FA286B702487A /* Resources */,
+				3188FD1B2F986E07C32B13D2 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GamePassbook;
+			packageProductDependencies = (
+				9EE38C3AA598A703FAF9F47C /* Kingfisher */,
+				4B2453B0A290CBDCB177EE19 /* FirebaseAuth */,
+				00897B7C48B2EFCB315B368B /* FirebaseFirestore */,
+				26D9824E143F6BB4D978E74B /* FirebaseAILogic */,
+				A7D7134B6838254C0B2142AF /* FirebaseAppCheck */,
+				EE7915F1D72616B4E888902C /* GoogleSignIn */,
+				B734DB4E69134946295881CE /* GoogleSignInSwift */,
+			);
+			productName = GamePassbook;
+			productReference = 4EC888AFB6B97048A104A6E6 /* GamePassbook.app */;
+			productType = "com.apple.product-type.application";
+		};
+		3B827A46CF275E5C178234FB /* GamePassbookTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0DB93B5D5E3D4E835E5EB6B7 /* Build configuration list for PBXNativeTarget "GamePassbookTests" */;
+			buildPhases = (
+				B0409D7820BDF2EF4D01F065 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				72B2A7F4B3160C506B011952 /* PBXTargetDependency */,
+			);
+			name = GamePassbookTests;
+			packageProductDependencies = (
+			);
+			productName = GamePassbookTests;
+			productReference = 6C8314B910F86741BF31772B /* GamePassbookTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		74D65441B552EF545F57CEE8 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					058EDD89A9F57E4998189641 = {
+						DevelopmentTeam = "";
+					};
+					3B827A46CF275E5C178234FB = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = FC2A05A86FFE450AC00293BE /* Build configuration list for PBXProject "GamePassbook" */;
+			developmentRegion = "zh-Hant";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				"zh-Hant",
+			);
+			mainGroup = E37F3F61672D55BACC1C831A;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				503E54D44D69F2501EC027CD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				FA923F6AE4DD16A58FFFD6AB /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+				61A34CA608ACCB38230939EB /* XCRemoteSwiftPackageReference "Kingfisher" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = ABEF9C79845782AE5A370FC4 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				058EDD89A9F57E4998189641 /* GamePassbook */,
+				3B827A46CF275E5C178234FB /* GamePassbookTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1974AF37FD4FA286B702487A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				66B5F925E171E380CE75FC03 /* Assets.xcassets in Resources */,
+				D2B6D3D1CC76199EF1B23136 /* InfoPlist.xcstrings in Resources */,
+				349081938FF04404173608E4 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		20CE02371BC90890638FB373 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				80EC3ADB50BB20124328BB9D /* GamePassbookApp.swift in Sources */,
+				D237ADF8AF2623BA97BD400B /* RootView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0409D7820BDF2EF4D01F065 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92DFE8AC8B80E44087D7E9F3 /* GamePassbookTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		72B2A7F4B3160C506B011952 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 058EDD89A9F57E4998189641 /* GamePassbook */;
+			targetProxy = C059349CD36C21456717B572 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4534A35521447FE55E4A90BD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = GamePassbook/GamePassbook.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = GamePassbook/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.gamepassbook;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		68628F605808BB437C062FAD /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 988133F1055ADF029AA9F539 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		73CB9F3B4D7BF5F0548CF689 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.gamepassbook.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GamePassbook.app/GamePassbook";
+			};
+			name = Debug;
+		};
+		9524BC8A3595A98002A24880 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = GamePassbook/GamePassbook.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = GamePassbook/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.gamepassbook;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E9C6823917CB865389E0C905 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.gamepassbook.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GamePassbook.app/GamePassbook";
+			};
+			name = Release;
+		};
+		F8229232E531C47A388ECD26 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 988133F1055ADF029AA9F539 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0DB93B5D5E3D4E835E5EB6B7 /* Build configuration list for PBXNativeTarget "GamePassbookTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				73CB9F3B4D7BF5F0548CF689 /* Debug */,
+				E9C6823917CB865389E0C905 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DFAB7150EC5C9375A951CD33 /* Build configuration list for PBXNativeTarget "GamePassbook" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9524BC8A3595A98002A24880 /* Debug */,
+				4534A35521447FE55E4A90BD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FC2A05A86FFE450AC00293BE /* Build configuration list for PBXProject "GamePassbook" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F8229232E531C47A388ECD26 /* Debug */,
+				68628F605808BB437C062FAD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		503E54D44D69F2501EC027CD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.3.0;
+			};
+		};
+		61A34CA608ACCB38230939EB /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.17.1;
+			};
+		};
+		FA923F6AE4DD16A58FFFD6AB /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		00897B7C48B2EFCB315B368B /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 503E54D44D69F2501EC027CD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		26D9824E143F6BB4D978E74B /* FirebaseAILogic */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 503E54D44D69F2501EC027CD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAILogic;
+		};
+		4B2453B0A290CBDCB177EE19 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 503E54D44D69F2501EC027CD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		9EE38C3AA598A703FAF9F47C /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 61A34CA608ACCB38230939EB /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+		A7D7134B6838254C0B2142AF /* FirebaseAppCheck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 503E54D44D69F2501EC027CD /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAppCheck;
+		};
+		B734DB4E69134946295881CE /* GoogleSignInSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FA923F6AE4DD16A58FFFD6AB /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignInSwift;
+		};
+		EE7915F1D72616B4E888902C /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FA923F6AE4DD16A58FFFD6AB /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 74D65441B552EF545F57CEE8 /* Project object */;
+}

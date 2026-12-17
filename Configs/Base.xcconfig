@@ -1,0 +1,6 @@
+// 共用設定。私密值放在 Secrets.xcconfig（不進 git），檔案不存在時也能編譯。
+
+// Cloudflare Worker 網址，空字串代表使用 Mock。
+WORKER_BASE_URL =
+
+#include? "Secrets.xcconfig"
