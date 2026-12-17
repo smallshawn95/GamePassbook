@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# 私密設定（不能進 git）
+GoogleService-Info.plist
+Configs/Secrets.xcconfig
+Secrets.xcconfig
+
+# Cloudflare Worker
+worker/.dev.vars
+worker/node_modules/
+worker/.wrangler/
+
+# 編輯器
+.vscode/
+.idea/
