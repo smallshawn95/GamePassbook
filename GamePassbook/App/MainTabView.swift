@@ -10,23 +10,11 @@ struct MainTabView: View {
                 StatsView()
             }
             Tab("tab.leaderboard", systemImage: "trophy") {
-                ComingSoonView(title: "tab.leaderboard")
+                LeaderboardView()
             }
             Tab("tab.settings", systemImage: "gearshape") {
                 SettingsView()
             }
-        }
-    }
-}
-
-/// 還沒完成的分頁
-private struct ComingSoonView: View {
-    let title: LocalizedStringKey
-
-    var body: some View {
-        NavigationStack {
-            ContentUnavailableView("common.comingSoon", systemImage: "hammer")
-                .navigationTitle(title)
         }
     }
 }

@@ -18,6 +18,17 @@ final class ScreenshotTests: XCTestCase {
         return app
     }
 
+    /// 從登入畫面用示範帳號登入，回到收藏庫
+    @MainActor
+    private func launchSignedIn() -> XCUIApplication {
+        let app = launch(["-uiTestSession", "signedOut"])
+        let apple = app.buttons["login.apple"]
+        XCTAssertTrue(apple.waitForExistence(timeout: 10))
+        apple.tap()
+        XCTAssertTrue(app.buttons["library.add"].waitForExistence(timeout: 10))
+        return app
+    }
+
     @MainActor
     private func snap(_ app: XCUIApplication, _ name: String) {
         // 等動畫和圖片載入
@@ -142,5 +153,25 @@ final class ScreenshotTests: XCTestCase {
         app.buttons["login.guest"].tap()
         XCTAssertTrue(app.buttons["library.add"].waitForExistence(timeout: 10))
         snap(app, "after-delete")
+    }
+
+    @MainActor
+    func testLeaderboard() {
+        let app = launchSignedIn()
+        app.tabBars.buttons.element(boundBy: 2).tap()
+        XCTAssertTrue(app.buttons["metric.totalHours"].waitForExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 2)
+        snap(app, "leaderboard")
+
+        app.buttons["metric.totalSpent"].tap()
+        snap(app, "leaderboard-amounts")
+    }
+
+    @MainActor
+    func testLeaderboardGuest() {
+        let app = launch()
+        app.tabBars.buttons.element(boundBy: 2).tap()
+        XCTAssertTrue(app.buttons["leaderboard.signIn"].waitForExistence(timeout: 5))
+        snap(app, "leaderboard-guest")
     }
 }
