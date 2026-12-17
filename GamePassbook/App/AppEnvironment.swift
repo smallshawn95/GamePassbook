@@ -59,6 +59,7 @@ final class AppEnvironment {
             return mock(configuration: configuration)
         }
         if FirebaseApp.app() == nil {
+            AppCheckSetup.install()
             FirebaseApp.configure()
         }
 
@@ -82,7 +83,7 @@ final class AppEnvironment {
             leaderboard: FirestoreLeaderboardService(),
             steamPlaytime: steamPlaytime,
             steamLinks: FirestoreSteamLinkService(),
-            ai: mock.ai,
+            ai: FirebaseAIService(),
             reports: FirestoreReportService()
         )
     }

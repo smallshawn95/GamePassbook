@@ -1140,6 +1140,40 @@
         }
       }
     },
+    "error.aiBlocked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The AI couldn’t handle that. Try wording it differently."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 無法處理這段內容，請換個說法再試一次。"
+          }
+        }
+      }
+    },
+    "error.aiUnavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI is unavailable right now. Try again later."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 暫時無法使用，請稍後再試。"
+          }
+        }
+      }
+    },
     "error.groupNotFound" : {
       "extractionState" : "manual",
       "localizations" : {
