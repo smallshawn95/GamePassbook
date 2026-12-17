@@ -19,6 +19,9 @@ struct LibraryView: View {
                 }
             }
             .navigationTitle("tab.library")
+            .navigationDestination(for: OwnedGame.self) { game in
+                GameDetailView(game: game)
+            }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button("library.add", systemImage: "plus") { isAdding = true }
@@ -59,7 +62,9 @@ struct LibraryView: View {
 
             Section {
                 ForEach(games) { game in
-                    LibraryRow(game: game)
+                    NavigationLink(value: game) {
+                        LibraryRow(game: game)
+                    }
                         .swipeActions(edge: .trailing) {
                             Button("common.delete", systemImage: "trash", role: .destructive) {
                                 delete(game)
