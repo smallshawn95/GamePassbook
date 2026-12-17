@@ -4,6 +4,7 @@ import SwiftUI
 struct LibraryView: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(\.modelContext) private var modelContext
+    @Environment(SessionStore.self) private var session
     @Query private var games: [OwnedGame]
 
     @State private var filter = LibraryFilter()
@@ -139,7 +140,7 @@ struct LibraryView: View {
 
     private func delete(_ game: OwnedGame) {
         do {
-            try LibraryRepository(context: modelContext).delete(game)
+            try LibraryRepository(context: modelContext, session: session).delete(game)
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -173,5 +174,6 @@ extension Optional where Wrapped == String {
 #Preview {
     LibraryView()
         .environment(AppEnvironment.mock())
+        .environment(SessionStore.preview())
         .modelContainer(PreviewData.container)
 }

@@ -186,4 +186,5 @@ private struct SearchResultRow: View {
 #Preview {
     AddGameView(catalog: LocalGameCatalogService())
         .modelContainer(PreviewData.container)
+        .environment(SessionStore.preview())
 }

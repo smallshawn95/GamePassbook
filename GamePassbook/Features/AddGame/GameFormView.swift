@@ -14,6 +14,7 @@ struct GameFormView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
+    @Environment(SessionStore.self) private var session
 
     @State private var draft: GameDraft
     @State private var errorMessage: String?
@@ -83,7 +84,7 @@ struct GameFormView: View {
     }
 
     private func save() {
-        let repository = LibraryRepository(context: modelContext)
+        let repository = LibraryRepository(context: modelContext, session: session)
         do {
             switch mode {
             case .add:
@@ -103,4 +104,5 @@ struct GameFormView: View {
 #Preview("Add") {
     GameFormView(mode: .add())
         .modelContainer(PreviewData.container)
+        .environment(SessionStore.preview())
 }

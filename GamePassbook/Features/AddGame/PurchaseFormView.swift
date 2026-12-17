@@ -7,6 +7,8 @@ struct PurchaseFormView: View {
     var onSaved: () -> Void
 
     @Environment(\.modelContext) private var modelContext
+
+    @Environment(SessionStore.self) private var session
     /// 收藏庫裡已經有同一款遊戲的紀錄（例如送禮會買第二份）
     @Query private var sameGameRecords: [OwnedGame]
 
@@ -116,7 +118,7 @@ struct PurchaseFormView: View {
 
     private func save() {
         do {
-            try LibraryRepository(context: modelContext).add(draft.makeGame())
+            try LibraryRepository(context: modelContext, session: session).add(draft.makeGame())
             onSaved()
         } catch {
             errorMessage = error.localizedDescription
@@ -134,4 +136,5 @@ struct PurchaseFormView: View {
         )
     }
     .modelContainer(PreviewData.container)
+    .environment(SessionStore.preview())
 }

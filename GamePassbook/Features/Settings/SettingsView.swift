@@ -44,4 +44,5 @@ private extension Bundle {
 #Preview {
     SettingsView()
         .environment(AppEnvironment.mock())
+        .environment(SessionStore.preview())
 }

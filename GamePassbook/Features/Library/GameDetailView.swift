@@ -6,6 +6,7 @@ struct GameDetailView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
+    @Environment(SessionStore.self) private var session
 
     @State private var isEditing = false
     @State private var isConfirmingDelete = false
@@ -91,7 +92,7 @@ struct GameDetailView: View {
 
     private func delete() {
         do {
-            try LibraryRepository(context: modelContext).delete(game)
+            try LibraryRepository(context: modelContext, session: session).delete(game)
             dismiss()
         } catch {
             errorMessage = error.localizedDescription
@@ -104,4 +105,5 @@ struct GameDetailView: View {
         GameDetailView(game: PreviewData.sampleGame)
     }
     .modelContainer(PreviewData.container)
+    .environment(SessionStore.preview())
 }

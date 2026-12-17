@@ -34,5 +34,6 @@ private struct ComingSoonView: View {
 #Preview {
     MainTabView()
         .environment(AppEnvironment.mock())
+        .environment(SessionStore.preview())
         .modelContainer(PreviewData.container)
 }

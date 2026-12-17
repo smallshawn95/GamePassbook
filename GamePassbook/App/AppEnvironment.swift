@@ -66,7 +66,7 @@ final class AppEnvironment {
             configuration: configuration,
             auth: FirebaseAuthService(),
             catalog: FirestoreGameCatalogService(),
-            librarySync: mock.librarySync,
+            librarySync: FirestoreLibrarySync(),
             leaderboard: mock.leaderboard,
             steamPlaytime: mock.steamPlaytime,
             ai: mock.ai,
