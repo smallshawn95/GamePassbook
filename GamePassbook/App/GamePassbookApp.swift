@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 @main
@@ -9,5 +10,6 @@ struct GamePassbookApp: App {
             RootView()
                 .environment(environment)
         }
+        .modelContainer(for: OwnedGame.self)
     }
 }
