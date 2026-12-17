@@ -4030,6 +4030,57 @@
         }
       }
     },
+    "steamID.error.empty" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a Steam ID or profile URL."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請輸入 Steam ID 或個人檔案網址。"
+          }
+        }
+      }
+    },
+    "steamID.error.invalid" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That doesn’t look like a Steam ID. Enter the 17-digit number or your steamcommunity.com profile URL."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看不懂這個 Steam ID。請輸入 17 碼數字，或 steamcommunity.com 的個人檔案網址。"
+          }
+        }
+      }
+    },
+    "steamID.error.notSteamCommunity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste your steamcommunity.com profile URL, not a store page."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請貼上 steamcommunity.com 的個人檔案網址，不是商店頁面的網址。"
+          }
+        }
+      }
+    },
     "tab.leaderboard" : {
       "extractionState" : "manual",
       "localizations" : {
