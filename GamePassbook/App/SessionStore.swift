@@ -25,6 +25,7 @@ final class SessionStore {
     @ObservationIgnored private let auth: any AuthServicing
     @ObservationIgnored private let sync: any LibrarySyncing
     @ObservationIgnored private let leaderboard: any LeaderboardServicing
+    @ObservationIgnored private let steamLinks: any SteamLinkServicing
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let logger = Logger(subsystem: "com.example.gamepassbook", category: "Session")
     @ObservationIgnored private var statsUploadTask: Task<Void, Never>?
@@ -36,11 +37,13 @@ final class SessionStore {
         auth: any AuthServicing,
         sync: any LibrarySyncing,
         leaderboard: any LeaderboardServicing,
+        steamLinks: any SteamLinkServicing,
         defaults: UserDefaults = .standard
     ) {
         self.auth = auth
         self.sync = sync
         self.leaderboard = leaderboard
+        self.steamLinks = steamLinks
         self.defaults = defaults
         showAmounts = defaults.bool(forKey: Self.showAmountsKey)
 
@@ -89,13 +92,17 @@ final class SessionStore {
     }
 
     /// 刪除帳號（App Store 審查指南 5.1.1(v) 要求 App 內可以刪除帳號）。
-    /// 順序：重新驗證 → 刪除雲端收藏庫 → 刪除排行榜公開資料並退出群組 → 刪除登入帳號 → 清空本機。
+    /// 順序：重新驗證 → 刪除雲端收藏庫 → 釋放 Steam ID → 刪除排行榜公開資料並退出群組 → 刪除登入帳號 → 清空本機。
     /// 雲端資料要在刪除登入帳號之前刪，因為 Firestore 規則要求登入狀態才能刪除自己的資料。
     /// 中途失敗時仍維持登入，使用者可以再試一次。
     func deleteAccount(reauthenticatingWith credential: SignInCredential, context: ModelContext) async throws {
         guard let uid = user?.uid else { throw ServiceError.notSignedIn }
         try await auth.reauthenticate(with: credential)
         try await sync.deleteAll(uid: uid)
+        // 釋放 Steam ID，讓這個 Steam 帳號之後可以被重新連結
+        if let link = try await steamLinks.currentLink(uid: uid) {
+            try await steamLinks.unlink(steamID: link.steamID, uid: uid)
+        }
         try await leaderboard.removeProfile(uid: uid)
         try await auth.deleteAccount()
         statsUploadTask?.cancel()

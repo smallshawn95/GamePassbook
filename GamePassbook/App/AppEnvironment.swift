@@ -22,6 +22,7 @@ final class AppEnvironment {
     let librarySync: any LibrarySyncing
     let leaderboard: any LeaderboardServicing
     let steamPlaytime: any SteamPlaytimeServicing
+    let steamLinks: any SteamLinkServicing
     let ai: any AIServicing
     let reports: any ReportServicing
 
@@ -33,6 +34,7 @@ final class AppEnvironment {
         librarySync: any LibrarySyncing,
         leaderboard: any LeaderboardServicing,
         steamPlaytime: any SteamPlaytimeServicing,
+        steamLinks: any SteamLinkServicing,
         ai: any AIServicing,
         reports: any ReportServicing
     ) {
@@ -43,6 +45,7 @@ final class AppEnvironment {
         self.librarySync = librarySync
         self.leaderboard = leaderboard
         self.steamPlaytime = steamPlaytime
+        self.steamLinks = steamLinks
         self.ai = ai
         self.reports = reports
     }
@@ -61,14 +64,24 @@ final class AppEnvironment {
 
         // 還沒有正式實作的服務暫時使用 Mock，之後的階段陸續替換
         let mock = mock(configuration: configuration)
+        let auth = FirebaseAuthService()
+
+        // 沒有設定 Worker 網址時，遊玩時數仍使用示範資料（Steam 連結本身照樣寫入 Firestore）
+        let steamPlaytime: any SteamPlaytimeServicing = if let workerURL = configuration.workerBaseURL {
+            WorkerSteamPlaytimeService(baseURL: workerURL, idToken: { try await auth.idToken() })
+        } else {
+            mock.steamPlaytime
+        }
+
         return AppEnvironment(
             mode: .live,
             configuration: configuration,
-            auth: FirebaseAuthService(),
+            auth: auth,
             catalog: FirestoreGameCatalogService(),
             librarySync: FirestoreLibrarySync(),
             leaderboard: FirestoreLeaderboardService(),
-            steamPlaytime: mock.steamPlaytime,
+            steamPlaytime: steamPlaytime,
+            steamLinks: FirestoreSteamLinkService(),
             ai: mock.ai,
             reports: FirestoreReportService()
         )
@@ -84,6 +97,7 @@ final class AppEnvironment {
             librarySync: NoopLibrarySync(),
             leaderboard: MockLeaderboardService(),
             steamPlaytime: MockSteamPlaytimeService(),
+            steamLinks: MockSteamLinkService(),
             ai: MockAIService(),
             reports: MockReportService()
         )

@@ -13,7 +13,8 @@ struct GamePassbookApp: App {
         _session = State(initialValue: SessionStore(
             auth: environment.auth,
             sync: environment.librarySync,
-            leaderboard: environment.leaderboard
+            leaderboard: environment.leaderboard,
+            steamLinks: environment.steamLinks
         ))
     }
 

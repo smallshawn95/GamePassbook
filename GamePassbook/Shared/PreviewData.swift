@@ -31,6 +31,7 @@ extension SessionStore {
             auth: MockAuthService(defaults: defaults),
             sync: NoopLibrarySync(),
             leaderboard: MockLeaderboardService(),
+            steamLinks: MockSteamLinkService(suiteName: "preview.session"),
             defaults: defaults
         )
     }
