@@ -4795,6 +4795,57 @@
         }
       }
     },
+    "steamSync.cooldown %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playtime was just updated. Try again in %lld min."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遊玩時數剛更新過，%lld 分鐘後才能再更新"
+          }
+        }
+      }
+    },
+    "steamSync.upToDate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playtime is up to date"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遊玩時數已是最新"
+          }
+        }
+      }
+    },
+    "steamSync.updated %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updated playtime for %lld games from Steam"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已從 Steam 更新 %lld 款遊戲的遊玩時數"
+          }
+        }
+      }
+    },
     "tab.leaderboard" : {
       "extractionState" : "manual",
       "localizations" : {

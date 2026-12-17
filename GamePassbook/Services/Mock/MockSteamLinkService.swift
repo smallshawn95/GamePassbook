@@ -18,6 +18,14 @@ actor MockSteamLinkService: SteamLinkServicing {
         defaults = suiteName.flatMap(UserDefaults.init(suiteName:)) ?? .standard
     }
 
+    #if DEBUG
+    /// UI 測試用：清掉示範模式存的 Steam 連結
+    nonisolated static func resetStoredLink(in defaults: UserDefaults) {
+        defaults.removeObject(forKey: Keys.steamID)
+        defaults.removeObject(forKey: Keys.lastSync)
+    }
+    #endif
+
     func currentLink(uid: String) async throws -> SteamLink? {
         guard let steamID = defaults.string(forKey: Keys.steamID) else { return nil }
         return SteamLink(steamID: steamID, lastSync: defaults.object(forKey: Keys.lastSync) as? Date)

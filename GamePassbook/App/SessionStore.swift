@@ -241,6 +241,10 @@ final class SessionStore {
     #if DEBUG
     /// UI 測試用：啟動參數 `-uiTestSession guest|signedOut` 直接指定登入狀態
     private func applyUITestOverride() {
+        // 每次 UI 測試都從「沒有連結 Steam」開始，避免上一個測試留下的狀態
+        if defaults.string(forKey: "uiTestSession") != nil {
+            MockSteamLinkService.resetStoredLink(in: defaults)
+        }
         switch defaults.string(forKey: "uiTestSession") {
         case "guest":
             try? auth.signOut()

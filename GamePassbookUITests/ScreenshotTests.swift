@@ -317,4 +317,29 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.buttons["settings.steamImport"].firstMatch.waitForExistence(timeout: 5))
         snap(app, "steam-settings")
     }
+
+    @MainActor
+    func testSteamSync() {
+        let app = launchSignedIn()
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        let steamRow = app.buttons["settings.steam"].firstMatch
+        XCTAssertTrue(steamRow.waitForExistence(timeout: 5))
+        steamRow.tap()
+        let field = app.textFields["steamID.field"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("76561198000000000\n")
+        XCTAssertTrue(app.buttons["steamID.unlink"].firstMatch.waitForExistence(timeout: 8))
+
+        // 剛同步過，下拉更新會提示要等 10 分鐘
+        app.tabBars.buttons.element(boundBy: 0).tap()
+        let top = app.cells.element(boundBy: 1)
+        XCTAssertTrue(top.waitForExistence(timeout: 5))
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))
+        let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85))
+        start.press(forDuration: 0.1, thenDragTo: end)
+        let message = app.descendants(matching: .any)["library.refreshMessage"].firstMatch
+        XCTAssertTrue(message.waitForExistence(timeout: 8))
+        snap(app, "steam-cooldown")
+    }
 }

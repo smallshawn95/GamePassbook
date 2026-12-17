@@ -5,12 +5,15 @@ struct LibraryView: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(\.modelContext) private var modelContext
     @Environment(SessionStore.self) private var session
+    @Environment(SteamStore.self) private var steam
     @Query private var games: [OwnedGame]
 
     @State private var filter = LibraryFilter()
     @State private var isAdding = false
     @State private var editingGame: OwnedGame?
     @State private var errorMessage: String?
+    /// 下拉更新後顯示在清單頂部的結果
+    @State private var refreshMessage: String?
 
     var body: some View {
         NavigationStack {
@@ -67,10 +70,16 @@ struct LibraryView: View {
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
             } footer: {
-                if filter.isFiltering {
-                    Button("library.filter.clear") { filter.clearFilters() }
-                        .font(.footnote)
+                VStack(alignment: .leading, spacing: 4) {
+                    if let refreshMessage {
+                        Label(refreshMessage, systemImage: "arrow.triangle.2.circlepath")
+                            .accessibilityIdentifier("library.refreshMessage")
+                    }
+                    if filter.isFiltering {
+                        Button("library.filter.clear") { filter.clearFilters() }
+                    }
                 }
+                .font(.footnote)
             }
 
             if visible.isEmpty {
@@ -98,6 +107,7 @@ struct LibraryView: View {
             }
         }
         .searchable(text: $filter.searchText, prompt: Text("library.search.prompt"))
+        .refreshable { await refresh() }
     }
 
     private var sortFilterMenu: some View {
@@ -135,6 +145,27 @@ struct LibraryView: View {
                     ? "line.3.horizontal.decrease.circle.fill"
                     : "line.3.horizontal.decrease.circle"
             )
+        }
+    }
+
+    /// 下拉更新：和雲端合併收藏庫，有連結 Steam 時也更新遊玩時數（10 分鐘內只能一次）
+    private func refresh() async {
+        guard let uid = session.user?.uid else { return }
+        await session.syncLibrary(context: modelContext)
+        do {
+            switch try await steam.manualSync(uid: uid, context: modelContext, session: session) {
+            case .synced(let count) where count > 0:
+                refreshMessage = String(localized: "steamSync.updated \(count)")
+            case .synced:
+                refreshMessage = String(localized: "steamSync.upToDate")
+            case .coolingDown(let remaining):
+                let minutes = Int((remaining / 60).rounded(.up))
+                refreshMessage = String(localized: "steamSync.cooldown \(minutes)")
+            case .notLinked:
+                refreshMessage = nil
+            }
+        } catch {
+            errorMessage = error.localizedDescription
         }
     }
 
