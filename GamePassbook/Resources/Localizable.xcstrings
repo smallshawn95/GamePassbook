@@ -5882,6 +5882,176 @@
           }
         }
       }
+    },
+    "tip.addGame.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for a game and its cover, full price and genres fill in automatically. You can also use + in the top corner."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋遊戲名稱，會自動帶入封面、原價和類型。之後也可以按右上角的「＋」新增。"
+          }
+        }
+      }
+    },
+    "tip.addGame.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Your First Game"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新增第一款遊戲"
+          }
+        }
+      }
+    },
+    "tip.aiAdd.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Just say “Bought Hades for $90 yesterday” and AI finds the game, price and date for you."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接說「昨天特賣 90 塊買了 Hades」，AI 會幫你找出遊戲、金額和日期。"
+          }
+        }
+      }
+    },
+    "tip.aiAdd.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add with One Sentence"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用一句話新增"
+          }
+        }
+      }
+    },
+    "tip.leaderboardPrivacy.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don’t want others to see how much you spend? Turn off Show Amounts in Settings. You can still rank by games owned and hours played."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不想讓別人看到你花了多少？在「設定」關閉「公開金額」，仍然可以參加遊戲數量和遊玩時數排行。"
+          }
+        }
+      }
+    },
+    "tip.leaderboardPrivacy.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep Your Amounts Private"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可以隱藏金額"
+          }
+        }
+      }
+    },
+    "tip.steamID.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link your Steam account in Settings and playtime syncs automatically."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在「設定」連結 Steam 帳號，遊玩時數會自動同步，不用一款一款填。"
+          }
+        }
+      }
+    },
+    "tip.steamID.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill In Playtime Automatically"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動帶入遊玩時數"
+          }
+        }
+      }
+    },
+    "tip.steamSearch.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This game isn’t in the shared catalog yet. Search Steam for more results."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共用資料裡還沒有這款遊戲，到 Steam 搜尋更多結果看看。"
+          }
+        }
+      }
+    },
+    "tip.steamSearch.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t Find It?"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到嗎？"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

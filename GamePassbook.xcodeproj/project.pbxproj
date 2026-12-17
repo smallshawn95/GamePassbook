@@ -108,6 +108,7 @@
 		D185BD09E65C48AFA4566329 /* OwnedGameTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34442268EADB00A2A0BA910D /* OwnedGameTests.swift */; };
 		D237ADF8AF2623BA97BD400B /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A7E346C81F617B692CE791A /* RootView.swift */; };
 		D2B6D3D1CC76199EF1B23136 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA8FAEB8FD82859BB0E1711C /* InfoPlist.xcstrings */; };
+		D5A63220903C2AB8D75E2F8F /* AppTips.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD82D6E5DC87E9670F42CDDC /* AppTips.swift */; };
 		D5D9299FE57E037BE4E81061 /* LocalGameCatalogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAD6780BFA31C79E97B37AA5 /* LocalGameCatalogService.swift */; };
 		D7F57A5F08B67E97B5A92717 /* LeaderboardSettingsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD3E701170A8798E6DF5CF6A /* LeaderboardSettingsSection.swift */; };
 		D9FF85CF8ED3F29BB2D28702 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C78294333576FB2BCA31E389 /* AuthService.swift */; };
@@ -252,6 +253,7 @@
 		CB02FE313ED445A9B1917981 /* AppleSignInNonceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSignInNonceTests.swift; sourceTree = "<group>"; };
 		CCC604C395372FE7FA8AEF85 /* LeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaderboardView.swift; sourceTree = "<group>"; };
 		CCFFD2E41AC6D96E67115F48 /* PlaytimeSyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaytimeSyncTests.swift; sourceTree = "<group>"; };
+		CD82D6E5DC87E9670F42CDDC /* AppTips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTips.swift; sourceTree = "<group>"; };
 		CEF26040A900082BD22A8013 /* LibraryFilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryFilterTests.swift; sourceTree = "<group>"; };
 		D00342D0821EF17B1322D4E2 /* StatCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatCard.swift; sourceTree = "<group>"; };
 		D1076DE9998A058CFF298543 /* SteamIDInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamIDInput.swift; sourceTree = "<group>"; };
@@ -363,6 +365,7 @@
 			isa = PBXGroup;
 			children = (
 				EC151525EEA6C3BA723D92DB /* Components */,
+				CD82D6E5DC87E9670F42CDDC /* AppTips.swift */,
 				DC404909D137AB08486839F7 /* Formatters.swift */,
 				39694B276F72E5FC5E78E2DF /* Optional+IsPresent.swift */,
 				5122DA1043C67355AF2ED7C3 /* PreviewData.swift */,
@@ -741,6 +744,7 @@
 				ED057BAFFEAE1820D0F7D0C5 /* AppCheckSetup.swift in Sources */,
 				F980A4E8AF8D28E80C89F859 /* AppConfiguration.swift in Sources */,
 				7CC70ECC1DC944F0439A1319 /* AppEnvironment.swift in Sources */,
+				D5A63220903C2AB8D75E2F8F /* AppTips.swift in Sources */,
 				C0B221FE8E6E63D336789E83 /* AppUser.swift in Sources */,
 				C4994C2863CDEB00142E93AF /* AppleSignInNonce.swift in Sources */,
 				D9FF85CF8ED3F29BB2D28702 /* AuthService.swift in Sources */,

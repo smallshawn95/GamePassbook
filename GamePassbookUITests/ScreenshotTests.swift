@@ -20,8 +20,8 @@ final class ScreenshotTests: XCTestCase {
 
     /// 從登入畫面用示範帳號登入，回到收藏庫
     @MainActor
-    private func launchSignedIn() -> XCUIApplication {
-        let app = launch(["-uiTestSession", "signedOut"])
+    private func launchSignedIn(_ arguments: [String] = []) -> XCUIApplication {
+        let app = launch(["-uiTestSession", "signedOut"] + arguments)
         let apple = app.buttons["login.apple"]
         XCTAssertTrue(apple.waitForExistence(timeout: 10))
         apple.tap()
@@ -429,5 +429,45 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(share.waitForExistence(timeout: 30))
         snap(app, "ai-insight-done")
         app.buttons["aiInsight.done"].firstMatch.tap()
+    }
+
+    @MainActor
+    func testTips() {
+        // 忽略顯示條件，讓 5 個 Tip 都出現
+        let app = launchSignedIn(["-uiTestTips", "show"])
+        // 泡泡 Tip 出現得比較慢，多等一下
+        Thread.sleep(forTimeInterval: 2)
+        snap(app, "tip-library")
+
+        // 「＋」上的泡泡會吃掉第一下點擊，點到新增畫面出現為止
+        let add = app.buttons["library.add"].firstMatch
+        let aiEntry = app.buttons["add.ai"].firstMatch
+        for _ in 0..<3 where !aiEntry.exists {
+            add.tap()
+            _ = aiEntry.waitForExistence(timeout: 3)
+        }
+        XCTAssertTrue(aiEntry.exists)
+        snap(app, "tip-add")
+
+        let search = app.searchFields.firstMatch
+        search.tap()
+        search.typeText("zzzz")
+        XCTAssertTrue(app.buttons["add.searchSteam"].firstMatch.waitForExistence(timeout: 8))
+        snap(app, "tip-steam-search")
+        // 重新啟動再看排行榜，比關掉搜尋列和新增畫面穩定
+        app.terminate()
+        let leaderboardApp = launchSignedIn(["-uiTestTips", "show"])
+        leaderboardApp.tabBars.buttons.element(boundBy: 2).tap()
+        XCTAssertTrue(leaderboardApp.buttons["leaderboard.groups"].firstMatch.waitForExistence(timeout: 8))
+        snap(leaderboardApp, "tip-leaderboard")
+    }
+
+    @MainActor
+    func testAddGameTip() {
+        // 空收藏庫，只顯示「＋」上的泡泡
+        let app = launch(["-uiTestTips", "addGame", "-uiTestEmptyLibrary", "YES"])
+        XCTAssertTrue(app.buttons["library.add"].firstMatch.waitForExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 2)
+        snap(app, "tip-add-game")
     }
 }

@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import TipKit
 
 struct LibraryView: View {
     @Environment(AppEnvironment.self) private var environment
@@ -14,6 +15,10 @@ struct LibraryView: View {
     @State private var errorMessage: String?
     /// 下拉更新後顯示在清單頂部的結果
     @State private var refreshMessage: String?
+    @State private var isShowingSteamIDTip = false
+
+    private let addGameTip = AddGameTip()
+    private let steamIDTip = SteamIDTip()
 
     var body: some View {
         NavigationStack {
@@ -33,8 +38,11 @@ struct LibraryView: View {
                     if !games.isEmpty { sortFilterMenu }
                 }
                 ToolbarItem(placement: .primaryAction) {
-                    Button("library.add", systemImage: "plus") { isAdding = true }
-                        .accessibilityIdentifier("library.add")
+                    Button("library.add", systemImage: "plus") {
+                        addGameTip.invalidate(reason: .actionPerformed)
+                        isAdding = true
+                    }
+                    .accessibilityIdentifier("library.add")
                 }
             }
             .sheet(isPresented: $isAdding) {
@@ -42,6 +50,10 @@ struct LibraryView: View {
             }
             .sheet(item: $editingGame) { game in
                 GameFormView(mode: .edit(game))
+            }
+            .tipAvailability(steamIDTip, isAvailable: $isShowingSteamIDTip)
+            .task(id: TipInputs(games: games, isSignedIn: session.user != nil, steamState: steam.linkState)) {
+                updateTipParameters()
             }
             .alert("common.error", isPresented: $errorMessage.isPresent) {
                 Button("common.ok", role: .cancel) {}
@@ -57,14 +69,23 @@ struct LibraryView: View {
         } description: {
             Text("library.empty.message")
         } actions: {
-            Button("library.add") { isAdding = true }
-                .buttonStyle(.borderedProminent)
+            Button("library.add") {
+                addGameTip.invalidate(reason: .actionPerformed)
+                isAdding = true
+            }
+            .buttonStyle(.borderedProminent)
+            // 不確定處：iOS 27 工具列按鈕上的 popoverTip 不會顯示，所以指向空狀態的「新增遊戲」按鈕（和「＋」是同一個動作）
+            .popoverTip(addGameTip)
         }
     }
 
     private var list: some View {
         let visible = filter.apply(to: games)
         return List {
+            if isShowingSteamIDTip {
+                TipSection(tip: steamIDTip)
+            }
+
             Section {
                 LibrarySummaryView(games: visible)
                     .listRowInsets(EdgeInsets())
@@ -146,6 +167,33 @@ struct LibraryView: View {
                     : "line.3.horizontal.decrease.circle"
             )
         }
+    }
+
+    /// Tip 的顯示條件跟著收藏庫和登入狀態更新
+    private struct TipInputs: Equatable {
+        var count: Int
+        var withPlaytime: Int
+        var isSignedIn: Bool
+        var isLinked: Bool?
+
+        init(games: [OwnedGame], isSignedIn: Bool, steamState: SteamStore.LinkState) {
+            count = games.count
+            withPlaytime = games.filter { ($0.playtimeHours ?? 0) > 0 }.count
+            self.isSignedIn = isSignedIn
+            isLinked = switch steamState {
+            case .unknown: nil
+            case .notLinked: false
+            case .linked: true
+            }
+        }
+    }
+
+    private func updateTipParameters() {
+        let inputs = TipInputs(games: games, isSignedIn: session.user != nil, steamState: steam.linkState)
+        AddGameTip.libraryIsEmpty = inputs.count == 0
+        SteamIDTip.gamesWithPlaytime = inputs.withPlaytime
+        // 還不知道有沒有連結時先不顯示
+        SteamIDTip.canLinkSteam = inputs.isSignedIn && inputs.isLinked == false
     }
 
     /// 下拉更新：和雲端合併收藏庫，有連結 Steam 時也更新遊玩時數（10 分鐘內只能一次）

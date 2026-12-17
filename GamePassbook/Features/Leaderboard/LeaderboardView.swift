@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 struct LeaderboardView: View {
     @Environment(SessionStore.self) private var session
@@ -47,9 +48,16 @@ private struct LeaderboardContent: View {
     @State private var model = LeaderboardModel()
     @State private var isShowingGroups = false
     @State private var entryToReport: LeaderboardEntry?
+    @State private var isShowingPrivacyTip = false
+
+    private let privacyTip = LeaderboardPrivacyTip()
 
     var body: some View {
         List {
+            if isShowingPrivacyTip {
+                TipSection(tip: privacyTip)
+            }
+
             Section {
                 scopePicker
                 metricPicker
@@ -61,6 +69,7 @@ private struct LeaderboardContent: View {
 
             rowsSection
         }
+        .tipAvailability(privacyTip, isAvailable: $isShowingPrivacyTip)
         .task {
             await model.loadGroups(service: environment.leaderboard, uid: user.uid)
         }

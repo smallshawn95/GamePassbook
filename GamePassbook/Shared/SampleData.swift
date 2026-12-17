@@ -36,6 +36,12 @@ enum SampleData {
     @MainActor
     static func seedIfRequested(into context: ModelContext) {
         let defaults = UserDefaults.standard
+        // UI 測試要看空收藏庫時：清空後不放範例資料
+        if defaults.bool(forKey: "uiTestEmptyLibrary") {
+            try? context.delete(model: OwnedGame.self)
+            try? context.save()
+            return
+        }
         guard defaults.bool(forKey: "seedSampleData") else { return }
         if defaults.string(forKey: "uiTestSession") != nil {
             try? context.delete(model: OwnedGame.self)

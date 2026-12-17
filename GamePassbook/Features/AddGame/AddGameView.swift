@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 /// 新增遊戲：搜尋共用資料 → 在 Steam 搜尋更多 → 選定後填購買資訊。找不到可以手動輸入。
 struct AddGameView: View {
@@ -6,6 +7,11 @@ struct AddGameView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var model: AddGameModel
     @State private var isManualEntry = false
+    @State private var isShowingAIAddTip = false
+    @State private var isShowingSteamSearchTip = false
+
+    private let aiAddTip = AIAddTip()
+    private let steamSearchTip = SteamSearchTip()
 
     init(catalog: any GameCatalogServicing) {
         _model = State(initialValue: AddGameModel(catalog: catalog))
@@ -15,6 +21,9 @@ struct AddGameView: View {
         NavigationStack {
             List {
                 if model.trimmedQuery.isEmpty {
+                    if isShowingAIAddTip {
+                        TipSection(tip: aiAddTip)
+                    }
                     aiSection
                     ContentUnavailableView {
                         Label("add.empty.title", systemImage: "magnifyingglass")
@@ -36,11 +45,20 @@ struct AddGameView: View {
             )
             .autocorrectionDisabled()
             .task(id: model.query) { await model.queryChanged() }
+            .tipAvailability(aiAddTip, isAvailable: $isShowingAIAddTip)
+            .tipAvailability(steamSearchTip, isAvailable: $isShowingSteamSearchTip)
+            .onChange(of: model.catalogPhase) { _, phase in
+                // 共用資料搜尋不到時，才提示可以到 Steam 搜尋
+                if phase == .loaded {
+                    SteamSearchTip.catalogHadNoResults = model.catalogResults.isEmpty
+                }
+            }
             .navigationTitle("add.title")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("common.cancel") { dismiss() }
+                        .accessibilityIdentifier("add.cancel")
                 }
             }
             .navigationDestination(item: $model.selection) { selection in
@@ -87,10 +105,14 @@ struct AddGameView: View {
 
     @ViewBuilder
     private var steamSection: some View {
+        if isShowingSteamSearchTip && model.steamPhase == .idle {
+            TipSection(tip: steamSearchTip)
+        }
         Section {
             switch model.steamPhase {
             case .idle:
                 Button {
+                    steamSearchTip.invalidate(reason: .actionPerformed)
                     Task { await model.searchSteam() }
                 } label: {
                     Label("add.searchSteam \(model.trimmedQuery)", systemImage: "magnifyingglass.circle")

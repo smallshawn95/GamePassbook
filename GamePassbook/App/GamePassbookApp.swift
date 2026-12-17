@@ -9,6 +9,7 @@ struct GamePassbookApp: App {
     @State private var steam: SteamStore
 
     init() {
+        AppTips.configure()
         let environment = AppEnvironment.bootstrap()
         _environment = State(initialValue: environment)
         _session = State(initialValue: SessionStore(

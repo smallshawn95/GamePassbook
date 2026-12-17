@@ -55,7 +55,10 @@ struct AIQuickAddView: View {
                 .accessibilityIdentifier("aiAdd.save")
             }
         }
-        .onAppear { isFieldFocused = true }
+        .onAppear {
+            isFieldFocused = true
+            AIAddTip().invalidate(reason: .actionPerformed)
+        }
     }
 
     // MARK: - 區塊
