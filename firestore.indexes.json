@@ -1,0 +1,29 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "users",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "showAmounts", "order": "ASCENDING" },
+        { "fieldPath": "stats.totalSpent", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "users",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "showAmounts", "order": "ASCENDING" },
+        { "fieldPath": "stats.totalValue", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "users",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "showAmounts", "order": "ASCENDING" },
+        { "fieldPath": "stats.totalSaved", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
