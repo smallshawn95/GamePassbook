@@ -4,7 +4,7 @@ struct MainTabView: View {
     var body: some View {
         TabView {
             Tab("tab.library", systemImage: "books.vertical") {
-                ComingSoonView(title: "tab.library")
+                LibraryView()
             }
             Tab("tab.stats", systemImage: "chart.bar.xaxis") {
                 ComingSoonView(title: "tab.stats")

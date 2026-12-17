@@ -1,0 +1,52 @@
+import SwiftUI
+
+struct LibraryRow: View {
+    let game: OwnedGame
+
+    var body: some View {
+        HStack(spacing: 12) {
+            GameCoverView(url: game.headerURL)
+                .frame(width: 92)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(game.name)
+                    .font(.headline)
+                    .lineLimit(2)
+                HStack(spacing: 6) {
+                    Text(game.purchaseDate.shortDate)
+                    if let hours = game.playtimeHours {
+                        Text(verbatim: "·")
+                            .accessibilityHidden(true)
+                        Text("common.hours \(hours.hoursText)")
+                    }
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
+
+            Spacer(minLength: 8)
+
+            VStack(alignment: .trailing, spacing: 4) {
+                Text(game.purchasePrice.twd)
+                    .font(.body.weight(.semibold))
+                    .monospacedDigit()
+                if game.savedAmount > 0 {
+                    Text(game.originalPrice.twd)
+                        .font(.caption)
+                        .strikethrough()
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel(Text("library.row.originalPrice \(game.originalPrice.twd)"))
+                }
+            }
+        }
+        .padding(.vertical, 2)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+#Preview {
+    List {
+        LibraryRow(game: PreviewData.sampleGame)
+    }
+    .modelContainer(PreviewData.container)
+}
