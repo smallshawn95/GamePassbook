@@ -15,6 +15,9 @@ struct CatalogGame: Codable, Hashable, Sendable, Identifiable {
     var id: Int { appID }
 
     var headerImageURL: URL? { headerImage.flatMap(URL.init(string:)) }
+
+    /// 付費遊戲但 Steam 沒有提供價格（還沒發售、鎖區）時，原價存成 0，由使用者自己填
+    var hasKnownPrice: Bool { isFree || originalPrice > 0 }
 }
 
 /// 搜尋結果的一列。可能來自 Firestore 共用資料，也可能來自 Steam storesearch。
