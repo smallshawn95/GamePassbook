@@ -409,4 +409,25 @@ final class ScreenshotTests: XCTestCase {
         save.tap()
         XCTAssertTrue(app.buttons["library.add"].firstMatch.waitForExistence(timeout: 5))
     }
+
+    @MainActor
+    func testAIInsight() {
+        let app = launch()
+        app.tabBars.buttons.element(boundBy: 1).tap()
+        let card = app.buttons["stats.aiInsight"].firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        snap(app, "ai-insight-card")
+        card.tap()
+
+        // 串流中
+        let text = app.descendants(matching: .any)["aiInsight.text"].firstMatch
+        XCTAssertTrue(text.waitForExistence(timeout: 5))
+        snap(app, "ai-insight-streaming")
+
+        // 完成後才會出現分享按鈕
+        let share = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'share' OR label CONTAINS '分享'")).firstMatch
+        XCTAssertTrue(share.waitForExistence(timeout: 30))
+        snap(app, "ai-insight-done")
+        app.buttons["aiInsight.done"].firstMatch.tap()
+    }
 }

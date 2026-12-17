@@ -3,6 +3,8 @@ import SwiftUI
 
 struct StatsView: View {
     @Query private var games: [OwnedGame]
+    /// 按下「AI 分析」時，當下的統計摘要
+    @State private var insightSummary: SpendingSummary?
 
     var body: some View {
         NavigationStack {
@@ -18,6 +20,9 @@ struct StatsView: View {
                 }
             }
             .navigationTitle("tab.stats")
+            .sheet(item: $insightSummary) { summary in
+                AIInsightView(summary: summary)
+            }
         }
     }
 
@@ -25,6 +30,9 @@ struct StatsView: View {
         ScrollView {
             VStack(spacing: 16) {
                 summaryGrid(stats)
+                AIInsightCard {
+                    insightSummary = SpendingSummary.make(from: games.map(\.record))
+                }
                 SpendingChart(monthly: stats.monthly, yearly: stats.yearly)
                 if !stats.genres.isEmpty {
                     GenreChart(slices: stats.genres)
@@ -79,5 +87,11 @@ struct StatsSection<Content: View>: View {
 
 #Preview {
     StatsView()
+        .environment(AppEnvironment.mock())
         .modelContainer(PreviewData.container)
+}
+
+extension SpendingSummary: Identifiable {
+    /// 給 `.sheet(item:)` 用；每次按下按鈕都是新的摘要
+    var id: Int { hashValue }
 }
