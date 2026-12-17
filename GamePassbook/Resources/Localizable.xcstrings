@@ -676,6 +676,23 @@
         }
       }
     },
+    "aiAdd.status.failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search failed. Check your connection and retry, or it will be added as a manual entry."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋失敗，請檢查網路後重試；不重試會用手動輸入加入"
+          }
+        }
+      }
+    },
     "aiAdd.status.free" : {
       "extractionState" : "manual",
       "localizations" : {

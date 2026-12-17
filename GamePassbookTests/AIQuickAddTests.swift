@@ -69,3 +69,86 @@ struct AIQuickAddTests {
         #expect(record.originalPrice == 0)
     }
 }
+
+/// 可以指定每個來源成功或失敗的假遊戲資料服務
+private struct StubCatalog: GameCatalogServicing {
+    var catalogResults: [CatalogSearchResult]?
+    var steamResults: [CatalogSearchResult]?
+    var detailsFail = false
+
+    func searchCatalog(prefix: String) async throws -> [CatalogSearchResult] {
+        guard let catalogResults else { throw ServiceError.network }
+        return catalogResults
+    }
+
+    func searchSteam(term: String) async throws -> [CatalogSearchResult] {
+        guard let steamResults else { throw ServiceError.network }
+        return steamResults
+    }
+
+    func game(appID: Int) async throws -> CatalogGame {
+        if detailsFail { throw ServiceError.network }
+        return CatalogGame(
+            appID: appID, name: "Game \(appID)", headerImage: nil, originalPrice: 100,
+            isFree: false, genres: [], developers: [], releaseDate: nil
+        )
+    }
+}
+
+struct AIQuickAddResolveTests {
+    private func result(_ appID: Int, _ name: String) -> CatalogSearchResult {
+        CatalogSearchResult(appID: appID, name: name, imageURL: nil, price: 90, source: .steam)
+    }
+
+    private func appID(_ resolution: AIQuickAddModel.Resolution) -> Int? {
+        if case .found(let game, _) = resolution { game.appID } else { nil }
+    }
+
+    @Test func exactCatalogMatchSkipsSteam() async {
+        // Steam 失敗也沒關係，因為共用資料已經完全對上
+        let stub = StubCatalog(catalogResults: [result(1, "Hades")], steamResults: nil)
+        #expect(appID(await AIQuickAddModel.resolve(name: "Hades", catalog: stub)) == 1)
+    }
+
+    @Test func fallsBackToSteam() async {
+        let stub = StubCatalog(catalogResults: [], steamResults: [result(2, "Hades")])
+        #expect(appID(await AIQuickAddModel.resolve(name: "Hades", catalog: stub)) == 2)
+    }
+
+    @Test func notFoundWhenBothSourcesAnswerEmpty() async {
+        let stub = StubCatalog(catalogResults: [], steamResults: [])
+        guard case .notFound = await AIQuickAddModel.resolve(name: "Nothing", catalog: stub) else {
+            Issue.record("應該是找不到")
+            return
+        }
+    }
+
+    @Test func failedWhenOfflineInsteadOfNotFound() async {
+        let stub = StubCatalog(catalogResults: nil, steamResults: nil)
+        guard case .failed = await AIQuickAddModel.resolve(name: "Hades", catalog: stub) else {
+            Issue.record("沒有網路時應該是搜尋失敗，不是找不到")
+            return
+        }
+    }
+
+    @Test func failedWhenSteamFailsAndCatalogIsEmpty() async {
+        let stub = StubCatalog(catalogResults: [], steamResults: nil)
+        guard case .failed = await AIQuickAddModel.resolve(name: "Hades", catalog: stub) else {
+            Issue.record("Steam 失敗時不能判定為找不到")
+            return
+        }
+    }
+
+    @Test func keepsCatalogGuessWhenSteamFails() async {
+        let stub = StubCatalog(catalogResults: [result(3, "Hades II")], steamResults: nil)
+        #expect(appID(await AIQuickAddModel.resolve(name: "Hades", catalog: stub)) == 3)
+    }
+
+    @Test func failedWhenDetailsFail() async {
+        let stub = StubCatalog(catalogResults: [result(1, "Hades")], steamResults: [], detailsFail: true)
+        guard case .failed = await AIQuickAddModel.resolve(name: "Hades", catalog: stub) else {
+            Issue.record("取得詳細資料失敗應該是搜尋失敗")
+            return
+        }
+    }
+}

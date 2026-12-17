@@ -17,6 +17,15 @@ final class AIQuickAddModel {
         case searching
         case found(CatalogGame)
         case notFound
+        /// 網路等問題造成搜尋失敗（和「真的找不到」分開，才不會讓使用者誤以為沒有這款遊戲）
+        case failed
+    }
+
+    /// 搜尋一筆的結果
+    enum Resolution: Sendable {
+        case found(CatalogGame, suggestedPrice: Int?)
+        case notFound
+        case failed
     }
 
     struct Item: Identifiable {
@@ -90,19 +99,33 @@ final class AIQuickAddModel {
             return
         }
 
-        // 每一筆同時搜尋，找到就更新那一列
+        self.ownedAppIDs = ownedAppIDs
+        await resolve(ids: items.map(\.id))
+    }
+
+    @ObservationIgnored private var ownedAppIDs: Set<Int> = []
+
+    /// 搜尋失敗的那一筆再試一次
+    func retry(_ id: UUID) async {
+        guard let index = items.firstIndex(where: { $0.id == id }) else { return }
+        items[index].match = .searching
+        await resolve(ids: [id])
+    }
+
+    /// 每一筆同時搜尋，找到就更新那一列
+    private func resolve(ids: [UUID]) async {
         let catalog = catalog
-        await withTaskGroup(of: (UUID, CatalogGame?, Int?).self) { group in
-            for item in items {
-                let name = item.parsed.name
+        let names = Dictionary(uniqueKeysWithValues: items.filter { ids.contains($0.id) }.map { ($0.id, $0.parsed.name) })
+        await withTaskGroup(of: (UUID, Resolution).self) { group in
+            for (id, name) in names {
                 group.addTask {
-                    let resolved = await Self.resolve(name: name, catalog: catalog)
-                    return (item.id, resolved?.game, resolved?.suggestedPrice)
+                    (id, await Self.resolve(name: name, catalog: catalog))
                 }
             }
-            for await (id, game, suggestedPrice) in group {
+            for await (id, resolution) in group {
                 guard let index = items.firstIndex(where: { $0.id == id }) else { continue }
-                if let game {
+                switch resolution {
+                case .found(let game, let suggestedPrice):
                     items[index].match = .found(game)
                     if items[index].price == nil {
                         items[index].price = suggestedPrice ?? (game.isFree ? 0 : nil)
@@ -112,32 +135,52 @@ final class AIQuickAddModel {
                         items[index].isAlreadyOwned = true
                         items[index].isIncluded = false
                     }
-                } else {
+                case .notFound:
                     items[index].match = .notFound
+                case .failed:
+                    items[index].match = .failed
                 }
             }
         }
     }
 
     /// 和手動新增一樣：先查共用資料，名稱對不上再查 Steam，最後取得完整資料
+    /// 兩個來源都出錯時算搜尋失敗；其中一個成功但沒有結果才算找不到
     nonisolated static func resolve(
         name: String,
         catalog: any GameCatalogServicing
-    ) async -> (game: CatalogGame, suggestedPrice: Int?)? {
+    ) async -> Resolution {
         let target = AIQuickAdd.normalize(name)
-        let catalogResults = (try? await catalog.searchCatalog(prefix: name)) ?? []
+        var hadError = false
+
+        var catalogResults: [CatalogSearchResult] = []
+        do {
+            catalogResults = try await catalog.searchCatalog(prefix: name)
+        } catch {
+            hadError = true
+        }
         var best = AIQuickAdd.bestMatch(for: name, in: catalogResults)
 
         if best.map({ AIQuickAdd.normalize($0.name) != target }) ?? true {
-            let steamResults = (try? await catalog.searchSteam(term: name)) ?? []
-            if let steamBest = AIQuickAdd.bestMatch(for: name, in: steamResults),
-               best == nil || AIQuickAdd.normalize(steamBest.name) == target {
-                best = steamBest
+            do {
+                let steamResults = try await catalog.searchSteam(term: name)
+                hadError = false
+                if let steamBest = AIQuickAdd.bestMatch(for: name, in: steamResults),
+                   best == nil || AIQuickAdd.normalize(steamBest.name) == target {
+                    best = steamBest
+                }
+            } catch {
+                hadError = hadError || best == nil
             }
         }
 
-        guard let best, let game = try? await catalog.game(appID: best.appID) else { return nil }
-        return (game, best.price)
+        guard let best else { return hadError ? .failed : .notFound }
+        do {
+            let game = try await catalog.game(appID: best.appID)
+            return .found(game, suggestedPrice: best.price)
+        } catch {
+            return .failed
+        }
     }
 
     func editSentence() {

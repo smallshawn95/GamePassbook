@@ -113,7 +113,9 @@ struct AIQuickAddView: View {
     private var reviewSection: some View {
         Section {
             ForEach($model.items) { $item in
-                AIQuickAddItemRow(item: $item)
+                AIQuickAddItemRow(item: $item) {
+                    Task { await model.retry(item.id) }
+                }
             }
         } header: {
             Text("aiAdd.review.header \(model.items.count)")
@@ -132,6 +134,7 @@ struct AIQuickAddView: View {
 /// 確認清單的一列：勾選、對應到的遊戲、購買金額、購買日期
 private struct AIQuickAddItemRow: View {
     @Binding var item: AIQuickAddModel.Item
+    let onRetry: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -160,6 +163,11 @@ private struct AIQuickAddItemRow: View {
             .disabled(item.match == .searching)
             .accessibilityAddTraits(item.isIncluded ? .isSelected : [])
 
+            if item.match == .failed {
+                Button("common.retry", systemImage: "arrow.clockwise", action: onRetry)
+                    .font(.subheadline)
+            }
+
             if item.isIncluded {
                 PriceField(title: "form.purchasePrice", value: $item.price)
                 DatePicker("form.purchaseDate", selection: $item.date, in: ...Date.now, displayedComponents: .date)
@@ -177,6 +185,9 @@ private struct AIQuickAddItemRow: View {
             }
         case .notFound:
             Text("aiAdd.status.notFound")
+        case .failed:
+            Label("aiAdd.status.failed", systemImage: "wifi.exclamationmark")
+                .foregroundStyle(.orange)
         case .found(let game):
             if item.isAlreadyOwned {
                 Label("aiAdd.status.owned", systemImage: "exclamationmark.circle")
