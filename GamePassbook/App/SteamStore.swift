@@ -47,7 +47,7 @@ final class SteamStore {
         do {
             linkState = try await links.currentLink(uid: uid).map(LinkState.linked) ?? .notLinked
         } catch {
-            logger.error("讀取 Steam 連結失敗：\(error.localizedDescription, privacy: .public)")
+            logger.error("Loading Steam link failed: \(error.localizedDescription, privacy: .public)")
             if linkState == .unknown { linkState = .notLinked }
         }
     }
@@ -97,7 +97,7 @@ final class SteamStore {
         do {
             try await sync(steamID: link.steamID, uid: uid, context: context, session: session)
         } catch {
-            logger.error("自動同步遊玩時數失敗：\(error.localizedDescription, privacy: .public)")
+            logger.error("Playtime auto-sync failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 
@@ -149,7 +149,7 @@ final class SteamStore {
         if let link {
             linkState = .linked(SteamLink(steamID: link.steamID, lastSync: now))
         }
-        logger.info("同步遊玩時數：\(games.count) 款 Steam 遊戲，更新 \(updates.count) 款")
+        logger.info("Playtime sync: \(games.count) Steam games, updated \(updates.count)")
         return updates.count
     }
 }

@@ -111,7 +111,7 @@ final class SessionStore {
         defaults.removeObject(forKey: Self.showAmountsKey)
         showAmounts = false
         state = .signedOut
-        logger.info("帳號已刪除")
+        logger.info("Account deleted")
     }
 
     // MARK: - 收藏庫同步
@@ -133,10 +133,10 @@ final class SessionStore {
                 try await sync.upsert(record, uid: uid)
             }
             lastSyncFailed = false
-            logger.info("收藏庫合併完成：下載 \(plan.localUpserts.count) 筆，上傳 \(plan.remoteUpserts.count) 筆")
+            logger.info("Library merged: downloaded \(plan.localUpserts.count), uploaded \(plan.remoteUpserts.count)")
         } catch {
             lastSyncFailed = true
-            logger.error("收藏庫合併失敗：\(error.localizedDescription, privacy: .public)")
+            logger.error("Library merge failed: \(error.localizedDescription, privacy: .public)")
         }
         uploadProfileNow(context: context)
     }
@@ -198,7 +198,7 @@ final class SessionStore {
             do {
                 try await leaderboard.uploadProfile(uid: user.uid, displayName: user.displayName, showAmounts: showAmounts, stats: stats)
             } catch {
-                logger.error("上傳排行榜資料失敗：\(error.localizedDescription, privacy: .public)")
+                logger.error("Leaderboard upload failed: \(error.localizedDescription, privacy: .public)")
             }
         }
     }
@@ -214,7 +214,7 @@ final class SessionStore {
             do {
                 try await sync.upsert(record, uid: uid)
             } catch {
-                logger.error("上傳收藏庫失敗：\(error.localizedDescription, privacy: .public)")
+                logger.error("Library upload failed: \(error.localizedDescription, privacy: .public)")
             }
         }
     }
@@ -226,7 +226,7 @@ final class SessionStore {
             do {
                 try await sync.delete(id: id, uid: uid)
             } catch {
-                logger.error("刪除雲端收藏庫紀錄失敗：\(error.localizedDescription, privacy: .public)")
+                logger.error("Cloud library delete failed: \(error.localizedDescription, privacy: .public)")
             }
         }
     }

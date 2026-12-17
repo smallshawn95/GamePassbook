@@ -470,4 +470,19 @@ final class ScreenshotTests: XCTestCase {
         Thread.sleep(forTimeInterval: 2)
         snap(app, "tip-add-game")
     }
+
+    @MainActor
+    func testEnglish() {
+        let app = launch(["-AppleLanguages", "(en)", "-AppleLocale", "en_US"])
+        XCTAssertTrue(app.buttons["library.add"].firstMatch.waitForExistence(timeout: 10))
+        snap(app, "en-library")
+        app.tabBars.buttons.element(boundBy: 1).tap()
+        snap(app, "en-stats")
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        snap(app, "en-settings")
+        app.tabBars.buttons.element(boundBy: 0).tap()
+        app.buttons["library.add"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["add.ai"].firstMatch.waitForExistence(timeout: 5))
+        snap(app, "en-add")
+    }
 }

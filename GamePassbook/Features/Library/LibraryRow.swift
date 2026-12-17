@@ -12,12 +12,21 @@ struct LibraryRow: View {
                 Text(game.name)
                     .font(.headline)
                     .lineLimit(2)
-                HStack(spacing: 6) {
-                    Text(game.purchaseDate.numericDate)
-                    if let hours = game.playtimeHours {
-                        Text(verbatim: "·")
-                            .accessibilityHidden(true)
-                        Text("common.hours \(hours.hoursText)")
+                // 放不下同一行時（名稱較長、英文日期、大字級）改成上下兩行，避免日期被截斷
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 6) {
+                        Text(game.purchaseDate.numericDate)
+                        if let hours = game.playtimeHours {
+                            Text(verbatim: "·")
+                                .accessibilityHidden(true)
+                            Text("common.hours \(hours.hoursText)")
+                        }
+                    }
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(game.purchaseDate.numericDate)
+                        if let hours = game.playtimeHours {
+                            Text("common.hours \(hours.hoursText)")
+                        }
                     }
                 }
                 .font(.caption)

@@ -62,7 +62,7 @@ final class FirebaseAuthService: AuthServicing {
             do {
                 try await auth.revokeToken(withAuthorizationCode: code)
             } catch {
-                logger.error("撤銷 Apple token 失敗：\(error.localizedDescription, privacy: .public)")
+                logger.error("Revoking Apple token failed: \(error.localizedDescription, privacy: .public)")
             }
         }
 
