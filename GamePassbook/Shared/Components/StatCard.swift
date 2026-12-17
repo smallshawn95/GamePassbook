@@ -9,14 +9,13 @@ struct StatCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Label {
-                Text(title)
-            } icon: {
+            HStack(spacing: 6) {
                 if let systemImage {
                     Image(systemName: systemImage)
                         .foregroundStyle(tint)
                         .accessibilityHidden(true)
                 }
+                Text(title)
             }
             .font(.subheadline)
             .foregroundStyle(.secondary)

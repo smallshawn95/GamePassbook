@@ -25,7 +25,13 @@ extension Double {
 }
 
 extension Date {
+    /// 詳細頁用：2026年12月14日 / Dec 14, 2026
     var shortDate: String {
         formatted(date: .abbreviated, time: .omitted)
+    }
+
+    /// 清單用，比較短：2026/12/14 / 12/14/2026
+    var numericDate: String {
+        formatted(date: .numeric, time: .omitted)
     }
 }

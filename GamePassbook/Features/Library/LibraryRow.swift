@@ -13,7 +13,7 @@ struct LibraryRow: View {
                     .font(.headline)
                     .lineLimit(2)
                 HStack(spacing: 6) {
-                    Text(game.purchaseDate.shortDate)
+                    Text(game.purchaseDate.numericDate)
                     if let hours = game.playtimeHours {
                         Text(verbatim: "·")
                             .accessibilityHidden(true)
@@ -22,6 +22,7 @@ struct LibraryRow: View {
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .lineLimit(1)
             }
 
             Spacer(minLength: 8)
