@@ -2,8 +2,10 @@ import Foundation
 
 /// 登入時交給 AuthServicing 的憑證
 enum SignInCredential: Sendable {
-    /// Sign in with Apple 取得的 identity token 和產生 nonce 時用的原始字串
-    case apple(idToken: String, rawNonce: String, fullName: String?)
+    /// Sign in with Apple 取得的 identity token、產生 nonce 時用的原始字串，
+    /// 以及刪除帳號時撤銷 token 需要的 authorization code
+    case apple(idToken: String, rawNonce: String, fullName: PersonNameComponents?, authorizationCode: String?)
+    /// Google 登入的畫面由服務自己顯示
     case google
 }
 
@@ -14,7 +16,10 @@ protocol AuthServicing: AnyObject {
     var currentUser: AppUser? { get }
 
     func signIn(with credential: SignInCredential) async throws -> AppUser
+    /// 刪除帳號前要求再登入一次（Firebase 規定刪除帳號前要「最近登入過」）
+    func reauthenticate(with credential: SignInCredential) async throws
     func signOut() throws
+    /// 呼叫前要先 reauthenticate
     func deleteAccount() async throws
     func updateDisplayName(_ name: String) async throws
     /// 呼叫 Cloudflare Worker 時放在 Authorization header 的 Firebase ID token

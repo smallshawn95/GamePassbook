@@ -12,7 +12,8 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     private func launch(_ arguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += ["-seedSampleData", "YES"] + arguments
+        // 預設以訪客身分進入主畫面；個別測試可以用 -uiTestSession signedOut 覆蓋
+        app.launchArguments += ["-seedSampleData", "YES", "-uiTestSession", "guest"] + arguments
         app.launch()
         return app
     }
@@ -78,5 +79,17 @@ final class ScreenshotTests: XCTestCase {
 
         app.swipeUp()
         snap(app, "stats-end")
+    }
+
+    @MainActor
+    func testLogin() {
+        let app = launch(["-uiTestSession", "signedOut"])
+        let apple = app.buttons["login.apple"]
+        XCTAssertTrue(apple.waitForExistence(timeout: 10))
+        snap(app, "login")
+
+        apple.tap()
+        XCTAssertTrue(app.buttons["library.add"].waitForExistence(timeout: 10))
+        snap(app, "login-done")
     }
 }

@@ -21,3 +21,12 @@ enum PreviewData {
 
     static var sampleGame: OwnedGame { SampleData.games()[0] }
 }
+
+extension SessionStore {
+    /// Preview 用：使用 Mock 服務，資料存在獨立的 UserDefaults
+    static func preview(guest: Bool = true) -> SessionStore {
+        let defaults = UserDefaults(suiteName: "preview.session") ?? .standard
+        defaults.set(guest, forKey: "session.guest")
+        return SessionStore(auth: MockAuthService(defaults: defaults), sync: NoopLibrarySync(), defaults: defaults)
+    }
+}
