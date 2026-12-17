@@ -117,7 +117,7 @@ In guest mode, the games, prices, dates and notes you enter are stored only on y
 |---|---|---|---|
 | Account info: user ID (uid) and email address (may be an Apple private relay address) | When you sign in with Apple or Google | Identify your account and restore data on other devices | Google Firebase Authentication |
 | Library: game name, original price, price paid, purchase date, playtime, genres, notes | After signing in, whenever you add or edit a game | Backup and sync | Google Cloud Firestore, readable only by you |
-| Leaderboard data: nickname and library stats (game count and total hours; with "Show amounts" on, also total spent, collection value and amount saved) | Uploaded automatically after signing in | Shown on leaderboards | Google Cloud Firestore, **visible to every signed-in user** |
+| Leaderboard data: nickname and library stats (game count and total hours; with "Share Amounts" on, also total spent, collection value and amount saved) | Uploaded automatically after signing in | Shown on leaderboards | Google Cloud Firestore, **visible to every signed-in user** |
 | Steam ID and last sync time | When you link a Steam account in Settings | Fetch your Steam playtime; ensure each Steam account is linked to one App account | Google Cloud Firestore, visible to every signed-in user |
 | Friend groups: group name, user IDs of the owner and members | When you create or join a group | Friend leaderboards | Google Cloud Firestore, visible only to group members |
 | Appeals and reports: your message and the related user ID or Steam ID | When you send an appeal or report | Resolve disputes and inappropriate nicknames | Google Cloud Firestore, visible only to us |
@@ -178,7 +178,7 @@ Turning off Sign in with Apple in iOS Settings does not delete your data in the 
 At any time you can:
 
 - **View and edit your data**: view and edit your library and nickname in the App.
-- **Hide amounts**: turn off "Show amounts" in Settings to hide your amounts on leaderboards.
+- **Hide amounts**: turn off "Share Amounts" in Settings to hide your amounts on leaderboards.
 - **Unlink Steam**: unlink your Steam account in Settings.
 - **Other requests**: email us to access, export or delete your data. We reply within 30 days.
 
