@@ -205,6 +205,227 @@
         }
       }
     },
+    "ai.mock.advice.goodDiscount" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’re great at waiting for sales. Keep adding games to your wishlist and buy them on discount."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你很會等特賣，繼續把想玩的遊戲加進願望清單，等打折再買。"
+          }
+        }
+      }
+    },
+    "ai.mock.advice.playMore %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Before buying something new, spend a few more hours in %@ to bring its cost per hour down."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "買新遊戲之前，先多玩幾小時「%@」，每小時成本就會降下來。"
+          }
+        }
+      }
+    },
+    "ai.mock.advice.waitForSale" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If a game can wait, buy it in a Steam seasonal sale. That often saves half or more."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不急著玩的遊戲可以等 Steam 季節特賣，通常能省下一半以上。"
+          }
+        }
+      }
+    },
+    "ai.mock.best %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your best value is %1$@ at just %2$@ per hour."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最划算的是「%1$@」，每小時只要 %2$@。"
+          }
+        }
+      }
+    },
+    "ai.mock.empty" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your library is empty. Add a few games and I can analyze your spending."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收藏庫還是空的。新增幾款遊戲之後，就能幫你分析花費。"
+          }
+        }
+      }
+    },
+    "ai.mock.genre %@ %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " You buy %1$@ games most often (%2$lld so far)."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最常買的類型是「%1$@」，共 %2$lld 款。"
+          }
+        }
+      }
+    },
+    "ai.mock.noPlaytime" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You haven’t entered any playtime yet. Add hours to see your cost per hour."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "還沒有填遊玩時數，填了之後就能算出每小時成本。"
+          }
+        }
+      }
+    },
+    "ai.mock.overview %lld %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You own %1$lld games and spent %2$@ in total, against a full price of %3$@."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你收藏了 %1$lld 款遊戲，總共花了 %2$@，原價合計 %3$@。"
+          }
+        }
+      }
+    },
+    "ai.mock.saved %@ %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Waiting for sales saved you %1$@, an average discount of %2$lld%%."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等特賣幫你省下 %1$@，平均折扣 %2$lld%%。"
+          }
+        }
+      }
+    },
+    "ai.mock.worst %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Your worst value is %1$@ at %2$@ per hour so far."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最不划算的是「%1$@」，目前每小時要 %2$@。"
+          }
+        }
+      }
+    },
+    "ai.section.advice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggestions"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建議"
+          }
+        }
+      }
+    },
+    "ai.section.overview" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spending Overview"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "消費概況"
+          }
+        }
+      }
+    },
+    "ai.section.value" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Best and Worst Value"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最划算與最不划算"
+          }
+        }
+      }
+    },
     "app.name" : {
       "extractionState" : "manual",
       "localizations" : {
