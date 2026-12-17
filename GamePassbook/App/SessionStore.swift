@@ -15,6 +15,10 @@ final class SessionStore {
     }
 
     private(set) var state: State
+    /// 正在和雲端合併收藏庫
+    private(set) var isSyncing = false
+    /// 最近一次合併失敗（例如沒有網路），設定頁會顯示重試按鈕
+    private(set) var lastSyncFailed = false
 
     @ObservationIgnored private let auth: any AuthServicing
     @ObservationIgnored private let sync: any LibrarySyncing
@@ -58,6 +62,7 @@ final class SessionStore {
         let user = try await auth.signIn(with: credential)
         defaults.removeObject(forKey: Self.guestKey)
         state = .signedIn(user)
+        await syncLibrary(context: context)
     }
 
     /// - Parameter keepLocalData: false 時清空這支手機上的收藏庫（雲端備份不受影響）
@@ -68,6 +73,50 @@ final class SessionStore {
         }
         defaults.removeObject(forKey: Self.guestKey)
         state = .signedOut
+    }
+
+    // MARK: - 收藏庫同步
+
+    /// 下載雲端收藏庫並和本機合併，再把本機較新的紀錄上傳。登入時和 App 啟動時呼叫。
+    /// 失敗不影響使用（資料仍在本機），只標記 lastSyncFailed。
+    func syncLibrary(context: ModelContext) async {
+        guard let uid = user?.uid, !isSyncing else { return }
+        isSyncing = true
+        defer { isSyncing = false }
+
+        do {
+            let remote = try await sync.fetchAll(uid: uid)
+            // 等待下載時本機可能有新增，所以下載完才讀本機資料
+            let localGames = try context.fetch(FetchDescriptor<OwnedGame>())
+            let plan = LibraryMerge.plan(local: localGames.map(\.record), remote: remote)
+            try apply(plan, to: localGames, context: context)
+            for record in plan.remoteUpserts {
+                try await sync.upsert(record, uid: uid)
+            }
+            lastSyncFailed = false
+            logger.info("收藏庫合併完成：下載 \(plan.localUpserts.count) 筆，上傳 \(plan.remoteUpserts.count) 筆")
+        } catch {
+            lastSyncFailed = true
+            logger.error("收藏庫合併失敗：\(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    private func apply(_ plan: LibraryMerge.Plan, to games: [OwnedGame], context: ModelContext) throws {
+        guard !plan.localDeletes.isEmpty || !plan.localUpserts.isEmpty else { return }
+        var gamesByID = Dictionary(games.map { ($0.id, $0) }) { first, _ in first }
+        for id in plan.localDeletes {
+            if let game = gamesByID.removeValue(forKey: id) {
+                context.delete(game)
+            }
+        }
+        for record in plan.localUpserts {
+            if let game = gamesByID[record.id] {
+                game.apply(record)
+            } else {
+                context.insert(OwnedGame(record: record))
+            }
+        }
+        try context.save()
     }
 
     // MARK: - 收藏庫變動時上傳

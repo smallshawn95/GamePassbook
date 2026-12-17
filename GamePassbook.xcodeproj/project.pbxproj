@@ -21,6 +21,7 @@
 		26AA57B646B392651228BD36 /* LeaderboardGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 662224EA7843A6E2C4572602 /* LeaderboardGroup.swift */; };
 		26E839E1ACAB5B30324E7DDB /* SteamDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB0C3550ED23A4E1549E01A0 /* SteamDTO.swift */; };
 		2D75D06DC13A7F22E2ED083A /* StatsCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 058C1009E6B307C2416A3424 /* StatsCalculator.swift */; };
+		34253338E3F9E08148CE267E /* LibraryMerge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85A5F52B2D5394DB8C93CAAF /* LibraryMerge.swift */; };
 		349081938FF04404173608E4 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 145FE8DB8B7F17FAF03854A0 /* Localizable.xcstrings */; };
 		392C37C4CCF243F4B2553562 /* AddGameModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC667C651A151B484F2A1DAC /* AddGameModel.swift */; };
 		43AE78302A08C4BCE44AC89B /* Report.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5833E2A621CA318CE581B448 /* Report.swift */; };
@@ -36,6 +37,7 @@
 		6C8131FEB4DA6F6736CAF5D3 /* ReportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 204FAFB353791B81906DF626 /* ReportService.swift */; };
 		71C3FADC7C4F48D87D01197E /* MockReportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53A1DD4D366AE81CA72989B3 /* MockReportService.swift */; };
 		75803B9265CDC21F7F5EDB12 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 4B2453B0A290CBDCB177EE19 /* FirebaseAuth */; };
+		7726D7B925C2F95567EBB588 /* LibraryMergeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6943D8205914E43E54452DB /* LibraryMergeTests.swift */; };
 		7805CAB4BD325221B24816CE /* NoopLibrarySync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D285C6F7F1FF188948E0C3D /* NoopLibrarySync.swift */; };
 		79DE110364EDBAF39BC912F9 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1161552AF85C3E596C6F29D5 /* SettingsView.swift */; };
 		7AED5491D33C90868612CE43 /* OwnedGameRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = C715CA7D453844378937217E /* OwnedGameRecord.swift */; };
@@ -149,6 +151,7 @@
 		75DBB66CCA2F7E2453CB8F07 /* MockLeaderboardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockLeaderboardService.swift; sourceTree = "<group>"; };
 		77F0C3BBEFDF484E353BFF5C /* LibraryFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryFilter.swift; sourceTree = "<group>"; };
 		80A826B39C99119B136063F8 /* LibraryRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryRow.swift; sourceTree = "<group>"; };
+		85A5F52B2D5394DB8C93CAAF /* LibraryMerge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryMerge.swift; sourceTree = "<group>"; };
 		898FB4CDD020758BD0CBCF02 /* SpendingChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendingChart.swift; sourceTree = "<group>"; };
 		8C8ABD8E6D14CE1E7D95B78A /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		8CAAFA14E567447865FDD482 /* StatsCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsCalculatorTests.swift; sourceTree = "<group>"; };
@@ -164,6 +167,7 @@
 		AC69825651FC1F4557D9D544 /* LeaderboardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaderboardService.swift; sourceTree = "<group>"; };
 		B24A73F893D04B3BA6CC49EC /* MockSteamPlaytimeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockSteamPlaytimeService.swift; sourceTree = "<group>"; };
 		B3D3B705C0DBC6B21A3A4DA6 /* OwnedGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OwnedGame.swift; sourceTree = "<group>"; };
+		B6943D8205914E43E54452DB /* LibraryMergeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryMergeTests.swift; sourceTree = "<group>"; };
 		B85D1E02950957F619CA7B6B /* LibrarySyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibrarySyncService.swift; sourceTree = "<group>"; };
 		BCCD7323B5782730F717A721 /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
 		C54794DDF098FA78D63F4CAB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -401,6 +405,7 @@
 				C78294333576FB2BCA31E389 /* AuthService.swift */,
 				4DBB612F624745CC050A3D16 /* GameCatalogService.swift */,
 				AC69825651FC1F4557D9D544 /* LeaderboardService.swift */,
+				85A5F52B2D5394DB8C93CAAF /* LibraryMerge.swift */,
 				C6F6C390DEB526A4243F8F0F /* LibraryRepository.swift */,
 				B85D1E02950957F619CA7B6B /* LibrarySyncService.swift */,
 				204FAFB353791B81906DF626 /* ReportService.swift */,
@@ -421,6 +426,7 @@
 				E1CBA02F6C498789A7A178DF /* GameDraftTests.swift */,
 				EFAFF18DF2ABA5BED4AEB568 /* GamePassbookTests.swift */,
 				CEF26040A900082BD22A8013 /* LibraryFilterTests.swift */,
+				B6943D8205914E43E54452DB /* LibraryMergeTests.swift */,
 				34442268EADB00A2A0BA910D /* OwnedGameTests.swift */,
 				8CAAFA14E567447865FDD482 /* StatsCalculatorTests.swift */,
 				DEED2D658610DBD8879A3D08 /* SteamStoreParserTests.swift */,
@@ -607,6 +613,7 @@
 				26AA57B646B392651228BD36 /* LeaderboardGroup.swift in Sources */,
 				51345ED37183FE8545ED4CBE /* LeaderboardService.swift in Sources */,
 				B672824624A1BF2D2FA85B98 /* LibraryFilter.swift in Sources */,
+				34253338E3F9E08148CE267E /* LibraryMerge.swift in Sources */,
 				539E1C2AF9C45768AAE813CB /* LibraryRepository.swift in Sources */,
 				8407844C33938730A88B18A2 /* LibraryRow.swift in Sources */,
 				DE5A2AAD39F997E9E90DE59E /* LibrarySyncService.swift in Sources */,
@@ -662,6 +669,7 @@
 				1FEE86423D90D0DD88900027 /* GameDraftTests.swift in Sources */,
 				92DFE8AC8B80E44087D7E9F3 /* GamePassbookTests.swift in Sources */,
 				46F79DBF1B18AEDC417CAF9D /* LibraryFilterTests.swift in Sources */,
+				7726D7B925C2F95567EBB588 /* LibraryMergeTests.swift in Sources */,
 				D185BD09E65C48AFA4566329 /* OwnedGameTests.swift in Sources */,
 				AAEEFE237F2E94552FB0F57D /* StatsCalculatorTests.swift in Sources */,
 				67BCCDE895DD453CB16E689B /* SteamStoreParserTests.swift in Sources */,

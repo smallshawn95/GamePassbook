@@ -17,6 +17,10 @@ struct RootView: View {
             }
         }
         .animation(.default, value: session.state)
+        // 已登入時，每次開啟 App 都和雲端合併一次（拿到其他裝置的修改）
+        .task {
+            await session.syncLibrary(context: modelContext)
+        }
         #if DEBUG
         .task { SampleData.seedIfRequested(into: modelContext) }
         #endif
