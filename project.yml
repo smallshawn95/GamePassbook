@@ -57,6 +57,27 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: google-sign-in
             CFBundleURLSchemes: [$(GOOGLE_REVERSED_CLIENT_ID)]
+    # GoogleService-Info.plist 放在 Configs/（不進 git），編譯時才複製進 App。
+    # 不直接加進專案，是為了讓 project.pbxproj 不管有沒有這個檔案都一樣：
+    # 沒有檔案的人（例如老師）clone 下來也能直接編譯，跑起來就是示範模式。
+    postCompileScripts:
+      - name: Copy GoogleService-Info.plist
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - $(SRCROOT)/Configs/GoogleService-Info.plist
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist
+        script: |
+          SOURCE="${SRCROOT}/Configs/GoogleService-Info.plist"
+          DESTINATION="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist"
+          if [ -f "$SOURCE" ]; then
+            cp "$SOURCE" "$DESTINATION"
+            echo "Copied GoogleService-Info.plist (live mode)"
+          else
+            # 刪掉之前編譯留下的檔案，移除設定檔後才會回到示範模式
+            rm -f "$DESTINATION"
+            echo "No Configs/GoogleService-Info.plist (demo mode)"
+          fi
     entitlements:
       path: GamePassbook/GamePassbook.entitlements
       properties:

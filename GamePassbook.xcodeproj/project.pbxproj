@@ -610,6 +610,7 @@
 			buildConfigurationList = DFAB7150EC5C9375A951CD33 /* Build configuration list for PBXNativeTarget "GamePassbook" */;
 			buildPhases = (
 				20CE02371BC90890638FB373 /* Sources */,
+				597AAAD019AC455A8F32F4C9 /* Copy GoogleService-Info.plist */,
 				1974AF37FD4FA286B702487A /* Resources */,
 				3188FD1B2F986E07C32B13D2 /* Frameworks */,
 			);
@@ -728,6 +729,30 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		597AAAD019AC455A8F32F4C9 /* Copy GoogleService-Info.plist */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Configs/GoogleService-Info.plist",
+			);
+			name = "Copy GoogleService-Info.plist";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "SOURCE=\"${SRCROOT}/Configs/GoogleService-Info.plist\"\nDESTINATION=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\nif [ -f \"$SOURCE\" ]; then\n  cp \"$SOURCE\" \"$DESTINATION\"\n  echo \"Copied GoogleService-Info.plist (live mode)\"\nelse\n  # 刪掉之前編譯留下的檔案，移除設定檔後才會回到示範模式\n  rm -f \"$DESTINATION\"\n  echo \"No Configs/GoogleService-Info.plist (demo mode)\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		20CE02371BC90890638FB373 /* Sources */ = {
