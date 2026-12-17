@@ -30,6 +30,7 @@ struct LibraryView: View {
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button("library.add", systemImage: "plus") { isAdding = true }
+                        .accessibilityIdentifier("library.add")
                 }
             }
             .sheet(isPresented: $isAdding) {

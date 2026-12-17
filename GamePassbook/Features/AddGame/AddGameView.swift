@@ -93,6 +93,7 @@ struct AddGameView: View {
                 } label: {
                     Label("add.searchSteam \(model.trimmedQuery)", systemImage: "magnifyingglass.circle")
                 }
+                .accessibilityIdentifier("add.searchSteam")
             case .loading:
                 loadingRow
             case .failed(let message):
@@ -147,6 +148,7 @@ struct AddGameView: View {
             SearchResultRow(result: result, isLoading: model.loadingAppID == result.appID)
         }
         .tint(.primary)
+        .accessibilityIdentifier("result.\(result.appID)")
     }
 
     /// 手動輸入時把搜尋的文字帶進名稱欄位

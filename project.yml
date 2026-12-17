@@ -94,6 +94,19 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: com.example.gamepassbook.tests
 
+  # 只用來在模擬器上自動操作並截圖（scripts/remote-build.sh ui），不放進一般的測試
+  GamePassbookUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: GamePassbookUITests
+    dependencies:
+      - target: GamePassbook
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.gamepassbook.uitests
+
 schemes:
   GamePassbook:
     build:
@@ -109,3 +122,13 @@ schemes:
         - GamePassbookTests
     archive:
       config: Release
+
+  GamePassbookScreenshots:
+    build:
+      targets:
+        GamePassbook: all
+        GamePassbookUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - GamePassbookUITests

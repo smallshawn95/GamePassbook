@@ -28,3 +28,6 @@ worker/.wrangler/
 # 編輯器
 .vscode/
 .idea/
+
+# UI 測試截圖
+.screenshots/

@@ -49,6 +49,7 @@
 		8407844C33938730A88B18A2 /* LibraryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80A826B39C99119B136063F8 /* LibraryRow.swift */; };
 		88EE2C006A60FE394AADB747 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 9EE38C3AA598A703FAF9F47C /* Kingfisher */; };
 		88F166B17F4205CD38298E59 /* CatalogGame+Firestore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA89D44943C821DC2F1874F /* CatalogGame+Firestore.swift */; };
+		8FF138AD1B5E2A663624DD61 /* ScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCCD7323B5782730F717A721 /* ScreenshotTests.swift */; };
 		92DFE8AC8B80E44087D7E9F3 /* GamePassbookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFAFF18DF2ABA5BED4AEB568 /* GamePassbookTests.swift */; };
 		9492F7A38F0C9E254565ED70 /* AIModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9626C6F21B8E24655F6BBE47 /* AIModels.swift */; };
 		97D1A79738FFF7274A2F3D03 /* GameDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3950D5A7F04F650437C59B36 /* GameDraft.swift */; };
@@ -78,6 +79,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		A3ABBDD52939BCF39FB551E6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 74D65441B552EF545F57CEE8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 058EDD89A9F57E4998189641;
+			remoteInfo = GamePassbook;
+		};
 		C059349CD36C21456717B572 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 74D65441B552EF545F57CEE8 /* Project object */;
@@ -88,6 +96,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		08839D0137C192C7A9E21DC6 /* GamePassbookUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GamePassbookUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1161552AF85C3E596C6F29D5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		145FE8DB8B7F17FAF03854A0 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		1654E9253BD5E5345BD9E932 /* FirestoreGameCatalogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirestoreGameCatalogService.swift; sourceTree = "<group>"; };
@@ -131,6 +140,7 @@
 		B24A73F893D04B3BA6CC49EC /* MockSteamPlaytimeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockSteamPlaytimeService.swift; sourceTree = "<group>"; };
 		B3D3B705C0DBC6B21A3A4DA6 /* OwnedGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OwnedGame.swift; sourceTree = "<group>"; };
 		B85D1E02950957F619CA7B6B /* LibrarySyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibrarySyncService.swift; sourceTree = "<group>"; };
+		BCCD7323B5782730F717A721 /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
 		C54794DDF098FA78D63F4CAB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		C60323F22DC9F16C9590E330 /* GamePassbookApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamePassbookApp.swift; sourceTree = "<group>"; };
 		C6F6C390DEB526A4243F8F0F /* LibraryRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryRepository.swift; sourceTree = "<group>"; };
@@ -317,8 +327,17 @@
 			children = (
 				4EC888AFB6B97048A104A6E6 /* GamePassbook.app */,
 				6C8314B910F86741BF31772B /* GamePassbookTests.xctest */,
+				08839D0137C192C7A9E21DC6 /* GamePassbookUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		AEF5CA227148DA98C0ED9E38 /* GamePassbookUITests */ = {
+			isa = PBXGroup;
+			children = (
+				BCCD7323B5782730F717A721 /* ScreenshotTests.swift */,
+			);
+			path = GamePassbookUITests;
 			sourceTree = "<group>";
 		};
 		BF1B02204ECF92DC8F8A5B3A /* Services */ = {
@@ -360,6 +379,7 @@
 				392653F71DD6590364CFB828 /* Configs */,
 				1417A5BB3631484D77A5B4E5 /* GamePassbook */,
 				CEA11D982DA2924ABC993F06 /* GamePassbookTests */,
+				AEF5CA227148DA98C0ED9E38 /* GamePassbookUITests */,
 				ABEF9C79845782AE5A370FC4 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -421,6 +441,24 @@
 			productReference = 6C8314B910F86741BF31772B /* GamePassbookTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		74125006BD32317346023905 /* GamePassbookUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 57C4B7F8C54D55FF0889367C /* Build configuration list for PBXNativeTarget "GamePassbookUITests" */;
+			buildPhases = (
+				64BB7BCCD352D431D40A0E1B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A83264D7864F6BFFF0C64455 /* PBXTargetDependency */,
+			);
+			name = GamePassbookUITests;
+			packageProductDependencies = (
+			);
+			productName = GamePassbookUITests;
+			productReference = 08839D0137C192C7A9E21DC6 /* GamePassbookUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -435,6 +473,10 @@
 					};
 					3B827A46CF275E5C178234FB = {
 						DevelopmentTeam = "";
+					};
+					74125006BD32317346023905 = {
+						DevelopmentTeam = "";
+						TestTargetID = 058EDD89A9F57E4998189641;
 					};
 				};
 			};
@@ -460,6 +502,7 @@
 			targets = (
 				058EDD89A9F57E4998189641 /* GamePassbook */,
 				3B827A46CF275E5C178234FB /* GamePassbookTests */,
+				74125006BD32317346023905 /* GamePassbookUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -535,6 +578,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		64BB7BCCD352D431D40A0E1B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8FF138AD1B5E2A663624DD61 /* ScreenshotTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B0409D7820BDF2EF4D01F065 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -557,9 +608,31 @@
 			target = 058EDD89A9F57E4998189641 /* GamePassbook */;
 			targetProxy = C059349CD36C21456717B572 /* PBXContainerItemProxy */;
 		};
+		A83264D7864F6BFFF0C64455 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 058EDD89A9F57E4998189641 /* GamePassbook */;
+			targetProxy = A3ABBDD52939BCF39FB551E6 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		3E7964E0E7B57DED4CF7FFFA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.gamepassbook.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = GamePassbook;
+			};
+			name = Release;
+		};
 		4534A35521447FE55E4A90BD /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -678,6 +751,23 @@
 			};
 			name = Debug;
 		};
+		C62F7A80C60297F485CBF338 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.gamepassbook.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = GamePassbook;
+			};
+			name = Debug;
+		};
 		E9C6823917CB865389E0C905 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -773,6 +863,15 @@
 			buildConfigurations = (
 				73CB9F3B4D7BF5F0548CF689 /* Debug */,
 				E9C6823917CB865389E0C905 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		57C4B7F8C54D55FF0889367C /* Build configuration list for PBXNativeTarget "GamePassbookUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C62F7A80C60297F485CBF338 /* Debug */,
+				3E7964E0E7B57DED4CF7FFFA /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

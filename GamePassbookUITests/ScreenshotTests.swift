@@ -1,0 +1,64 @@
+import XCTest
+
+/// 在模擬器上自動操作 App 並存下截圖，用來在沒有螢幕的情況下檢查畫面。
+/// 執行：scripts/remote-build.sh ui [測試名稱]，截圖會放在 .screenshots/
+final class ScreenshotTests: XCTestCase {
+    private let shotsDirectory = URL(fileURLWithPath: "/tmp/gp-shots")
+
+    override func setUp() {
+        continueAfterFailure = false
+    }
+
+    @MainActor
+    private func launch(_ arguments: [String] = []) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments += ["-seedSampleData", "YES"] + arguments
+        app.launch()
+        return app
+    }
+
+    @MainActor
+    private func snap(_ app: XCUIApplication, _ name: String) {
+        // 等動畫和圖片載入
+        Thread.sleep(forTimeInterval: 1.5)
+        try? FileManager.default.createDirectory(at: shotsDirectory, withIntermediateDirectories: true)
+        let data = app.screenshot().pngRepresentation
+        try? data.write(to: shotsDirectory.appendingPathComponent("\(name).png"))
+    }
+
+    @MainActor
+    func testLibrary() {
+        let app = launch()
+        XCTAssertTrue(app.buttons["library.add"].waitForExistence(timeout: 10))
+        snap(app, "library")
+
+        app.cells.element(boundBy: 1).tap()
+        snap(app, "detail")
+    }
+
+    @MainActor
+    func testAddGameFromSteam() {
+        let app = launch()
+        app.buttons["library.add"].tap()
+        snap(app, "add-empty")
+
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("hades")
+
+        let steamButton = app.buttons["add.searchSteam"]
+        XCTAssertTrue(steamButton.waitForExistence(timeout: 10))
+        snap(app, "add-catalog")
+        steamButton.tap()
+
+        let hades = app.buttons["result.1145360"]
+        XCTAssertTrue(hades.waitForExistence(timeout: 20))
+        snap(app, "add-steam-results")
+
+        hades.tap()
+        XCTAssertTrue(app.navigationBars.element.waitForExistence(timeout: 20))
+        Thread.sleep(forTimeInterval: 2)
+        snap(app, "purchase-form")
+    }
+}
