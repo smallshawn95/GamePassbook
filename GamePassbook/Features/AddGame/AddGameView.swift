@@ -2,6 +2,7 @@ import SwiftUI
 
 /// 新增遊戲：搜尋共用資料 → 在 Steam 搜尋更多 → 選定後填購買資訊。找不到可以手動輸入。
 struct AddGameView: View {
+    @Environment(AppEnvironment.self) private var environment
     @Environment(\.dismiss) private var dismiss
     @State private var model: AddGameModel
     @State private var isManualEntry = false
@@ -14,6 +15,7 @@ struct AddGameView: View {
         NavigationStack {
             List {
                 if model.trimmedQuery.isEmpty {
+                    aiSection
                     ContentUnavailableView {
                         Label("add.empty.title", systemImage: "magnifyingglass")
                     } description: {
@@ -123,6 +125,30 @@ struct AddGameView: View {
         }
     }
 
+    /// 用一句話新增（AI）
+    private var aiSection: some View {
+        Section {
+            NavigationLink {
+                AIQuickAddView(ai: environment.ai, catalog: environment.catalog) {
+                    dismiss()
+                }
+            } label: {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("aiAdd.title")
+                        Text("aiAdd.entry.subtitle")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Image(systemName: "sparkles")
+                        .foregroundStyle(.tint)
+                }
+            }
+            .accessibilityIdentifier("add.ai")
+        }
+    }
+
     private var manualSection: some View {
         Section {
             Button("add.manual", systemImage: "square.and.pencil") {
@@ -185,6 +211,7 @@ private struct SearchResultRow: View {
 
 #Preview {
     AddGameView(catalog: LocalGameCatalogService())
+        .environment(AppEnvironment.mock())
         .modelContainer(PreviewData.container)
         .environment(SessionStore.preview())
 }

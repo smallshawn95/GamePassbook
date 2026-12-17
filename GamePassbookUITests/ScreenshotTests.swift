@@ -382,4 +382,31 @@ final class ScreenshotTests: XCTestCase {
         snap(app, "import-done")
         ok.tap()
     }
+
+    @MainActor
+    func testAIQuickAdd() {
+        let app = launch()
+        let add = app.buttons["library.add"].firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout: 10))
+        add.tap()
+        let aiEntry = app.buttons["add.ai"].firstMatch
+        XCTAssertTrue(aiEntry.waitForExistence(timeout: 5))
+        snap(app, "ai-entry")
+        aiEntry.tap()
+
+        let example = app.buttons.matching(NSPredicate(format: "label CONTAINS '$120'")).firstMatch
+        XCTAssertTrue(example.waitForExistence(timeout: 5))
+        snap(app, "ai-input")
+        example.tap()
+        app.buttons["aiAdd.parse"].firstMatch.tap()
+
+        // 等搜尋完成：Dead Cells 不在範例收藏庫裡，會預設勾選，「加入」就能按
+        let save = app.buttons["aiAdd.save"].firstMatch
+        let enabled = NSPredicate(format: "isEnabled == true")
+        expectation(for: enabled, evaluatedWith: save)
+        waitForExpectations(timeout: 20)
+        snap(app, "ai-review")
+        save.tap()
+        XCTAssertTrue(app.buttons["library.add"].firstMatch.waitForExistence(timeout: 5))
+    }
 }
