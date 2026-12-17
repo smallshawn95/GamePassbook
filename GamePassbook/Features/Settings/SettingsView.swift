@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(AppEnvironment.self) private var environment
+    @Environment(SessionStore.self) private var session
 
     var body: some View {
         NavigationStack {
@@ -10,6 +11,10 @@ struct SettingsView: View {
 
                 Section("settings.section.about") {
                     LabeledContent("settings.version", value: Bundle.main.versionDescription)
+                }
+
+                if session.user != nil {
+                    DeleteAccountSection()
                 }
 
                 // 放在最下方，方便確認目前用的是 Mock 還是正式服務

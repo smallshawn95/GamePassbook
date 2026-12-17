@@ -92,6 +92,7 @@
 		FD27F19487C1A77D817D61DA /* OwnedGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3D3B705C0DBC6B21A3A4DA6 /* OwnedGame.swift */; };
 		FD52A94012FA97FACD2C645A /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C85DCFCD6D31CBD72AB0A2F /* LoginView.swift */; };
 		FF8AF646715F718BE7D21736 /* FirebaseAILogic in Frameworks */ = {isa = PBXBuildFile; productRef = 26D9824E143F6BB4D978E74B /* FirebaseAILogic */; };
+		FFCDBEEE4858041F53590B70 /* DeleteAccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6727EF865001DD4E297315C3 /* DeleteAccountView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -145,6 +146,7 @@
 		64A350034C74E523E923AD0B /* SteamStoreService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamStoreService.swift; sourceTree = "<group>"; };
 		662224EA7843A6E2C4572602 /* LeaderboardGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaderboardGroup.swift; sourceTree = "<group>"; };
 		66895543D47A4D05B6CD189B /* AddGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddGameView.swift; sourceTree = "<group>"; };
+		6727EF865001DD4E297315C3 /* DeleteAccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteAccountView.swift; sourceTree = "<group>"; };
 		6A3C0694971A69CA3E46A050 /* FirebaseAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseAuthService.swift; sourceTree = "<group>"; };
 		6C8314B910F86741BF31772B /* GamePassbookTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GamePassbookTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		71C282A52E0C2606B2387C62 /* GameFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameFormView.swift; sourceTree = "<group>"; };
@@ -287,6 +289,7 @@
 			isa = PBXGroup;
 			children = (
 				1986ED82AC255424FDC90276 /* AccountSection.swift */,
+				6727EF865001DD4E297315C3 /* DeleteAccountView.swift */,
 				1161552AF85C3E596C6F29D5 /* SettingsView.swift */,
 			);
 			path = Settings;
@@ -602,6 +605,7 @@
 				88F166B17F4205CD38298E59 /* CatalogGame+Firestore.swift in Sources */,
 				AEAEEF7757482A488624E714 /* CatalogGame.swift in Sources */,
 				97B54E7484F04213951DEE64 /* CostPerHourList.swift in Sources */,
+				FFCDBEEE4858041F53590B70 /* DeleteAccountView.swift in Sources */,
 				BABF6C9140849947EA3EB50B /* FirebaseAuthService.swift in Sources */,
 				7B8E8EFDDCB2058282BBAB61 /* FirestoreGameCatalogService.swift in Sources */,
 				F40BE2597C27C445220AB204 /* FirestoreLibrarySync.swift in Sources */,

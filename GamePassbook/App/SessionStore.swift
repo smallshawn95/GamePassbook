@@ -22,14 +22,21 @@ final class SessionStore {
 
     @ObservationIgnored private let auth: any AuthServicing
     @ObservationIgnored private let sync: any LibrarySyncing
+    @ObservationIgnored private let leaderboard: any LeaderboardServicing
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let logger = Logger(subsystem: "com.example.gamepassbook", category: "Session")
 
     private static let guestKey = "session.guest"
 
-    init(auth: any AuthServicing, sync: any LibrarySyncing, defaults: UserDefaults = .standard) {
+    init(
+        auth: any AuthServicing,
+        sync: any LibrarySyncing,
+        leaderboard: any LeaderboardServicing,
+        defaults: UserDefaults = .standard
+    ) {
         self.auth = auth
         self.sync = sync
+        self.leaderboard = leaderboard
         self.defaults = defaults
 
         if let user = auth.currentUser {
@@ -73,6 +80,22 @@ final class SessionStore {
         }
         defaults.removeObject(forKey: Self.guestKey)
         state = .signedOut
+    }
+
+    /// 刪除帳號（App Store 審查指南 5.1.1(v) 要求 App 內可以刪除帳號）。
+    /// 順序：重新驗證 → 刪除雲端收藏庫 → 刪除排行榜公開資料並退出群組 → 刪除登入帳號 → 清空本機。
+    /// 雲端資料要在刪除登入帳號之前刪，因為 Firestore 規則要求登入狀態才能刪除自己的資料。
+    /// 中途失敗時仍維持登入，使用者可以再試一次。
+    func deleteAccount(reauthenticatingWith credential: SignInCredential, context: ModelContext) async throws {
+        guard let uid = user?.uid else { throw ServiceError.notSignedIn }
+        try await auth.reauthenticate(with: credential)
+        try await sync.deleteAll(uid: uid)
+        try await leaderboard.removeProfile(uid: uid)
+        try await auth.deleteAccount()
+        try deleteLocalLibrary(context: context)
+        defaults.removeObject(forKey: Self.guestKey)
+        state = .signedOut
+        logger.info("帳號已刪除")
     }
 
     // MARK: - 收藏庫同步

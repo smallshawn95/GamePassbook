@@ -117,4 +117,30 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.buttons["settings.signOut"].waitForExistence(timeout: 10))
         snap(app, "settings-after-guest-sign-in")
     }
+
+    @MainActor
+    func testDeleteAccount() {
+        let app = launch(["-uiTestSession", "signedOut"])
+        let apple = app.buttons["login.apple"]
+        XCTAssertTrue(apple.waitForExistence(timeout: 10))
+        apple.tap()
+        XCTAssertTrue(app.buttons["library.add"].waitForExistence(timeout: 10))
+
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        let delete = app.buttons["settings.deleteAccount"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 5))
+        snap(app, "settings-delete-section")
+
+        delete.tap()
+        let confirm = app.buttons["login.apple"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        snap(app, "delete-account")
+
+        confirm.tap()
+        // 刪除完成後回到登入畫面，收藏庫也清空了
+        XCTAssertTrue(app.buttons["login.guest"].waitForExistence(timeout: 10))
+        app.buttons["login.guest"].tap()
+        XCTAssertTrue(app.buttons["library.add"].waitForExistence(timeout: 10))
+        snap(app, "after-delete")
+    }
 }

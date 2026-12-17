@@ -27,6 +27,11 @@ extension SessionStore {
     static func preview(guest: Bool = true) -> SessionStore {
         let defaults = UserDefaults(suiteName: "preview.session") ?? .standard
         defaults.set(guest, forKey: "session.guest")
-        return SessionStore(auth: MockAuthService(defaults: defaults), sync: NoopLibrarySync(), defaults: defaults)
+        return SessionStore(
+            auth: MockAuthService(defaults: defaults),
+            sync: NoopLibrarySync(),
+            leaderboard: MockLeaderboardService(),
+            defaults: defaults
+        )
     }
 }

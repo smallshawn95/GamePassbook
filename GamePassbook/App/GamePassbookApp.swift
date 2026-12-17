@@ -10,7 +10,11 @@ struct GamePassbookApp: App {
     init() {
         let environment = AppEnvironment.bootstrap()
         _environment = State(initialValue: environment)
-        _session = State(initialValue: SessionStore(auth: environment.auth, sync: environment.librarySync))
+        _session = State(initialValue: SessionStore(
+            auth: environment.auth,
+            sync: environment.librarySync,
+            leaderboard: environment.leaderboard
+        ))
     }
 
     var body: some Scene {
