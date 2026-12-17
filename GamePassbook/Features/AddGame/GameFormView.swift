@@ -45,23 +45,17 @@ struct GameFormView: View {
                 }
 
                 Section {
-                    priceField("form.originalPrice", value: $draft.originalPrice)
-                    priceField("form.purchasePrice", value: $draft.purchasePrice)
+                    PriceField(title: "form.originalPrice", value: $draft.originalPrice)
+                    PriceField(title: "form.purchasePrice", value: $draft.purchasePrice)
                 } header: {
                     Text("form.section.price")
                 } footer: {
-                    if let saved = savedAmount, saved > 0 {
-                        Text("form.saved \(saved.twd)")
-                    }
+                    SavedAmountFooter(originalPrice: draft.originalPrice, purchasePrice: draft.purchasePrice)
                 }
 
                 Section("form.section.purchase") {
                     DatePicker("form.purchaseDate", selection: $draft.purchaseDate, in: ...Date.now, displayedComponents: .date)
-                    LabeledContent("form.playtime") {
-                        TextField("form.playtime.placeholder", value: $draft.playtimeHours, format: .number)
-                            .keyboardType(.decimalPad)
-                            .multilineTextAlignment(.trailing)
-                    }
+                    PlaytimeField(value: $draft.playtimeHours)
                 }
 
                 Section("form.section.note") {
@@ -85,19 +79,6 @@ struct GameFormView: View {
             } message: {
                 Text(errorMessage ?? "")
             }
-        }
-    }
-
-    private var savedAmount: Int? {
-        guard let original = draft.originalPrice, let purchase = draft.purchasePrice else { return nil }
-        return original - purchase
-    }
-
-    private func priceField(_ title: LocalizedStringKey, value: Binding<Int?>) -> some View {
-        LabeledContent(title) {
-            TextField("form.price.placeholder", value: value, format: .number)
-                .keyboardType(.numberPad)
-                .multilineTextAlignment(.trailing)
         }
     }
 

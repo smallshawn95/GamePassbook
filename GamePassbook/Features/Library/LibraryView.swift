@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 struct LibraryView: View {
+    @Environment(AppEnvironment.self) private var environment
     @Environment(\.modelContext) private var modelContext
     @Query private var games: [OwnedGame]
 
@@ -32,7 +33,7 @@ struct LibraryView: View {
                 }
             }
             .sheet(isPresented: $isAdding) {
-                GameFormView(mode: .add())
+                AddGameView(catalog: environment.catalog)
             }
             .sheet(item: $editingGame) { game in
                 GameFormView(mode: .edit(game))
