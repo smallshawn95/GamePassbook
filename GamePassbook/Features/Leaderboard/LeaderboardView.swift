@@ -46,6 +46,7 @@ private struct LeaderboardContent: View {
     @Environment(SessionStore.self) private var session
     @State private var model = LeaderboardModel()
     @State private var isShowingGroups = false
+    @State private var entryToReport: LeaderboardEntry?
 
     var body: some View {
         List {
@@ -80,6 +81,9 @@ private struct LeaderboardContent: View {
                 .accessibilityLabel("groups.title")
                 .accessibilityIdentifier("leaderboard.groups")
             }
+        }
+        .sheet(item: $entryToReport) { entry in
+            ReportNicknameView(entry: entry)
         }
         .sheet(isPresented: $isShowingGroups) {
             NavigationStack {
@@ -206,6 +210,17 @@ private struct LeaderboardContent: View {
                 ForEach(rows) { row in
                     LeaderboardRow(row: row, metric: model.metric, isMe: row.entry.uid == user.uid)
                         .listRowBackground(row.entry.uid == user.uid ? Color.accentColor.opacity(0.12) : nil)
+                        .contextMenu {
+                            // 長按其他玩家可以檢舉暱稱，自己那一列不顯示
+                            if row.entry.uid != user.uid {
+                                Button(role: .destructive) {
+                                    entryToReport = row.entry
+                                } label: {
+                                    Label("report.nickname.action", systemImage: "exclamationmark.bubble")
+                                }
+                                .accessibilityIdentifier("report.nickname.action")
+                            }
+                        }
                 }
             } footer: {
                 Text(footerText)

@@ -207,4 +207,23 @@ final class ScreenshotTests: XCTestCase {
             snap(app, "leaderboard-group")
         }
     }
+
+    @MainActor
+    func testReportNickname() {
+        let app = launchSignedIn()
+        app.tabBars.buttons.element(boundBy: 2).tap()
+        let first = app.staticTexts["BacklogKing"].firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 10))
+        first.press(forDuration: 1.2)
+        snap(app, "report-menu")
+
+        app.buttons["report.nickname.action"].firstMatch.tap()
+        let submit = app.buttons["report.submit"].firstMatch
+        XCTAssertTrue(submit.waitForExistence(timeout: 5))
+        snap(app, "report-form")
+
+        submit.tap()
+        XCTAssertTrue(app.buttons["report.submitted.ok"].firstMatch.waitForExistence(timeout: 5))
+        snap(app, "report-submitted")
+    }
 }

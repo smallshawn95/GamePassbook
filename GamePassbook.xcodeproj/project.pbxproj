@@ -71,6 +71,7 @@
 		A8463AD5CAD01522B828E809 /* NicknameValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57EE35F772A251AB35CD43BE /* NicknameValidatorTests.swift */; };
 		A893C7F8EF24506E98F7AEE4 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 325351980ED7F853F247075B /* FirebaseCore */; };
 		AAEEFE237F2E94552FB0F57D /* StatsCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CAAFA14E567447865FDD482 /* StatsCalculatorTests.swift */; };
+		AE17EC39E601921EE438993A /* ReportNicknameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DCC03892FAC08E23A97D4F7 /* ReportNicknameView.swift */; };
 		AEAEEF7757482A488624E714 /* CatalogGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = E39834FC81E01723D82C8A3F /* CatalogGame.swift */; };
 		B0139B595A257CCFCB632720 /* SignInButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07F323F9AB41F52BD16F768C /* SignInButtons.swift */; };
 		B60BFF1BF0CCF8747EC00868 /* SteamStoreService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64A350034C74E523E923AD0B /* SteamStoreService.swift */; };
@@ -149,6 +150,7 @@
 		39694B276F72E5FC5E78E2DF /* Optional+IsPresent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Optional+IsPresent.swift"; sourceTree = "<group>"; };
 		3AC76C2DABD162D70DBF55B1 /* FirestoreLibrarySync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirestoreLibrarySync.swift; sourceTree = "<group>"; };
 		3C35A82FF922F7FFE067920B /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
+		3DCC03892FAC08E23A97D4F7 /* ReportNicknameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportNicknameView.swift; sourceTree = "<group>"; };
 		43FED66D791CBDB6C3CC3A3D /* GameCoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCoverView.swift; sourceTree = "<group>"; };
 		48BE92183A7E51726D4B7807 /* MockAIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAIService.swift; sourceTree = "<group>"; };
 		4D9210AE14217ADE2132C131 /* ServiceError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceError.swift; sourceTree = "<group>"; };
@@ -297,6 +299,7 @@
 				1FF8E2F61F7DD10A6D296355 /* LeaderboardModel.swift */,
 				2ADB75D1BA34EE574AF6C24E /* LeaderboardRanking.swift */,
 				CCC604C395372FE7FA8AEF85 /* LeaderboardView.swift */,
+				3DCC03892FAC08E23A97D4F7 /* ReportNicknameView.swift */,
 			);
 			path = Leaderboard;
 			sourceTree = "<group>";
@@ -693,6 +696,7 @@
 				DA793B2D80495F7563E0638F /* PreviewData.swift in Sources */,
 				7EC8C372ACC9B84299927072 /* PurchaseFormView.swift in Sources */,
 				43AE78302A08C4BCE44AC89B /* Report.swift in Sources */,
+				AE17EC39E601921EE438993A /* ReportNicknameView.swift in Sources */,
 				6C8131FEB4DA6F6736CAF5D3 /* ReportService.swift in Sources */,
 				D237ADF8AF2623BA97BD400B /* RootView.swift in Sources */,
 				F51732C9F16FFE61E3178640 /* SampleData.swift in Sources */,
