@@ -50,6 +50,8 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
+        # 手機只設定一種語言時，系統設定裡也要顯示這個 App 的「語言」選項
+        UIPrefersShowingLanguageSettings: true
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         WORKER_BASE_URL: $(WORKER_BASE_URL)

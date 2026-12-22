@@ -129,6 +129,39 @@ final class ScreenshotTests: XCTestCase {
         snap(app, "settings-after-guest-sign-in")
     }
 
+    /// 在設定頁切換成英文，重新啟動後確認生效，再切換回中文
+    @MainActor
+    func testSwitchLanguage() {
+        let app = launch()
+        selectLanguage("English", in: app)
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 5))
+        snap(app, "language-restart-alert")
+        app.alerts.buttons.firstMatch.tap()
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.tabBars.buttons["Library"].waitForExistence(timeout: 10))
+        snap(app, "language-english-library")
+
+        selectLanguage("繁體中文", in: app)
+        app.alerts.buttons.firstMatch.tap()
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.tabBars.buttons["收藏庫"].waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    private func selectLanguage(_ name: String, in app: XCUIApplication) {
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        let picker = app.buttons["settings.language"]
+        for _ in 0..<3 where !(picker.exists && picker.isHittable) { app.swipeUp() }
+        XCTAssertTrue(picker.waitForExistence(timeout: 5))
+        picker.tap()
+        let option = app.buttons[name]
+        XCTAssertTrue(option.waitForExistence(timeout: 5))
+        option.tap()
+    }
+
     @MainActor
     func testDeleteAccount() {
         let app = launch(["-uiTestSession", "signedOut"])

@@ -15,6 +15,8 @@ struct SettingsView: View {
 
                 SteamSettingsSection()
 
+                LanguageSection()
+
                 Section("settings.section.about") {
                     LabeledContent("settings.version", value: Bundle.main.versionDescription)
                     // 網址來自 Secrets.xcconfig 的 PRIVACY_POLICY_URL（見 docs/SETUP.md）

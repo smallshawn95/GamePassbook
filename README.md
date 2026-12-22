@@ -33,7 +33,7 @@
 | **SwiftData** | 收藏庫的每一筆遊戲（`OwnedGame`）。可以排序、篩選、滑動刪除、編輯；登入後和 Firestore 雙向合併 | `Models/OwnedGame.swift`、`Services/LibraryMerge.swift` |
 | **TipKit** | 5 個 Tip：空收藏庫的新增提示、AI 新增、在 Steam 搜尋更多、排行榜隱私、設定 Steam ID | `Shared/AppTips.swift` |
 | **SPM 第三方套件** | Kingfisher（封面圖片快取）、Firebase iOS SDK（Auth、Firestore、AI Logic、App Check）、GoogleSignIn | `project.yml` 的 `packages` |
-| **多國語言** | 繁體中文（預設）和英文。所有文字都在 String Catalog，包含英文的複數變化 | `Resources/Localizable.xcstrings`、`Resources/InfoPlist.xcstrings` |
+| **多國語言** | 繁體中文（預設）和英文。所有文字都在 String Catalog，包含英文的複數變化。可以在「設定 → 語言」切換，重新打開 App 後生效 | `Models/AppLanguage.swift`、`Resources/Localizable.xcstrings`、`Resources/InfoPlist.xcstrings` |
 | **其他特別功能** | 見下方 | |
 
 **其他特別功能**
@@ -87,8 +87,8 @@ scripts/              遠端編譯、後端測試、產生 App 圖示的腳本
 
 | 測試 | 數量 | 怎麼執行 |
 |---|---|---|
-| iOS 單元測試（統計計算、合併、Steam ID 解析、AI 回應解析、規則類邏輯…） | 182 | Xcode ⌘U，或 `xcodebuild test -scheme GamePassbook -destination 'platform=iOS Simulator,name=iPhone 17'` |
-| UI 截圖測試（自動操作主要流程並截圖） | 22 | scheme 選 `GamePassbookScreenshots` 後 ⌘U |
+| iOS 單元測試（統計計算、合併、Steam ID 解析、AI 回應解析、規則類邏輯…） | 185 | Xcode ⌘U，或 `xcodebuild test -scheme GamePassbook -destination 'platform=iOS Simulator,name=iPhone 17'` |
+| UI 截圖測試（自動操作主要流程並截圖） | 23 | scheme 選 `GamePassbookScreenshots` 後 ⌘U |
 | Cloudflare Worker | 39 | `pwsh scripts/test-backend.ps1 -WorkerOnly`，或在 `worker/` 執行 `npm ci && npm test` |
 | Firestore 安全規則（需要 Java 21 以上） | 38 | `pwsh scripts/test-backend.ps1 -RulesOnly`，或在 `firestore-tests/` 執行 `npm ci && npm test` |
 

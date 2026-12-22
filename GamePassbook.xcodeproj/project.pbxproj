@@ -12,7 +12,9 @@
 		07A90F3899266FF9DB89B212 /* MockAIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48BE92183A7E51726D4B7807 /* MockAIService.swift */; };
 		09BC4A50D859907C2FBB6623 /* SpendingFacts.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA958F264AAE7952010BDA38 /* SpendingFacts.swift */; };
 		0E14599464E06D0D17EA45FF /* SteamPlaytimeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8FC341AC1444ED32AD5FC10 /* SteamPlaytimeService.swift */; };
+		0EF773E339FB21E83847CCC2 /* LanguageSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 823247FCDADD5643D3035954 /* LanguageSection.swift */; };
 		0F42348D14723C4B1E283DE1 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = A7D7134B6838254C0B2142AF /* FirebaseAppCheck */; };
+		1116038D62D08FDA94172092 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79BC49EBD4A16E6A02CBF90E /* AppLanguage.swift */; };
 		11FE3DA61A21E0D554E6F606 /* LeaderboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC604C395372FE7FA8AEF85 /* LeaderboardView.swift */; };
 		1259AE2C8A8FF3962CD76920 /* MockPurchaseParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 032E37C8AD608E1C9CFCEB16 /* MockPurchaseParser.swift */; };
 		12B3F2F3B7F190E72BDAF061 /* SteamImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9F56097B111EF9331DC8A62 /* SteamImportView.swift */; };
@@ -91,6 +93,7 @@
 		A893C7F8EF24506E98F7AEE4 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 325351980ED7F853F247075B /* FirebaseCore */; };
 		AA7CB585E442BA667135DA62 /* AIQuickAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B58A99C2928AF2310F4C557 /* AIQuickAddView.swift */; };
 		AAEEFE237F2E94552FB0F57D /* StatsCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CAAFA14E567447865FDD482 /* StatsCalculatorTests.swift */; };
+		ACABE72CBA039AB45A5EAF4E /* AppLanguageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 595089B8900C87B5AB00E8FD /* AppLanguageTests.swift */; };
 		AE17EC39E601921EE438993A /* ReportNicknameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DCC03892FAC08E23A97D4F7 /* ReportNicknameView.swift */; };
 		AEAEEF7757482A488624E714 /* CatalogGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = E39834FC81E01723D82C8A3F /* CatalogGame.swift */; };
 		B0139B595A257CCFCB632720 /* SignInButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07F323F9AB41F52BD16F768C /* SignInButtons.swift */; };
@@ -203,6 +206,7 @@
 		55604CF86C72266E823E45DA /* CostPerHourList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CostPerHourList.swift; sourceTree = "<group>"; };
 		57EE35F772A251AB35CD43BE /* NicknameValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NicknameValidatorTests.swift; sourceTree = "<group>"; };
 		5833E2A621CA318CE581B448 /* Report.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Report.swift; sourceTree = "<group>"; };
+		595089B8900C87B5AB00E8FD /* AppLanguageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguageTests.swift; sourceTree = "<group>"; };
 		5BAEA1716943BEF0E8AE99AA /* WorkerSteamPlaytimeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkerSteamPlaytimeService.swift; sourceTree = "<group>"; };
 		5CA3E0C0C9F80B7781F4B30C /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
 		5D285C6F7F1FF188948E0C3D /* NoopLibrarySync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoopLibrarySync.swift; sourceTree = "<group>"; };
@@ -220,10 +224,12 @@
 		75A44CD93146A92CED9C24ED /* GamePassbook.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GamePassbook.entitlements; sourceTree = "<group>"; };
 		75DBB66CCA2F7E2453CB8F07 /* MockLeaderboardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockLeaderboardService.swift; sourceTree = "<group>"; };
 		77F0C3BBEFDF484E353BFF5C /* LibraryFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryFilter.swift; sourceTree = "<group>"; };
+		79BC49EBD4A16E6A02CBF90E /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
 		7AF5EDB9E33ABBE0D56F9E77 /* FirestoreReportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirestoreReportService.swift; sourceTree = "<group>"; };
 		7E0BEDB5CD787BED55797A49 /* NicknameValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NicknameValidator.swift; sourceTree = "<group>"; };
 		80A826B39C99119B136063F8 /* LibraryRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryRow.swift; sourceTree = "<group>"; };
 		817717775B45B34169BE74E3 /* AIPrompts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIPrompts.swift; sourceTree = "<group>"; };
+		823247FCDADD5643D3035954 /* LanguageSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSection.swift; sourceTree = "<group>"; };
 		85A5F52B2D5394DB8C93CAAF /* LibraryMerge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryMerge.swift; sourceTree = "<group>"; };
 		898FB4CDD020758BD0CBCF02 /* SpendingChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpendingChart.swift; sourceTree = "<group>"; };
 		8C8ABD8E6D14CE1E7D95B78A /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
@@ -407,6 +413,7 @@
 			children = (
 				1986ED82AC255424FDC90276 /* AccountSection.swift */,
 				6727EF865001DD4E297315C3 /* DeleteAccountView.swift */,
+				823247FCDADD5643D3035954 /* LanguageSection.swift */,
 				DD3E701170A8798E6DF5CF6A /* LeaderboardSettingsSection.swift */,
 				1161552AF85C3E596C6F29D5 /* SettingsView.swift */,
 				E9ABF79E2B9F8E72965BB076 /* SteamAppealView.swift */,
@@ -461,6 +468,7 @@
 			isa = PBXGroup;
 			children = (
 				9626C6F21B8E24655F6BBE47 /* AIModels.swift */,
+				79BC49EBD4A16E6A02CBF90E /* AppLanguage.swift */,
 				F08AAFE05922E96DF161C673 /* AppUser.swift */,
 				E39834FC81E01723D82C8A3F /* CatalogGame.swift */,
 				CAA89D44943C821DC2F1874F /* CatalogGame+Firestore.swift */,
@@ -567,6 +575,7 @@
 				FED30BC373DA544F949071C8 /* AIQuickAddTests.swift */,
 				E85335837A8AFDFF6DB1EB11 /* AIResponseParserTests.swift */,
 				2221E76FC9E628CA3D3C44B8 /* AppConfigurationTests.swift */,
+				595089B8900C87B5AB00E8FD /* AppLanguageTests.swift */,
 				CB02FE313ED445A9B1917981 /* AppleSignInNonceTests.swift */,
 				E722ACA762515AFE0D3D853B /* CatalogGameFirestoreTests.swift */,
 				C15C1D539C4C50A0C9FCCBD5 /* GameDraftLimitTests.swift */,
@@ -788,6 +797,7 @@
 				ED057BAFFEAE1820D0F7D0C5 /* AppCheckSetup.swift in Sources */,
 				F980A4E8AF8D28E80C89F859 /* AppConfiguration.swift in Sources */,
 				7CC70ECC1DC944F0439A1319 /* AppEnvironment.swift in Sources */,
+				1116038D62D08FDA94172092 /* AppLanguage.swift in Sources */,
 				D5A63220903C2AB8D75E2F8F /* AppTips.swift in Sources */,
 				C0B221FE8E6E63D336789E83 /* AppUser.swift in Sources */,
 				996D5F5F945FE1E630D95FF6 /* AppleAIService.swift in Sources */,
@@ -815,6 +825,7 @@
 				7BE2428CE1C935783AA58D74 /* GenreChart.swift in Sources */,
 				E34A5AE6F150253E5F164727 /* GroupsView.swift in Sources */,
 				2DD574E7165883C342F84D6B /* InviteCode.swift in Sources */,
+				0EF773E339FB21E83847CCC2 /* LanguageSection.swift in Sources */,
 				26AA57B646B392651228BD36 /* LeaderboardGroup.swift in Sources */,
 				61987CA9732A227509EE4581 /* LeaderboardModel.swift in Sources */,
 				934019B60E764A980C336635 /* LeaderboardRanking.swift in Sources */,
@@ -892,6 +903,7 @@
 				716C5503808EAFE1FB484DF3 /* AIQuickAddTests.swift in Sources */,
 				33FE469C4F48D73E158099F5 /* AIResponseParserTests.swift in Sources */,
 				7F6E904A9053A9420793F234 /* AppConfigurationTests.swift in Sources */,
+				ACABE72CBA039AB45A5EAF4E /* AppLanguageTests.swift in Sources */,
 				CB9404FD81FAA6FC2FC789AE /* AppleSignInNonceTests.swift in Sources */,
 				57E984FD4F1C1C23354C841A /* CatalogGameFirestoreTests.swift in Sources */,
 				3BA67E9639337B813700647C /* GameDraftLimitTests.swift in Sources */,
