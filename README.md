@@ -12,13 +12,15 @@
 
 ## 執行方式
 
-需要 Xcode（iOS 18 SDK 以上）。
+需要 **Xcode 27 以上**（用 27.2 測試過），因為裝置端 AI 用到 iOS 27 SDK 的型別。App 本身可以在 iOS 18 以上執行。
 
 1. 用 Xcode 打開 `GamePassbook.xcodeproj`。
    - 專案是用 [XcodeGen](https://github.com/yonaskolb/XcodeGen) 從 `project.yml` 產生的，但產生好的 `.xcodeproj` 已經 commit，沒有安裝 XcodeGen 也能直接打開。
 2. 選 `GamePassbook` scheme 和任何一台 iPhone 模擬器，按 ⌘R。
-   - 第一次會花幾分鐘下載 Swift 套件。
+   - 第一次需要網路，會花幾分鐘下載 Swift 套件，並需要大約 3 GB 的空間。
+   - 請用模擬器執行。要裝到實機，先照 [docs/SETUP.md](docs/SETUP.md) 第 3 節設定開發團隊；免費的 Personal Team 不支援 Sign in with Apple。
 3. 第一次開啟時，在登入畫面點「先以訪客身分使用」，或「使用 Apple 登入」。示範模式下，Apple 登入會用假的「示範玩家」帳號。
+4. 第一次打開時收藏庫是空的。想直接看到 12 款範例遊戲和統計圖表：Xcode 選單「Product → Scheme → Edit Scheme… → Run → Arguments」，在 Arguments Passed On Launch 加入 `-seedSampleData YES`，再按 ⌘R。只在收藏庫是空的時候才會放入，不會蓋掉自己新增的遊戲。
 
 改了 `project.yml` 之後，要執行 `xcodegen generate` 重新產生專案；不要直接修改 `project.pbxproj`。
 
