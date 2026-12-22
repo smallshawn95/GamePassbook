@@ -34,6 +34,9 @@ struct SettingsView: View {
                     LabeledContent("settings.mode") {
                         Text(environment.mode.title)
                     }
+                    LabeledContent("settings.ai") {
+                        Text(environment.ai.source.title)
+                    }
                 } footer: {
                     Text(environment.mode == .mock ? "settings.mode.mock.footer" : "settings.mode.live.footer")
                 }
@@ -48,6 +51,33 @@ extension AppEnvironment.Mode {
         switch self {
         case .mock: "settings.mode.mock"
         case .live: "settings.mode.live"
+        }
+    }
+}
+
+/// 各個畫面用來說明 AI 由誰提供、資料會送到哪裡
+extension AISource {
+    var title: LocalizedStringResource {
+        switch self {
+        case .onDevice: "settings.ai.onDevice"
+        case .gemini: "settings.ai.gemini"
+        case .mock: "settings.ai.mock"
+        }
+    }
+
+    var quickAddFooter: LocalizedStringResource {
+        switch self {
+        case .onDevice: "aiAdd.footer.onDevice"
+        case .gemini: "aiAdd.footer"
+        case .mock: "aiAdd.footer.mock"
+        }
+    }
+
+    var insightFooter: LocalizedStringResource {
+        switch self {
+        case .onDevice: "aiInsight.footer.onDevice"
+        case .gemini: "aiInsight.footer"
+        case .mock: "aiInsight.footer.mock"
         }
     }
 }

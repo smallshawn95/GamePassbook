@@ -1,6 +1,6 @@
 import Foundation
 
-/// 送給 Gemini 的提示詞（純函式，正式版和測試共用）
+/// 送給 Gemini 和 Apple 裝置端模型的提示詞（純函式，正式版和測試共用）
 enum AIPrompts {
     /// 一句話新增最多解析幾款遊戲
     static let maxPurchases = 10
@@ -43,6 +43,40 @@ enum AIPrompts {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
         return String(decoding: try encoder.encode(summary), as: UTF8.self)
+    }
+
+    // MARK: - Apple 裝置端模型
+
+    /// 裝置端模型比較小：給範例比給規則有效，而且只請它照抄，不請它換算日期或翻譯名稱
+    static let onDeviceParseInstruction = """
+        List the video games mentioned in the user's sentence. The user lives in Taiwan and writes \
+        Chinese or English. 塊, 元 and NT$ are prices.
+        List each game only once. Copy words from the sentence and never guess a price or a date.
+
+        Examples:
+        "昨天特賣 90 塊買了 Hades" -> one game: name Hades, status bought, price 90, dateText 昨天
+        "買了蔚藍和空洞騎士 99 元" -> two games: 蔚藍 (bought, price null, dateText null) and \
+        空洞騎士 (bought, price 99, dateText null)
+        "好想買 Portal 2" -> one game: Portal 2, status wantsToBuy, price null, dateText null
+        "今天好累" -> no games
+        """
+
+    static func onDeviceAnalysisInstruction(language: AIResponseLanguage) -> String {
+        """
+        You are a friendly spending coach. Rewrite the user's facts as a short, warm report that \
+        speaks directly to the reader.
+        Write entirely in \(language.promptName).
+        Copy every number and game title exactly from the facts. Mention only games in the facts \
+        and add no new facts. Write plain sentences without titles, lists or Markdown.
+        """
+    }
+
+    static func onDeviceAnalysisMessage(_ facts: SpendingFacts) -> String {
+        """
+        Overview facts: \(facts.overview)
+        Value facts: \(facts.value)
+        Suggestions: \(facts.advice)
+        """
     }
 
     static func isoDay(_ date: Date, calendar: Calendar) -> String {

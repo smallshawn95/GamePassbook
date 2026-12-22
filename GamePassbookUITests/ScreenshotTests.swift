@@ -431,6 +431,44 @@ final class ScreenshotTests: XCTestCase {
         app.buttons["aiInsight.done"].firstMatch.tap()
     }
 
+    /// 用真的 Apple 裝置端模型。執行測試的 Mac 要支援並開啟 Apple Intelligence，否則略過。
+    /// 模擬器的 iOS 版本比 macOS 新時模型會執行失敗，這時驗證的是「改用內建規則」的流程，
+    /// 從截圖下方的說明可以看出實際由誰產生。
+    @MainActor
+    func testOnDeviceAI() throws {
+        let app = launch(["-uiTestOnDeviceAI", "YES"])
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        let source = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Apple Intelligence'")).firstMatch
+        try XCTSkipUnless(source.waitForExistence(timeout: 5), "這台 Mac 不能使用 Apple 裝置端模型")
+        snap(app, "on-device-settings")
+
+        // 消費分析
+        app.tabBars.buttons.element(boundBy: 1).tap()
+        app.buttons["stats.aiInsight"].firstMatch.tap()
+        let share = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'share' OR label CONTAINS '分享'")).firstMatch
+        let finished = share.waitForExistence(timeout: 40)
+        snap(app, "on-device-insight")
+        XCTAssertTrue(finished)
+        app.buttons["aiInsight.done"].firstMatch.tap()
+
+        // 一句話新增
+        app.tabBars.buttons.element(boundBy: 0).tap()
+        app.buttons["library.add"].firstMatch.tap()
+        let aiEntry = app.buttons["add.ai"].firstMatch
+        XCTAssertTrue(aiEntry.waitForExistence(timeout: 5))
+        aiEntry.tap()
+        let example = app.buttons.matching(NSPredicate(format: "label CONTAINS '$120'")).firstMatch
+        XCTAssertTrue(example.waitForExistence(timeout: 5))
+        example.tap()
+        snap(app, "on-device-add-input")
+        app.buttons["aiAdd.parse"].firstMatch.tap()
+        let save = app.buttons["aiAdd.save"].firstMatch
+        let ready = save.waitForExistence(timeout: 20)
+        Thread.sleep(forTimeInterval: 4)
+        snap(app, "on-device-add-review")
+        XCTAssertTrue(ready && save.isEnabled)
+    }
+
     @MainActor
     func testTips() {
         // 忽略顯示條件，讓 5 個 Tip 都出現

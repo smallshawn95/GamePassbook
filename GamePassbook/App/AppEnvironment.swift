@@ -56,7 +56,7 @@ final class AppEnvironment {
 
         // 沒有 GoogleService-Info.plist 時絕對不能呼叫 configure()，否則會閃退
         guard configuration.hasFirebaseConfig else {
-            return mock(configuration: configuration)
+            return mock(configuration: configuration, ai: AdaptiveAIService.make(fallback: MockAIService()))
         }
         if FirebaseApp.app() == nil {
             AppCheckSetup.install()
@@ -82,13 +82,16 @@ final class AppEnvironment {
             leaderboard: FirestoreLeaderboardService(),
             steamPlaytime: steamPlaytime,
             steamLinks: FirestoreSteamLinkService(),
-            ai: FirebaseAIService(),
+            ai: AdaptiveAIService.make(fallback: FirebaseAIService()),
             reports: FirestoreReportService()
         )
     }
 
     /// 全部使用 Mock，給示範模式、Preview 和測試用
-    static func mock(configuration: AppConfiguration = .empty) -> AppEnvironment {
+    static func mock(
+        configuration: AppConfiguration = .empty,
+        ai: any AIServicing = MockAIService()
+    ) -> AppEnvironment {
         AppEnvironment(
             mode: .mock,
             configuration: configuration,
@@ -98,7 +101,7 @@ final class AppEnvironment {
             leaderboard: MockLeaderboardService(),
             steamPlaytime: MockSteamPlaytimeService(),
             steamLinks: MockSteamLinkService(),
-            ai: MockAIService(),
+            ai: ai,
             reports: MockReportService()
         )
     }

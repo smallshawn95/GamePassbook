@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// AI 消費分析：只送出統計摘要（不送完整清單），回覆用串流一段一段顯示。
+/// AI 消費分析：只給 AI 統計摘要（不送完整清單），回覆用串流一段一段顯示。
 struct AIInsightView: View {
     let summary: SpendingSummary
 
@@ -111,7 +111,7 @@ struct AIInsightView: View {
                 ProgressView()
                     .controlSize(.small)
             }
-            Text(environment.mode == .mock ? "aiInsight.footer.mock" : "aiInsight.footer")
+            Text(environment.ai.source.insightFooter)
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }

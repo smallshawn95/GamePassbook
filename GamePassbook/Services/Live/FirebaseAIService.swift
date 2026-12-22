@@ -1,7 +1,7 @@
 import FirebaseAILogic
 import Foundation
 
-/// 正式模式的 AI：Firebase AI Logic（Gemini Developer API）。
+/// 正式模式的 AI：Firebase AI Logic（Gemini Developer API）。裝置不支援 Apple 裝置端模型時使用。
 /// - 一句話新增：用 responseSchema 要求固定的 JSON，再交給 `AIResponseParser` 檢查
 /// - 消費分析：只送統計摘要，用 generateContentStream 串流回傳
 /// - 搭配 App Check（見 AppCheckSetup.swift），並使用限定次數的 App Check token，降低 token 被重複使用的風險
@@ -10,6 +10,8 @@ struct FirebaseAIService: AIServicing {
     /// 這裡用 firebase-ios-sdk 13.3 測試裡列出的模型；若主控台回報模型不存在，
     /// 請對照 https://firebase.google.com/docs/ai-logic/models 換成目前的 Flash 模型。
     static let modelName = "gemini-3.1-flash-lite"
+
+    let source = AISource.gemini
 
     private var ai: FirebaseAI {
         FirebaseAI.firebaseAI(backend: .googleAI(), useLimitedUseAppCheckTokens: true)

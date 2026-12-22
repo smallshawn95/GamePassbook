@@ -1,7 +1,7 @@
 import Foundation
 
 /// 示範模式用規則和正規表示式解析「昨天特賣 90 塊買了 Hades」這類句子（純函式，方便測試）。
-/// 只處理常見寫法；正式版交給 Gemini。
+/// 只處理常見寫法；正式版交給 Gemini。日期推算和暱稱對照也給 `OnDevicePurchaseFilter` 使用。
 enum MockPurchaseParser {
     /// 常見的中文暱稱對應到 Steam 上的名稱
     static let nicknames: [String: String] = [
@@ -132,6 +132,13 @@ enum MockPurchaseParser {
         // N 天前、N days ago
         if let (numbers, range) = firstMatch(#"(\d{1,3})\s*(?:天前|days? ago)"#, in: text),
            let days = Int(numbers[0]), let date = daysAgo(days) {
+            return (date, range)
+        }
+
+        // 三天前、兩天前
+        if let (numbers, range) = firstMatch(#"([一二兩三四五六七八九十])\s*天前"#, in: text),
+           let days = ["一": 1, "二": 2, "兩": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10][numbers[0]],
+           let date = daysAgo(days) {
             return (date, range)
         }
 

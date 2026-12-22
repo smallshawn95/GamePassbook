@@ -91,7 +91,7 @@ struct AIQuickAddView: View {
                 .accessibilityIdentifier("aiAdd.parse")
             }
         } footer: {
-            Text(environment.mode == .mock ? "aiAdd.footer.mock" : "aiAdd.footer")
+            Text(environment.ai.source.quickAddFooter)
         }
     }
 

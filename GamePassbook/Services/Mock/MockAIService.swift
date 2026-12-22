@@ -4,6 +4,7 @@ import Foundation
 struct MockAIService: AIServicing {
     /// 測試時設成 0，不用等
     var delay: Duration = .milliseconds(35)
+    let source = AISource.mock
 
     func parsePurchases(from sentence: String, today: Date) async throws -> [ParsedPurchase] {
         if delay > .zero { try await Task.sleep(for: .milliseconds(700)) }
@@ -39,46 +40,8 @@ enum MockSpendingAnalysis {
             return String(localized: "ai.mock.empty")
         }
 
-        // 1. 消費概況
-        var overview = String(localized: "ai.mock.overview \(summary.gameCount) \(summary.totalSpent.twd) \(summary.totalValue.twd)")
-        if let discount = summary.averageDiscountPercent, summary.totalSaved > 0 {
-            overview += String(localized: "ai.mock.saved \(summary.totalSaved.twd) \(discount)")
-        }
-        if let genre = summary.genres.first {
-            overview += String(localized: "ai.mock.genre \(genre.genre) \(genre.count)")
-        }
-
-        // 2. 最划算與最不划算
-        var value: String
-        if let best = summary.bestValue.first {
-            value = String(localized: "ai.mock.best \(best.name) \(costText(best.costPerHour))")
-            if let worst = summary.worstValue.first {
-                value += String(localized: "ai.mock.worst \(worst.name) \(costText(worst.costPerHour))")
-            }
-        } else {
-            value = String(localized: "ai.mock.noPlaytime")
-        }
-
-        // 3. 建議
-        var advice = (summary.averageDiscountPercent ?? 0) >= 40
-            ? String(localized: "ai.mock.advice.goodDiscount")
-            : String(localized: "ai.mock.advice.waitForSale")
-        if let worst = summary.worstValue.first {
-            advice += String(localized: "ai.mock.advice.playMore \(worst.name)")
-        }
-
-        return [
-            "**" + String(localized: "ai.section.overview") + "**", overview, "",
-            "**" + String(localized: "ai.section.value") + "**", value, "",
-            "**" + String(localized: "ai.section.advice") + "**", advice,
-        ].joined(separator: "\n")
-    }
-
-    /// 每小時成本：未滿 10 元顯示一位小數
-    static func costText(_ cost: Double) -> String {
-        cost < 10
-            ? cost.formatted(.currency(code: "TWD").precision(.fractionLength(1)))
-            : Int(cost.rounded()).twd
+        let facts = SpendingFacts(summary: summary)
+        return SpendingFacts.report(overview: facts.overview, value: facts.value, advice: facts.advice)
     }
 
     /// 切成小段送出，模擬串流（每段 4 個字）

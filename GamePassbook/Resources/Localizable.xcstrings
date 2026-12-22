@@ -562,6 +562,23 @@
         }
       }
     },
+    "aiAdd.footer.onDevice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence reads this on your iPhone. The sentence never leaves your device. You can check and edit each game before saving."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由 Apple Intelligence 在這支手機上解析，不會連線，句子不會離開裝置。存檔前可以逐筆確認和修改。"
+          }
+        }
+      }
+    },
     "aiAdd.parse" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -922,6 +939,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "示範模式：用你的統計數字套固定模板產生，不會連線。"
+          }
+        }
+      }
+    },
+    "aiInsight.footer.onDevice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Created on your iPhone by Apple Intelligence. Your stats never leave your device. It may contain mistakes, so check amounts on the Stats page."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由 Apple Intelligence 在這支手機上產生，統計數字不會離開裝置。內容可能有誤，金額請以統計頁為準。"
           }
         }
       }
@@ -4120,6 +4154,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "示範帳號"
+          }
+        }
+      }
+    },
+    "settings.ai" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 功能"
+          }
+        }
+      }
+    },
+    "settings.ai.gemini" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemini"
+          }
+        }
+      }
+    },
+    "settings.ai.mock" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo Rules"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "示範規則"
+          }
+        }
+      }
+    },
+    "settings.ai.onDevice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence (On-Device)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence（裝置端）"
           }
         }
       }
