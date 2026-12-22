@@ -35,6 +35,8 @@
 
 - **Google Firebase**（登入、雲端資料庫、App Check、AI 功能）：資料存放在 Google 的伺服器上。App Check 會向 Apple 確認請求確實來自本 App，用來防止 API 被盜用。
 - **Google Gemini（透過 Firebase AI Logic）**：
+  - 在支援並開啟 Apple Intelligence 的裝置上，AI 功能由 Apple 的模型直接在手機上執行，內容**不會**送到 Google 或我們的伺服器。
+  - 只有裝置端模型不能使用時，才會改用 Gemini。使用前，畫面下方會說明目前由誰處理；「設定 → AI 功能」也看得到。以下說明只適用於使用 Gemini 的情況。
   - 使用「用一句話新增」時，你輸入的句子會送給 Gemini 解析。
   - 使用「AI 消費分析」時，只會送出統計摘要（總額、類型比例、每月花費、每小時成本前幾名），不會送出完整的收藏清單。
   - 依照 Google 的服務條款，免費方案送出的內容可能被 Google 用來改善產品，也可能經過人工審閱。所以**請不要在這兩個功能裡輸入個人資料**。
@@ -133,6 +135,8 @@ Some features send data to the following services, each of which handles it unde
 
 - **Google Firebase** (sign-in, cloud database, App Check, AI features): data is stored on Google servers. App Check checks with Apple that requests really come from the App, to prevent API abuse.
 - **Google Gemini (via Firebase AI Logic)**:
+  - On devices with Apple Intelligence turned on, AI features run on your iPhone with Apple's model, and nothing is sent to Google or to us.
+  - Gemini is used only when the on-device model is not available. The note at the bottom of each AI screen, and Settings → AI, show which one is in use. The points below apply only when Gemini is used.
   - "Add with one sentence" sends the sentence you type to Gemini.
   - "AI spending analysis" sends only a statistical summary (totals, genre shares, monthly spending, top cost-per-hour games), never your full library.
   - Under Google's terms, content sent through the free tier may be used to improve Google products and may be reviewed by humans. **Please do not enter personal information in these features.**

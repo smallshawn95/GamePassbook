@@ -8,7 +8,7 @@
 - 連結 Steam 帳號，自動帶入遊玩時數。
 - 和全站玩家或好友群組比較收藏數量、遊玩時數和花費。
 
-> **不需要任何設定就能執行**：沒有 Firebase 設定檔時，App 會自動進入「示範模式（Mock）」。登入、排行榜、Steam 時數、AI 都會使用內建的示範資料，可以完整操作。設定頁最下方會顯示目前的模式。
+> **不需要任何設定就能執行**：沒有 Firebase 設定檔時，App 會自動進入「示範模式（Mock）」。登入、排行榜和 Steam 時數會使用內建的示範資料，可以完整操作。AI 在支援 Apple Intelligence 的裝置上是真的，不需要設定；其他裝置改用內建規則。設定頁最下方會顯示目前的模式。
 
 ## 執行方式
 
@@ -28,7 +28,7 @@
 
 | 課程要求 | 在 App 裡的哪裡 | 主要程式 |
 |---|---|---|
-| **AI** | 「用一句話新增」：Gemini 用 `responseSchema` 回傳固定格式的 JSON。「AI 消費分析」：只送統計摘要，用串流一段一段顯示。用 App Check 保護 API | `Services/Live/FirebaseAIService.swift`、`Features/AddGame/AIQuickAdd*.swift`、`Features/Stats/AIInsightView.swift` |
+| **AI** | 「用一句話新增」和「AI 消費分析」（串流顯示）。優先使用 Apple 裝置端模型（Foundation Models，iOS 26 以上）：免費、不用網路，資料不離開手機，並由程式核對價格和日期。裝置不支援時改用 Gemini（Firebase AI Logic，用 `responseSchema` 回傳 JSON、App Check 保護），示範模式則用內建規則 | `Services/Live/AppleAIService.swift`、`Services/AdaptiveAIService.swift`、`Services/OnDevicePurchaseFilter.swift`、`Services/Live/FirebaseAIService.swift` |
 | **登入** | Sign in with Apple、Google 登入、訪客模式。登入後同步收藏庫；App 內可以刪除帳號，刪除時會撤銷 Apple 授權 | `Services/Live/FirebaseAuthService.swift`、`Features/Auth/`、`App/SessionStore.swift` |
 | **SwiftData** | 收藏庫的每一筆遊戲（`OwnedGame`）。可以排序、篩選、滑動刪除、編輯；登入後和 Firestore 雙向合併 | `Models/OwnedGame.swift`、`Services/LibraryMerge.swift` |
 | **TipKit** | 5 個 Tip：空收藏庫的新增提示、AI 新增、在 Steam 搜尋更多、排行榜隱私、設定 Steam ID | `Shared/AppTips.swift` |
@@ -87,8 +87,8 @@ scripts/              遠端編譯、後端測試、產生 App 圖示的腳本
 
 | 測試 | 數量 | 怎麼執行 |
 |---|---|---|
-| iOS 單元測試（統計計算、合併、Steam ID 解析、AI 回應解析、規則類邏輯…） | 170 | Xcode ⌘U，或 `xcodebuild test -scheme GamePassbook -destination 'platform=iOS Simulator,name=iPhone 17'` |
-| UI 截圖測試（自動操作主要流程並截圖） | 21 | scheme 選 `GamePassbookScreenshots` 後 ⌘U |
+| iOS 單元測試（統計計算、合併、Steam ID 解析、AI 回應解析、規則類邏輯…） | 182 | Xcode ⌘U，或 `xcodebuild test -scheme GamePassbook -destination 'platform=iOS Simulator,name=iPhone 17'` |
+| UI 截圖測試（自動操作主要流程並截圖） | 22 | scheme 選 `GamePassbookScreenshots` 後 ⌘U |
 | Cloudflare Worker | 39 | `pwsh scripts/test-backend.ps1 -WorkerOnly`，或在 `worker/` 執行 `npm ci && npm test` |
 | Firestore 安全規則（需要 Java 21 以上） | 38 | `pwsh scripts/test-backend.ps1 -RulesOnly`，或在 `firestore-tests/` 執行 `npm ci && npm test` |
 

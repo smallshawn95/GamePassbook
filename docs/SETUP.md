@@ -2,7 +2,7 @@
 
 這份指南帶你一步一步把 App 從「示範模式（Mock）」切換成「正式模式」，最後送上 App Store。照著順序做就好，每一節最後都有「確認方式」，可以檢查那一步有沒有成功。
 
-> **還沒設定任何服務時，App 也能完整操作**：登入、排行榜、Steam 時數、AI 都會使用內建的示範資料。所以你可以只做需要的部分，例如只想在課堂上展示，什麼都不設定也可以。
+> **還沒設定任何服務時，App 也能完整操作**：登入、排行榜和 Steam 時數會使用內建的示範資料；AI 在支援 Apple Intelligence 的裝置上直接就能用（第 7 節）。所以你可以只做需要的部分，例如只想在課堂上展示，什麼都不設定也可以。
 
 ## 目錄
 
@@ -30,7 +30,7 @@
 |---|---|---|---|---|
 | Apple Developer Program | Sign in with Apple、App Attest、上架 | 每年 99 美元（台灣以當地價格收費） | 上架和 Apple 登入必要 | 申請 10 分鐘，審核 1～2 天 |
 | Firebase（Spark 免費方案） | 登入、雲端資料庫、排行榜、App Check | 免費 | 正式模式必要 | 40 分鐘 |
-| Firebase AI Logic（Gemini Developer API） | AI 一句話新增、AI 消費分析 | 免費額度內免費，不需要綁信用卡 | 選用 | 10 分鐘 |
+| Firebase AI Logic（Gemini Developer API） | 不支援 Apple Intelligence 的裝置使用 AI 功能 | 免費額度內免費，不需要綁信用卡 | 選用 | 10 分鐘 |
 | Steam Web API key | 讀取 Steam 遊玩時數 | 免費 | 選用 | 5 分鐘 |
 | Cloudflare Workers（免費方案） | 替 App 呼叫 Steam Web API，保護 key | 免費（每天 10 萬次請求；KV 每天 1000 次寫入） | 選用 | 30 分鐘 |
 | GitHub Pages | 放隱私權政策網頁 | 免費 | 上架必要 | 10 分鐘 |
@@ -42,7 +42,7 @@
 |---|---|
 | Firebase（沒有 `GoogleService-Info.plist`） | 整個 App 是示範模式，所有雲端功能都用示範資料 |
 | Cloudflare Worker（沒有 `WORKER_BASE_URL`） | 其他功能是正式模式，只有 Steam 遊玩時數用示範資料 |
-| AI Logic 沒開啟 | AI 功能會顯示錯誤，其他功能正常 |
+| AI Logic 沒開啟 | 支援 Apple Intelligence 的裝置不受影響；其他裝置的 AI 功能會顯示錯誤 |
 | 隱私權政策網址（沒有 `PRIVACY_POLICY_URL`） | 設定頁不顯示「隱私權政策」連結 |
 
 ---
@@ -269,6 +269,21 @@ Bundle ID 是 App 在全世界唯一的識別碼，`com.example.gamepassbook` �
 
 ## 7. AI 功能：Firebase AI Logic（Gemini）
 
+### 7.1 Apple 裝置端模型（不需要設定）
+
+App 會優先使用 Apple Intelligence 的裝置端模型，免費、不需要帳號和網路。需要：
+- iPhone 15 Pro 以上，iOS 26 以上。
+- 在 iPhone「設定 → Apple Intelligence 與 Siri」開啟 Apple Intelligence，並等模型下載完成。
+
+**在模擬器使用**：模擬器會借用 Mac 的模型，所以 Mac 要開啟 Apple Intelligence，而且 **macOS 的版本不能比模擬器的 iOS 舊**。例如 iOS 27 的模擬器要搭配 macOS 27；搭配 macOS 26 時模型會執行失敗，App 會自動改用備援。
+
+**確認方式**：App 的「設定」最下方，「AI 功能」顯示「Apple Intelligence（裝置端）」，而且用過一次 AI 功能後仍然是這個值。如果變成「示範規則」或「Gemini」，代表裝置端模型執行失敗。
+
+只用支援的裝置展示的話，可以跳過 7.2。
+
+### 7.2 Gemini（給其他裝置使用）
+
+
 1. Firebase 主控台 → 左邊「**AI Logic**」（在「建構」或「AI」分類下）→「開始使用」。
 2. 選 **Gemini Developer API**（可以用 Spark 免費方案）。**不要**選 Vertex AI Gemini API，那個需要 Blaze 付費方案。
 3. 照畫面按「啟用 API」。Firebase 會自動建立 Gemini 的 API key 並由 Firebase 管理，**不需要**把 key 放進 App 或任何檔案。
@@ -278,7 +293,7 @@ Bundle ID 是 App 在全世界唯一的識別碼，`com.example.gamepassbook` �
 > **免費方案的隱私**：依 Google 條款，免費方案送出的內容可能被用來改善 Google 的產品。`docs/PRIVACY.md` 已經寫進這一點。
 
 **確認方式**：
-- **一句話新增**：「收藏庫」→「＋」→「用一句話新增」→ 輸入「昨天特賣 90 塊買了 Hades」→「解析」，應該會列出 Hades 和 90 元。
+- **一句話新增**：「收藏庫」→「＋」→「用一句話新增」→ 輸入「昨天特賣 90 塊買了 Hades」→「解析」，應該會列出 Hades 和 90 元。要測試 Gemini，請用不支援或沒開啟 Apple Intelligence 的裝置，「設定」的「AI 功能」會顯示 Gemini。
 - **消費分析**：「統計」→「AI 消費分析」，文字應該一段一段跑出來（串流），而且不會出現「示範模式」的說明。
 
 如果出現 App Check 相關錯誤，先完成下一節。
@@ -563,6 +578,7 @@ Thank you for reviewing.
 ### 12.4 送審前檢查清單
 
 - [ ] `project.yml` 的 App Attest 改成 `production`（第 8.4 節）。
+- [ ] 在支援 Apple Intelligence 的實機上測過兩個 AI 功能（第 7.1 節）。
 - [ ] App Check 對 Firebase AI Logic 開啟強制執行（第 8.3 節）。
 - [ ] `Configs/Secrets.xcconfig` 三個網址（`WORKER_BASE_URL`、`PRIVACY_POLICY_URL`、`GOOGLE_REVERSED_CLIENT_ID`）都填了。
 - [ ] 「設定」顯示「正式模式」，用 Apple 和 Google 各登入一次，也測過刪除帳號。
@@ -586,6 +602,7 @@ Thank you for reviewing.
 | 排行榜錯誤，主控台出現 `The query requires an index` | 索引沒部署或還在建立中 | 做第 6.2 節，或等索引狀態變成「已啟用」 |
 | AI 出現 `App Check` 或 `403` 錯誤 | 開了強制執行，但這台裝置的 debug token 沒登記 | 做第 8.2 節 |
 | AI 出現模型不存在（`404` / `not found`） | Gemini 模型被淘汰或改名 | 改 `FirebaseAIService.modelName`（第 7 節） |
+| 「AI 功能」原本是 Apple Intelligence，用過後變成「示範規則」或「Gemini」 | 裝置端模型執行失敗，最常見的原因是模擬器的 iOS 比 Mac 的 macOS 新 | 更新 macOS，或改用實機（第 7.1 節），再重新啟動 App |
 | AI 出現 `429` 或額度用完 | Gemini 免費額度的每分鐘或每天上限 | 等一下再試；要更多額度需要升級 Blaze |
 | Steam 連結顯示「Steam 遊戲資料沒有公開」 | Steam 隱私設定 | Steam →「編輯個人檔案」→「隱私設定」→ 個人檔案和遊戲詳細資料都設成公開，等幾分鐘 |
 | Steam 同步一直失敗，Worker 記錄顯示 `401` | `FIREBASE_PROJECT_ID` 填錯（例如填成專案名稱） | 重新執行 `npx wrangler secret put FIREBASE_PROJECT_ID`，填專案 ID |
