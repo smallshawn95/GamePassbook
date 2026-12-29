@@ -115,34 +115,7 @@ final class LiveFirebaseTests: XCTestCase {
         app.buttons["email.submit"].firstMatch.tap()
 
         XCTAssertTrue(app.buttons["library.add"].firstMatch.waitForExistence(timeout: 30), "登入失敗")
-        dismissSavePasswordPrompt(app, account)
-    }
-
-    /// iOS 可能詢問要不要儲存密碼，這時 App 的按鈕都不能點
-    @MainActor
-    private func dismissSavePasswordPrompt(_ app: XCUIApplication, _ account: Account) {
-        let tab = app.tabBars.buttons.element(boundBy: 0)
-        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let labels = ["Not Now", "以後再說", "稍後再說", "現在不要", "稍後", "暫時不要", "不要儲存"]
-        let predicate = NSPredicate(format: "label IN %@", labels)
-        for _ in 0..<8 {
-            for host in [app, springboard] {
-                let notNow = host.buttons.matching(predicate).firstMatch
-                if notNow.exists { notNow.tap() }
-            }
-            Thread.sleep(forTimeInterval: 1)
-        }
-        guard !tab.isHittable else { return }
-        // 只列出按鈕和文字的標籤，用來判斷是什麼擋住畫面。紀錄是公開的，所以先遮掉帳號和密碼
-        for (name, host) in [("app", app), ("springboard", springboard)] {
-            let description = host.debugDescription
-                .replacingOccurrences(of: account.email, with: "***", options: .caseInsensitive)
-                .replacingOccurrences(of: account.password, with: "***")
-            for line in description.split(separator: "\n") where line.contains("label:") || line.contains("Window") {
-                print("DIAG \(name) \(line.trimmingCharacters(in: .whitespaces).prefix(160))")
-            }
-        }
-        XCTFail("登入後畫面被擋住")
+        app.dismissSavePasswordPrompt()
     }
 }
 

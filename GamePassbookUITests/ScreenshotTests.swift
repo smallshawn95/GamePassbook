@@ -126,6 +126,7 @@ final class ScreenshotTests: XCTestCase {
         submit.tap()
 
         XCTAssertTrue(app.buttons["library.add"].firstMatch.waitForExistence(timeout: 15))
+        app.dismissSavePasswordPrompt()
         app.openTab(.settings)
         XCTAssertTrue(app.buttons["settings.signOut"].waitForExistence(timeout: 5))
         snap(app, "settings-email")
@@ -633,5 +634,23 @@ extension XCUIApplication {
             Thread.sleep(forTimeInterval: 1)
         }
         XCTAssertTrue(button.isSelected, "無法切換到 \(tab) 分頁", file: file, line: line)
+    }
+
+    /// 用 Email 登入後，iOS 會詢問要不要儲存密碼。按「稍後再說」之前，App 的按鈕都不能點
+    @MainActor
+    func dismissSavePasswordPrompt() {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let predicate = NSPredicate(format: "label IN {'Not Now', '稍後再說', '以後再說'}")
+        // 提示會晚幾秒才出現，也可能不出現
+        for _ in 0..<10 {
+            for host in [self, springboard] {
+                let notNow = host.buttons.matching(predicate).firstMatch
+                if notNow.exists {
+                    notNow.tap()
+                    return
+                }
+            }
+            Thread.sleep(forTimeInterval: 1)
+        }
     }
 }

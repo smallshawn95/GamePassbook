@@ -205,7 +205,7 @@ jobs:
             -xctestrun Build/Products/GamePassbookScreenshots_*.xctestrun \
             -destination "id=$UDID" -parallel-testing-enabled NO \
             -only-testing:GamePassbookUITests/LiveFirebaseTests \
-            2>&1 | grep --line-buffered -E "error:|\*\* TEST|Test Case .*(passed|failed|skipped)|Executed [0-9]+ test|^DIAG" | tee summary.txt
+            2>&1 | grep --line-buffered -E "error:|\*\* TEST|Test Case .*(passed|failed|skipped)|Executed [0-9]+ test" | tee summary.txt
           grep -E "Executed|\*\* TEST" summary.txt | sort -u >> "$GITHUB_STEP_SUMMARY"
           # 略過不算通過
           ! grep -q "skipped" summary.txt
