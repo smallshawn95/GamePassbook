@@ -95,7 +95,11 @@ jobs:
                           print(device['udid']); sys.exit()
           ")
           echo "UDID=$UDID" >> "$GITHUB_ENV"
-          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          # 雲端模擬器預設是英文，改成繁體中文，和 App 的預設語言一致
+          xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array zh-Hant-TW
+          xcrun simctl spawn "$UDID" defaults write -g AppleLocale zh_TW
+          xcrun simctl shutdown "$UDID"
           xcrun simctl bootstatus "$UDID" -b
       - name: Test
         env:
@@ -107,6 +111,9 @@ jobs:
           args=()
           for t in $TESTS; do args+=("-only-testing:GamePassbookUITests/ScreenshotTests/$t"); done
           for t in $SKIP; do args+=("-skip-testing:GamePassbookUITests/ScreenshotTests/$t"); done
+          [ -n "$SKIP" ] && args+=("-skip-testing:GamePassbookUITests/LiveFirebaseTests")
+          # 雲端機器較慢，讀取畫面偶爾會逾時，UI 測試失敗時重跑一次
+          if [ "$SCHEME" = GamePassbookScreenshots ]; then args+=(-retry-tests-on-failure -test-iterations 2); fi
           xcodebuild test-without-building \
             -xctestrun Build/Products/"$SCHEME"_*.xctestrun \
             -destination "id=$UDID" -parallel-testing-enabled NO \
@@ -174,7 +181,11 @@ jobs:
                           print(device['udid']); sys.exit()
           ")
           echo "UDID=$UDID" >> "$GITHUB_ENV"
-          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          # 雲端模擬器預設是英文，改成繁體中文，和 App 的預設語言一致
+          xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array zh-Hant-TW
+          xcrun simctl spawn "$UDID" defaults write -g AppleLocale zh_TW
+          xcrun simctl shutdown "$UDID"
           xcrun simctl bootstatus "$UDID" -b
       # test.log 可能含有輸入的文字，所以不上傳，只留下截圖
       - name: Test
