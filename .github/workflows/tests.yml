@@ -10,12 +10,17 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      live_only:
+        description: 只跑正式 Firebase 實測
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: tests-${{ github.ref }}
+  group: tests-${{ github.ref }}-${{ inputs.live_only }}
   cancel-in-progress: true
 
 env:
@@ -57,6 +62,7 @@ jobs:
   ios:
     name: ${{ matrix.name }}
     needs: build
+    if: ${{ !inputs.live_only }}
     runs-on: xcode-27
     timeout-minutes: 45
     strategy:
@@ -199,7 +205,7 @@ jobs:
             -xctestrun Build/Products/GamePassbookScreenshots_*.xctestrun \
             -destination "id=$UDID" -parallel-testing-enabled NO \
             -only-testing:GamePassbookUITests/LiveFirebaseTests \
-            2>&1 | grep --line-buffered -E "error:|\*\* TEST|Test Case .*(passed|failed|skipped)|Executed [0-9]+ test" | tee summary.txt
+            2>&1 | grep --line-buffered -E "error:|\*\* TEST|Test Case .*(passed|failed|skipped)|Executed [0-9]+ test|^DIAG" | tee summary.txt
           grep -E "Executed|\*\* TEST" summary.txt | sort -u >> "$GITHUB_STEP_SUMMARY"
           # 略過不算通過
           ! grep -q "skipped" summary.txt
@@ -213,6 +219,7 @@ jobs:
 
   backend:
     name: Firestore rules and Worker
+    if: ${{ !inputs.live_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
