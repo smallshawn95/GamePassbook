@@ -1,0 +1,152 @@
+# 完整測試：iOS 單元測試、UI 測試、Firestore 安全規則、Cloudflare Worker。
+#
+# 用 GitHub 的雲端 Mac 執行。這裡沒有 GoogleService-Info.plist，所以 App 以示範模式執行。
+# UI 測試的截圖可以在執行結果頁面最下方的 Artifacts 下載。
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+  DESTINATION: platform=iOS Simulator,name=iPhone 17,OS=27.2
+
+jobs:
+  build:
+    name: Build
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: SourcePackages
+          key: spm-${{ hashFiles('**/Package.resolved') }}
+      - name: Build app and tests
+        run: |
+          set -o pipefail
+          for scheme in GamePassbook GamePassbookScreenshots; do
+            xcodebuild build-for-testing \
+              -project GamePassbook.xcodeproj -scheme "$scheme" \
+              -destination "$DESTINATION" \
+              -derivedDataPath DerivedData -clonedSourcePackagesDirPath SourcePackages \
+              COMPILER_INDEX_STORE_ENABLE=NO \
+              | tee "build-$scheme.log" | grep -E "error:|\*\* " || { tail -60 "build-$scheme.log"; exit 1; }
+          done
+          ls DerivedData/Build/Products
+          # 打包成 tar，保留執行權限和符號連結
+          tar -czf products.tar.gz -C DerivedData/Build Products
+      - uses: actions/upload-artifact@v7
+        with:
+          name: products
+          path: products.tar.gz
+          retention-days: 1
+
+  ios:
+    name: ${{ matrix.name }}
+    needs: build
+    runs-on: xcode-27
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Unit tests
+            id: unit
+            scheme: GamePassbook
+          - name: UI tests (library, AI, tips)
+            id: ui-library
+            scheme: GamePassbookScreenshots
+            tests: testLibrary testAddGameFromSteam testStats testAIQuickAdd testAIInsight testOnDeviceAI testTips testAddGameTip
+          - name: UI tests (account, leaderboard)
+            id: ui-account
+            scheme: GamePassbookScreenshots
+            tests: testLogin testGuestSettings testDeleteAccount testLeaderboard testLeaderboardGuest testGroups testReportNickname testLeaderboardSettings
+          # 其餘的測試都在這一組執行，之後新增的測試不會漏掉
+          - name: UI tests (Steam, language, others)
+            id: ui-others
+            scheme: GamePassbookScreenshots
+            skip: testLibrary testAddGameFromSteam testStats testAIQuickAdd testAIInsight testOnDeviceAI testTips testAddGameTip testLogin testGuestSettings testDeleteAccount testLeaderboard testLeaderboardGuest testGroups testReportNickname testLeaderboardSettings
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: products
+      - name: Start simulator
+        run: |
+          mkdir -p Build && tar -xzf products.tar.gz -C Build && rm products.tar.gz
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          for runtime, devices in json.load(sys.stdin)['devices'].items():
+              if runtime.endswith('iOS-27-2'):
+                  for device in devices:
+                      if device['name'] == 'iPhone 17':
+                          print(device['udid']); sys.exit()
+          ")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+      - name: Test
+        env:
+          SCHEME: ${{ matrix.scheme }}
+          TESTS: ${{ matrix.tests }}
+          SKIP: ${{ matrix.skip }}
+        run: |
+          set -o pipefail
+          args=()
+          for t in $TESTS; do args+=("-only-testing:GamePassbookUITests/ScreenshotTests/$t"); done
+          for t in $SKIP; do args+=("-skip-testing:GamePassbookUITests/ScreenshotTests/$t"); done
+          xcodebuild test-without-building \
+            -xctestrun Build/Products/"$SCHEME"_*.xctestrun \
+            -destination "id=$UDID" -parallel-testing-enabled NO \
+            -resultBundlePath result.xcresult ${args[@]+"${args[@]}"} \
+            2>&1 | tee test.log | grep -E "error:|\*\* TEST|Test Case .*(passed|failed|skipped)|✘|Test run with|Executed [0-9]+ test"
+      - name: Summary
+        if: always()
+        run: |
+          grep -E "Test run with|Executed [0-9]+ test|\*\* TEST" test.log | sort -u >> "$GITHUB_STEP_SUMMARY" || true
+          [ -d result.xcresult ] && tar -czf result.tar.gz result.xcresult || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.id }}
+          path: |
+            /tmp/gp-shots
+            test.log
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: ${{ matrix.id }}-xcresult
+          path: result.tar.gz
+          retention-days: 7
+
+  backend:
+    name: Firestore rules and Worker
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Worker
+        working-directory: worker
+        run: npm ci --no-fund --no-audit && npm run typecheck && npm test
+      - name: Firestore security rules
+        working-directory: firestore-tests
+        run: npm ci --no-fund --no-audit && npm test
