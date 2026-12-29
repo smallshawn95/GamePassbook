@@ -16,7 +16,8 @@ build/
 .swiftpm/
 
 # 私密設定（不能進 git）
-GoogleService-Info.plist
+# Configs/GoogleService-Info.plist 是刻意公開的：它只是專案識別資料，不是密碼，
+# 資料由 firestore.rules 保護（說明見 docs/SETUP.md）
 Configs/Secrets.xcconfig
 Secrets.xcconfig
 

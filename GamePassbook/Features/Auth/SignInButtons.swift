@@ -2,20 +2,30 @@ import AuthenticationServices
 import GoogleSignInSwift
 import SwiftUI
 
-/// Apple 和 Google 登入按鈕，登入畫面和刪除帳號前的重新驗證共用。
+/// Apple、Google 和 Email 登入按鈕，登入畫面和刪除帳號前的重新驗證共用。
 /// 示範模式的 Apple 按鈕不會連到 Apple（模擬器沒有登入 Apple ID 也能用）。
 struct SignInButtons: View {
-    var providers: [AppUser.Provider] = [.apple, .google]
+    var providers: [AppUser.Provider] = [.apple, .google, .email]
+    /// 刪除帳號前重新驗證時，帶入目前帳號的信箱，並且不能註冊新帳號
+    var reauthenticatingEmail: String?
     let onCredential: (SignInCredential) -> Void
     let onError: (any Error) -> Void
 
     @Environment(AppEnvironment.self) private var environment
     @Environment(\.colorScheme) private var colorScheme
     @State private var currentNonce: String?
+    @State private var isShowingEmail = false
+    /// 等 Email 畫面完全關閉後才送出，否則登入失敗的提示可能跳不出來
+    @State private var pendingEmailCredential: SignInCredential?
+
+    /// 正式模式的 Apple 登入需要付費的 Apple Developer Program，沒有設定時不顯示按了也不能用的按鈕
+    private var showsApple: Bool {
+        providers.contains(.apple) && (environment.mode == .mock || environment.configuration.isAppleSignInEnabled)
+    }
 
     var body: some View {
         VStack(spacing: 12) {
-            if providers.contains(.apple) {
+            if showsApple {
                 appleButton
             }
             if providers.contains(.google) {
@@ -28,6 +38,33 @@ struct SignInButtons: View {
                     onCredential(.google)
                 }
                 .accessibilityIdentifier("login.google")
+            }
+            if providers.contains(.email) {
+                emailButton
+            }
+        }
+    }
+
+    private var emailButton: some View {
+        Button {
+            isShowingEmail = true
+        } label: {
+            Label("login.email", systemImage: "envelope.fill")
+                .font(.body.weight(.semibold))
+                .frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .foregroundStyle(.white)
+        .background(Color.accentColor, in: .rect(cornerRadius: 8))
+        .accessibilityIdentifier("login.email")
+        .sheet(isPresented: $isShowingEmail) {
+            if let credential = pendingEmailCredential {
+                pendingEmailCredential = nil
+                onCredential(credential)
+            }
+        } content: {
+            EmailSignInView(reauthenticatingEmail: reauthenticatingEmail) { credential in
+                pendingEmailCredential = credential
+                isShowingEmail = false
             }
         }
     }

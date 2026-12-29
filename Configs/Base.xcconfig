@@ -7,7 +7,10 @@ WORKER_BASE_URL =
 PRIVACY_POLICY_URL =
 
 // Google 登入的 URL scheme（GoogleService-Info.plist 的 REVERSED_CLIENT_ID）。
-// 示範模式用不到，先放一個不會和其他 App 衝突的值。
-GOOGLE_REVERSED_CLIENT_ID = com.smallshawn95.gamepassbook.google-unset
+// 換成自己的 Firebase 專案時，要和 GoogleService-Info.plist 一起改。
+GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.228498361851-2k534auvboq3ap09n39blc9fet8cer1a
+
+// 正式模式要不要顯示 Apple 登入。需要付費的 Apple Developer Program，設定完成後改成 YES。
+APPLE_SIGN_IN_ENABLED = NO
 
 #include? "Secrets.xcconfig"

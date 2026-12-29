@@ -4,12 +4,12 @@ import GoogleSignIn
 import OSLog
 import UIKit
 
-/// 正式模式的登入：Firebase Authentication 搭配 Sign in with Apple 和 Google 登入。
+/// 正式模式的登入：Firebase Authentication 搭配 Google、Email 和 Sign in with Apple。
 ///
 /// 需要的設定（docs/SETUP.md 有完整步驟）：
-/// - Firebase Console 啟用 Apple 和 Google 兩種登入方式
+/// - Firebase Console 啟用 Google 和 Email／密碼（以及 Apple）登入方式
 /// - Xcode 的 Signing & Capabilities 選好開發團隊（Sign in with Apple 需要）
-/// - Secrets.xcconfig 填 GOOGLE_REVERSED_CLIENT_ID（GoogleService-Info.plist 裡的 REVERSED_CLIENT_ID）
+/// - Base.xcconfig 或 Secrets.xcconfig 填 GOOGLE_REVERSED_CLIENT_ID（GoogleService-Info.plist 裡的 REVERSED_CLIENT_ID）
 @MainActor
 final class FirebaseAuthService: AuthServicing {
     private let logger = Logger(subsystem: "com.smallshawn95.gamepassbook", category: "Auth")
@@ -25,8 +25,13 @@ final class FirebaseAuthService: AuthServicing {
     }
 
     func signIn(with credential: SignInCredential) async throws -> AppUser {
-        let firebaseCredential = try await makeCredential(credential)
-        let result = try await mapErrors { try await self.auth.signIn(with: firebaseCredential) }
+        let result: AuthDataResult
+        if case let .email(address, password, createsAccount: true) = credential {
+            result = try await mapErrors { try await self.auth.createUser(withEmail: address, password: password) }
+        } else {
+            let firebaseCredential = try await makeCredential(credential)
+            result = try await mapErrors { try await self.auth.signIn(with: firebaseCredential) }
+        }
 
         // displayName 會當成排行榜暱稱公開給所有人看，所以新帳號不沿用 Google 帳號名稱或
         // Apple 提供的姓名（可能是真實姓名），改用「玩家 1234」，使用者可以在設定頁修改。
@@ -46,6 +51,17 @@ final class FirebaseAuthService: AuthServicing {
         let firebaseCredential = try await makeCredential(credential)
         try await mapErrors {
             try await self.perform { done in user.reauthenticate(with: firebaseCredential) { _, error in done(error) } }
+        }
+    }
+
+    func sendPasswordReset(to email: String) async throws {
+        auth.useAppLanguage()
+        do {
+            try await mapErrors {
+                try await self.perform { done in self.auth.sendPasswordReset(withEmail: email, completion: done) }
+            }
+        } catch ServiceError.wrongEmailOrPassword, ServiceError.notSignedIn {
+            // 信箱沒有註冊過：不告訴對方，避免被用來查詢誰有帳號
         }
     }
 
@@ -115,6 +131,8 @@ final class FirebaseAuthService: AuthServicing {
             return OAuthProvider.appleCredential(withIDToken: idToken, rawNonce: rawNonce, fullName: fullName)
         case .google:
             return try await googleCredential()
+        case let .email(address, password, _):
+            return EmailAuthProvider.credential(withEmail: address, password: password)
         }
     }
 
@@ -168,6 +186,11 @@ final class FirebaseAuthService: AuthServicing {
         } catch let error as NSError where error.domain == AuthErrorDomain {
             switch AuthErrorCode(rawValue: error.code) {
             case .networkError: throw ServiceError.network
+            case .wrongPassword, .invalidCredential: throw ServiceError.wrongEmailOrPassword
+            case .emailAlreadyInUse: throw ServiceError.emailAlreadyInUse
+            case .weakPassword: throw ServiceError.weakPassword
+            case .invalidEmail: throw ServiceError.invalidEmail
+            case .tooManyRequests: throw ServiceError.rateLimited
             case .userNotFound, .userTokenExpired, .invalidUserToken: throw ServiceError.notSignedIn
             default: throw error
             }
@@ -180,7 +203,11 @@ final class FirebaseAuthService: AuthServicing {
     }
 
     private static func provider(of user: User) -> AppUser.Provider {
-        user.providerData.contains { $0.providerID == "apple.com" } ? .apple : .google
+        let ids = Set(user.providerData.map(\.providerID))
+        if ids.contains("apple.com") { return .apple }
+        // 同一個信箱可能同時有 Google 和密碼，優先顯示 Google
+        if ids.contains("google.com") { return .google }
+        return .email
     }
 
     private static func topViewController() -> UIViewController? {

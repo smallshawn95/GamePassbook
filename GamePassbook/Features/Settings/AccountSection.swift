@@ -125,6 +125,7 @@ extension AppUser.Provider {
         switch self {
         case .apple: "settings.account.apple"
         case .google: "settings.account.google"
+        case .email: "settings.account.email"
         case .mock: "settings.account.mock"
         }
     }

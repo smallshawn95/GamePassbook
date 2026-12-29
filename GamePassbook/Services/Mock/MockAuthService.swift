@@ -1,6 +1,6 @@
 import Foundation
 
-/// 示範模式的登入：按下 Apple 或 Google 登入按鈕都以假使用者「示範玩家」登入，不會連到 Apple 或 Google。
+/// 示範模式的登入：按下任何登入按鈕都以假使用者「示範玩家」登入，不會連到 Apple、Google 或 Firebase。
 /// 登入狀態存在 UserDefaults，重開 App 會維持登入。
 @MainActor
 final class MockAuthService: AuthServicing {
@@ -29,12 +29,17 @@ final class MockAuthService: AuthServicing {
         switch credential {
         case .apple: defaults.set(AppUser.Provider.apple.rawValue, forKey: Keys.provider)
         case .google: defaults.set(AppUser.Provider.google.rawValue, forKey: Keys.provider)
+        case .email: defaults.set(AppUser.Provider.email.rawValue, forKey: Keys.provider)
         }
         return makeUser()
     }
 
     func reauthenticate(with credential: SignInCredential) async throws {
         guard currentUser != nil else { throw ServiceError.notSignedIn }
+        try await Task.sleep(for: .milliseconds(300))
+    }
+
+    func sendPasswordReset(to email: String) async throws {
         try await Task.sleep(for: .milliseconds(300))
     }
 

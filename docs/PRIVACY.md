@@ -17,7 +17,7 @@
 
 | 資料 | 什麼時候收集 | 用途 | 存在哪裡 |
 |---|---|---|---|
-| 登入帳號資訊：帳號代碼（uid）、電子郵件；用 Apple 登入時可能是 Apple 的轉寄信箱 | 用 Apple 或 Google 登入時 | 識別你的帳號、讓你在不同裝置還原資料 | Google Firebase Authentication |
+| 登入帳號資訊：帳號代碼（uid）、電子郵件；用 Apple 登入時可能是 Apple 的轉寄信箱。用 Email 登入的密碼由 Firebase 保管，我們看不到 | 用 Apple、Google 或 Email 登入時 | 識別你的帳號、讓你在不同裝置還原資料 | Google Firebase Authentication |
 | 收藏庫：遊戲名稱、原價、購買價格、購買日期、遊玩時數、類型、備註 | 登入後，新增或修改遊戲時 | 備份和跨裝置同步 | Google Cloud Firestore，只有你自己能讀取 |
 | 排行榜資料：暱稱、收藏統計（款數、總時數；開啟「公開金額」時另含總花費、收藏總價值、省下金額） | 登入後自動上傳 | 顯示在排行榜上 | Google Cloud Firestore，**所有登入的使用者都看得到** |
 | Steam ID 和最後同步時間 | 你在設定頁連結 Steam 帳號時 | 取得 Steam 上的遊玩時數；確保一個 Steam 帳號只能連結一個 App 帳號 | Google Cloud Firestore，所有登入的使用者都看得到 |
@@ -117,7 +117,7 @@ In guest mode, the games, prices, dates and notes you enter are stored only on y
 
 | Data | When | Purpose | Where it is stored |
 |---|---|---|---|
-| Account info: user ID (uid) and email address (may be an Apple private relay address) | When you sign in with Apple or Google | Identify your account and restore data on other devices | Google Firebase Authentication |
+| Account info: user ID (uid) and email address (may be an Apple private relay address). For email sign-in, Firebase stores your password and we cannot see it | When you sign in with Apple, Google or email | Identify your account and restore data on other devices | Google Firebase Authentication |
 | Library: game name, original price, price paid, purchase date, playtime, genres, notes | After signing in, whenever you add or edit a game | Backup and sync | Google Cloud Firestore, readable only by you |
 | Leaderboard data: nickname and library stats (game count and total hours; with "Share Amounts" on, also total spent, collection value and amount saved) | Uploaded automatically after signing in | Shown on leaderboards | Google Cloud Firestore, **visible to every signed-in user** |
 | Steam ID and last sync time | When you link a Steam account in Settings | Fetch your Steam playtime; ensure each Steam account is linked to one App account | Google Cloud Firestore, visible to every signed-in user |

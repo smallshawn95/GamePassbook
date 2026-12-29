@@ -42,7 +42,7 @@
 |---|---|
 | Firebase（沒有 `GoogleService-Info.plist`） | 整個 App 是示範模式，所有雲端功能都用示範資料 |
 | Cloudflare Worker（沒有 `WORKER_BASE_URL`） | 其他功能是正式模式，只有 Steam 遊玩時數用示範資料 |
-| AI Logic 沒開啟 | 支援 Apple Intelligence 的裝置不受影響；其他裝置的 AI 功能會顯示錯誤 |
+| AI Logic 沒開啟 | 支援 Apple Intelligence 的裝置不受影響；其他裝置的 AI 功能改用內建規則 |
 | 隱私權政策網址（沒有 `PRIVACY_POLICY_URL`） | 設定頁不顯示「隱私權政策」連結 |
 
 ---
@@ -56,7 +56,7 @@
 - 一個 Google 帳號（Firebase 用）、一個 Steam 帳號、一個 GitHub 帳號。
 
 > **在 Windows 開發、透過 SSH 到 Mac 編譯的人**：
-> - **一般編譯**：照常用 `./scripts/remote-build.sh build`。腳本會把 `Configs/Secrets.xcconfig` 和 `Configs/GoogleService-Info.plist` 一起傳到 Mac。
+> - **一般編譯**：照常用 `./scripts/remote-build.sh build`。腳本會把 `Configs/Secrets.xcconfig` 一起傳到 Mac。
 > - **只能在 Mac 上做的步驟**：登入 Apple ID、選開發團隊、看 Xcode 主控台的 App Check debug token。這些要在 Mac 的畫面上操作，可以用螢幕共享或直接在 Mac 前面做。
 
 ### 1.2 建立你的私密設定檔
@@ -79,7 +79,7 @@
 ### 1.3 怎麼看現在是哪種模式
 
 打開 App →「設定」分頁 → 拉到最下面，看「目前模式」：
-- **示範模式（Mock）**：沒有偵測到 Firebase 設定檔。
+- **示範模式（Mock）**：沒有偵測到 Firebase 設定檔，或用啟動參數 `-demoMode YES` 開啟。
 - **正式模式**：使用 Firebase。
 
 ---
@@ -146,6 +146,10 @@ Bundle ID 是 App 在全世界唯一的識別碼，專案目前用的是 `com.sm
 
 ## 4. Firebase 專案和 iOS App
 
+> **專案已經附有設定檔**：`Configs/GoogleService-Info.plist` 連到作者的 Firebase 專案，直接執行就是正式模式。只有要換成自己的 Firebase 專案時才需要做這一節。
+>
+> **這個檔案為什麼可以公開**：裡面是專案的識別資料，不是密碼，任何人都能從上架的 App 裡取出來。真正的保護是 `firestore.rules`（每個人只能讀寫自己的資料）和 App Check（擋下不是從 App 來的 Gemini 請求）。要注意的是，別人也能用它在你的專案註冊帳號，並用掉免費額度；Spark 方案不會收費，用完當天額度就會暫停服務。
+
 1. 到 https://console.firebase.google.com ，按「建立專案」（Create a project）：
    - 專案名稱：例如 `gamepassbook`。下方顯示的 **專案 ID**（例如 `gamepassbook-1a2b3`）要記下來，第 10 節會用到。
    - Google Analytics：**關閉**（App 沒有用到，隱私權政策也寫了不收集分析資料）。
@@ -159,12 +163,12 @@ Bundle ID 是 App 在全世界唯一的識別碼，專案目前用的是 `com.sm
 4. 精靈後面的「新增 Firebase SDK」、「新增初始化程式碼」都已經寫好了，一直按「下一步」到結束。
 
 > **檔案位置**：這個檔案要放在 `Configs/GoogleService-Info.plist`，**不要**拖進 Xcode。
-> 編譯時，建置腳本「Copy GoogleService-Info.plist」會自動把它複製進 App。這樣 `project.pbxproj` 不會因為這個檔案改變，沒有這個檔案的人（例如老師）也能直接編譯。
+> 編譯時，建置腳本「Copy GoogleService-Info.plist」會自動把它複製進 App。這樣 `project.pbxproj` 不會因為這個檔案改變，刪掉這個檔案也能直接編譯（變成示範模式）。
 > 檔案名稱要完全一樣：瀏覽器重複下載時常會變成 `GoogleService-Info (1).plist`，要改回來。
 
 ---
 
-## 5. 登入：Apple 和 Google
+## 5. 登入：Apple、Google 和 Email
 
 ### 5.1 開啟 Apple 登入
 
@@ -179,6 +183,7 @@ Bundle ID 是 App 在全世界唯一的識別碼，專案目前用的是 `com.sm
       - 金鑰 ID（Key ID）
       - 私密金鑰：用記事本打開 `.p8`，整個內容貼上。
 4. 按「儲存」。
+5. 在 `Configs/Secrets.xcconfig` 加上 `APPLE_SIGN_IN_ENABLED = YES`。預設是 `NO`，正式模式不會顯示 Apple 登入按鈕。
 
 > **不確定的地方**：Firebase 文件沒有寫清楚，只有 iOS App 時撤銷是否一定要這組設定。沒填的話，刪除帳號還是會成功，只是 Xcode 主控台會出現 `Revoking Apple token failed`，使用者需要自己到 iPhone 設定停用 Apple 登入。建議照上面填好。
 
@@ -188,7 +193,7 @@ Bundle ID 是 App 在全世界唯一的識別碼，專案目前用的是 `com.sm
 2. 「專案的公開名稱」填 `遊戲存摺`，「專案支援電子郵件」選你的信箱 → 儲存。
 3. 回到「專案設定（齒輪）→ 一般 → 你的應用程式」，**重新下載 `GoogleService-Info.plist`**，放到 `Configs/GoogleService-Info.plist`。
 4. 用文字編輯器打開這個 plist，找到 `REVERSED_CLIENT_ID`，複製它下一行 `<string>` 裡的值，例如 `com.googleusercontent.apps.1234567890-abcdefg`。
-5. 填進 `Configs/Secrets.xcconfig`：
+5. 填進 `Configs/Secrets.xcconfig`（會蓋過 `Base.xcconfig` 裡作者專案的值）：
 
    ```
    GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.1234567890-abcdefg
@@ -196,14 +201,27 @@ Bundle ID 是 App 在全世界唯一的識別碼，專案目前用的是 `com.sm
 
    這個值會透過 `project.yml` 變成 Info.plist 的 URL scheme（`CFBundleURLTypes`）。Google 登入完成後，就是靠這個 scheme 回到 App。
 
+### 5.3 開啟 Email 登入
+
+同一個「登入方式」頁面 →「新增供應商」→ **電子郵件/密碼** → 開啟第一個「啟用」→ 儲存。「電子郵件連結」保持關閉，App 沒有用到。
+
+### 5.4 讓 GitHub Actions 實測登入和同步（選用）
+
+`.github/workflows/tests.yml` 的 **Live Firebase** 會在雲端 Mac 上登入正式的 Firebase、新增一款遊戲、直接向 Firestore 確認資料存在，再清掉手機資料並從雲端還原。它需要一個**測試專用**帳號：
+
+1. Firebase 主控台 → Authentication →「使用者」→「新增使用者」，填測試用的信箱和密碼。不要用你平常的密碼。
+2. GitHub 專案 → Settings → Secrets and variables → Actions →「New repository secret」，新增 `FIREBASE_TEST_EMAIL` 和 `FIREBASE_TEST_PASSWORD`。
+
+沒有設定時，這個測試會略過。
+
 ### 確認方式
 
 1. 重新編譯並執行。「設定」最下方的「目前模式」應該顯示 **正式模式**。
 2. 「設定」→「登入以備份資料」→「使用 Apple 登入」：
    - 建議用實機測。在模擬器測的話，要先在模擬器的「設定」App 登入 Apple 帳號。
    - 登入後，「設定」上方會顯示你的帳號，暱稱是「玩家」加 4 位數字。
-3. 登出後再用 Google 登入一次。
-4. Firebase 主控台 → Authentication →「使用者」應該看得到兩個帳號。
+3. 登出後再用 Google 和 Email 各登入一次。
+4. Firebase 主控台 → Authentication →「使用者」應該看得到這些帳號。
 
 ---
 
@@ -227,7 +245,7 @@ Bundle ID 是 App 在全世界唯一的識別碼，專案目前用的是 `com.sm
 
 在 Windows 的 PowerShell 執行：
 
-1. 先跑規則測試。這一步會把檔案複製到 `%TEMP%\gp-backend` 並安裝 Firebase CLI；最後顯示「後端測試全部通過」才繼續。需要 Java 21 以上。
+1. 先跑規則測試。這一步會把檔案複製到 `%TEMP%\gp-backend` 並安裝 Firebase CLI；最後顯示「後端測試全部通過」才繼續。需要 Java 25 以上。
 
    ```powershell
    pwsh scripts/test-backend.ps1 -RulesOnly
@@ -618,8 +636,8 @@ Thank you for reviewing.
 
 | 檔案 | 內容 | 會進 git 嗎 |
 |---|---|---|
-| `Configs/GoogleService-Info.plist` | Firebase 設定 | 不會（`.gitignore`） |
-| `Configs/Secrets.xcconfig` | `WORKER_BASE_URL`、`GOOGLE_REVERSED_CLIENT_ID`、`PRIVACY_POLICY_URL` | 不會 |
+| `Configs/GoogleService-Info.plist` | Firebase 設定 | 會（可以公開，原因見第 4 節） |
+| `Configs/Secrets.xcconfig` | `WORKER_BASE_URL`、`GOOGLE_REVERSED_CLIENT_ID`、`PRIVACY_POLICY_URL`、`APPLE_SIGN_IN_ENABLED` | 不會 |
 | `Configs/Secrets.example.xcconfig` | 上面那個檔案的空白範本 | 會 |
 | `project.yml` | Bundle ID、Team ID、App Attest 環境 | 會 |
 | `worker/wrangler.toml` | Worker 名稱、KV id | 會（沒有秘密） |

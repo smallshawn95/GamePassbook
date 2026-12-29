@@ -55,7 +55,7 @@ final class AppEnvironment {
         let configuration = AppConfiguration(bundle: bundle)
 
         // 沒有 GoogleService-Info.plist 時絕對不能呼叫 configure()，否則會閃退
-        guard configuration.hasFirebaseConfig else {
+        guard configuration.hasFirebaseConfig, !isDemoModeForced() else {
             return mock(configuration: configuration, ai: AdaptiveAIService.make(fallback: MockAIService()))
         }
         if FirebaseApp.app() == nil {
@@ -82,9 +82,31 @@ final class AppEnvironment {
             leaderboard: FirestoreLeaderboardService(),
             steamPlaytime: steamPlaytime,
             steamLinks: FirestoreSteamLinkService(),
-            ai: AdaptiveAIService.make(fallback: FirebaseAIService()),
+            // 順序：Apple 裝置端模型 → Gemini → 內建規則。
+            // Gemini 會被 App Check 擋下（例如沒有登記 debug token 的模擬器）時，改用內建規則
+            ai: AdaptiveAIService.make(fallback: AdaptiveAIService(
+                onDevice: FirebaseAIService(),
+                fallback: MockAIService(),
+                isOnDeviceAvailable: { true }
+            )),
             reports: FirestoreReportService()
         )
+    }
+
+    /// 自動測試一律用示範資料，不讀寫正式的 Firebase。
+    /// 想在有設定檔時體驗示範模式，可以加上啟動參數 `-demoMode YES`。
+    private static func isDemoModeForced(
+        defaults: UserDefaults = .standard,
+        processEnvironment: [String: String] = ProcessInfo.processInfo.environment
+    ) -> Bool {
+        #if DEBUG
+        defaults.bool(forKey: "demoMode")
+            || defaults.string(forKey: "uiTestSession") != nil
+            || processEnvironment["XCTestConfigurationFilePath"] != nil
+            || processEnvironment["XCTestBundlePath"] != nil
+        #else
+        false
+        #endif
     }
 
     /// 全部使用 Mock，給示範模式、Preview 和測試用

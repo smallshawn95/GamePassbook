@@ -60,7 +60,7 @@ struct DeleteAccountView: View {
                         Text("deleteAccount.confirm.header")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(.primary)
-                        SignInButtons(providers: providers, onCredential: delete) { error in
+                        SignInButtons(providers: providers, reauthenticatingEmail: session.user?.email ?? "", onCredential: delete) { error in
                             errorMessage = error.localizedDescription
                         }
                         Text("deleteAccount.confirm.footer")
@@ -92,12 +92,13 @@ struct DeleteAccountView: View {
         .interactiveDismissDisabled(isDeleting)
     }
 
-    /// 只顯示目前帳號的登入方式；示範帳號兩種都顯示
+    /// 只顯示目前帳號的登入方式；示範帳號全部顯示
     private var providers: [AppUser.Provider] {
         switch session.user?.provider {
         case .apple: [.apple]
         case .google: [.google]
-        case .mock, nil: [.apple, .google]
+        case .email: [.email]
+        case .mock, nil: [.apple, .google, .email]
         }
     }
 

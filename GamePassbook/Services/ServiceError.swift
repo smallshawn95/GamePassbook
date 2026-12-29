@@ -11,6 +11,10 @@ enum ServiceError: Error, Equatable, Sendable, LocalizedError {
     case steamProfilePrivate
     case steamIDAlreadyLinked
     case groupNotFound
+    case wrongEmailOrPassword
+    case emailAlreadyInUse
+    case weakPassword
+    case invalidEmail
     /// AI 拒絕處理這段內容（安全過濾）
     case aiBlocked
     /// AI 服務暫時無法使用
@@ -27,6 +31,10 @@ enum ServiceError: Error, Equatable, Sendable, LocalizedError {
         case .steamProfilePrivate: String(localized: "error.steamProfilePrivate")
         case .steamIDAlreadyLinked: String(localized: "error.steamIDAlreadyLinked")
         case .groupNotFound: String(localized: "error.groupNotFound")
+        case .wrongEmailOrPassword: String(localized: "error.wrongEmailOrPassword")
+        case .emailAlreadyInUse: String(localized: "error.emailAlreadyInUse")
+        case .weakPassword: String(localized: "error.weakPassword")
+        case .invalidEmail: String(localized: "error.invalidEmail")
         case .aiBlocked: String(localized: "error.aiBlocked")
         case .aiUnavailable: String(localized: "error.aiUnavailable")
         }

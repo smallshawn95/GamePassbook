@@ -76,6 +76,8 @@ enum AppTips {
             // 只看「＋」上的泡泡（同一時間只會顯示一個 Tip）
             try? Tips.resetDatastore()
             Tips.showTipsForTesting([AddGameTip.self])
+        case "hide":
+            Tips.hideAllTipsForTesting()
         default:
             break
         }

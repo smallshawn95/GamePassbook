@@ -9,6 +9,9 @@ import Synchronization
 /// - 備援是內建規則：資料一樣留在手機上，直接接手
 /// - 備援是 Gemini：先顯示錯誤，畫面上的說明會改成 Gemini，使用者再試一次才會送出，
 ///   不會悄悄把原本說好留在手機上的內容送到雲端
+///
+/// 正式模式也用這個類別把 Gemini 和內建規則接在一起（見 `AppEnvironment.bootstrap`），
+/// 這時 `onDevice` 是 Gemini。
 final class AdaptiveAIService: AIServicing {
     private let onDevice: any AIServicing
     private let fallback: any AIServicing

@@ -3,8 +3,6 @@ import XCTest
 /// 在模擬器上自動操作 App 並存下截圖，用來在沒有螢幕的情況下檢查畫面。
 /// 執行：scripts/remote-build.sh ui [測試名稱]，截圖會放在 .screenshots/
 final class ScreenshotTests: XCTestCase {
-    private let shotsDirectory = URL(fileURLWithPath: "/tmp/gp-shots")
-
     override func setUp() {
         continueAfterFailure = false
     }
@@ -31,11 +29,7 @@ final class ScreenshotTests: XCTestCase {
 
     @MainActor
     private func snap(_ app: XCUIApplication, _ name: String) {
-        // 等動畫和圖片載入
-        Thread.sleep(forTimeInterval: 1.5)
-        try? FileManager.default.createDirectory(at: shotsDirectory, withIntermediateDirectories: true)
-        let data = app.screenshot().pngRepresentation
-        try? data.write(to: shotsDirectory.appendingPathComponent("\(name).png"))
+        Screenshots.save(app, name)
     }
 
     @MainActor
@@ -108,6 +102,33 @@ final class ScreenshotTests: XCTestCase {
 
         app.buttons["settings.signOut"].tap()
         snap(app, "sign-out-dialog")
+    }
+
+    /// 示範模式的 Email 登入：表單檢查、註冊，以及設定頁顯示的登入方式
+    @MainActor
+    func testEmailLogin() {
+        let app = launch(["-uiTestSession", "signedOut"])
+        let email = app.buttons["login.email"].firstMatch
+        XCTAssertTrue(email.waitForExistence(timeout: 10))
+        email.tap()
+
+        let address = app.textFields["email.address"]
+        XCTAssertTrue(address.waitForExistence(timeout: 5))
+        let submit = app.buttons["email.submit"].firstMatch
+        XCTAssertFalse(submit.isEnabled)
+        address.tap()
+        address.typeText("player@example.com")
+        let password = app.secureTextFields["email.password"]
+        password.tap()
+        password.typeText("abc123")
+        snap(app, "login-email")
+        XCTAssertTrue(submit.isEnabled)
+        submit.tap()
+
+        XCTAssertTrue(app.buttons["library.add"].firstMatch.waitForExistence(timeout: 15))
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        XCTAssertTrue(app.buttons["settings.signOut"].waitForExistence(timeout: 5))
+        snap(app, "settings-email")
     }
 
     @MainActor
@@ -579,7 +600,19 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.buttons["library.add"].firstMatch.waitForExistence(timeout: 10))
         XCUIDevice.shared.press(.home)
         Thread.sleep(forTimeInterval: 2)
-        try? FileManager.default.createDirectory(at: shotsDirectory, withIntermediateDirectories: true)
-        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: shotsDirectory.appendingPathComponent("home-icon.png"))
+        let directory = URL(fileURLWithPath: "/tmp/gp-shots")
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: directory.appendingPathComponent("home-icon.png"))
+    }
+}
+
+enum Screenshots {
+    /// 等動畫和圖片載入後截圖，存到 /tmp/gp-shots
+    @MainActor
+    static func save(_ app: XCUIApplication, _ name: String) {
+        Thread.sleep(forTimeInterval: 1.5)
+        let directory = URL(fileURLWithPath: "/tmp/gp-shots")
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try? app.screenshot().pngRepresentation.write(to: directory.appendingPathComponent("\(name).png"))
     }
 }

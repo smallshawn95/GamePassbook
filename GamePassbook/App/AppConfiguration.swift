@@ -8,19 +8,24 @@ struct AppConfiguration: Equatable, Sendable {
     var workerBaseURL: URL?
     /// Info.plist 的 PRIVACY_POLICY_URL；沒設定時設定頁不顯示隱私權政策連結
     var privacyPolicyURL: URL?
+    /// Info.plist 的 APPLE_SIGN_IN_ENABLED。正式的 Apple 登入需要付費的 Apple Developer Program，
+    /// 設定完成前是 false，正式模式就不顯示 Apple 登入按鈕
+    var isAppleSignInEnabled: Bool
 
     static let empty = AppConfiguration(hasFirebaseConfig: false, workerBaseURL: nil)
 
-    init(hasFirebaseConfig: Bool, workerBaseURL: URL?, privacyPolicyURL: URL? = nil) {
+    init(hasFirebaseConfig: Bool, workerBaseURL: URL?, privacyPolicyURL: URL? = nil, isAppleSignInEnabled: Bool = false) {
         self.hasFirebaseConfig = hasFirebaseConfig
         self.workerBaseURL = workerBaseURL
         self.privacyPolicyURL = privacyPolicyURL
+        self.isAppleSignInEnabled = isAppleSignInEnabled
     }
 
     init(bundle: Bundle) {
         hasFirebaseConfig = bundle.url(forResource: "GoogleService-Info", withExtension: "plist") != nil
         workerBaseURL = Self.parseURL(bundle.object(forInfoDictionaryKey: "WORKER_BASE_URL") as? String)
         privacyPolicyURL = Self.parseURL(bundle.object(forInfoDictionaryKey: "PRIVACY_POLICY_URL") as? String)
+        isAppleSignInEnabled = bundle.object(forInfoDictionaryKey: "APPLE_SIGN_IN_ENABLED") as? String == "YES"
     }
 
     /// 解析 xcconfig 填的網址。沒設定時 Info.plist 會是空字串；沒加 https:// 時自動補上

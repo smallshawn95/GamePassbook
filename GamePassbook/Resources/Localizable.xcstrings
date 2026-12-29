@@ -1759,6 +1759,23 @@
         }
       }
     },
+    "error.emailAlreadyInUse" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This email already has an account. Sign in instead."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這個 Email 已經註冊過，請直接登入。"
+          }
+        }
+      }
+    },
     "error.groupNotFound" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1772,6 +1789,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "找不到這個邀請碼的群組。"
+          }
+        }
+      }
+    },
+    "error.invalidEmail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That doesn’t look like a valid email."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email 格式不正確。"
           }
         }
       }
@@ -1908,6 +1942,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "查不到遊戲資料。請到 Steam 把「遊戲詳細資料」設成公開。"
+          }
+        }
+      }
+    },
+    "error.weakPassword" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That password is too weak. Use at least 6 characters."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密碼太簡單，請至少使用 6 個字元。"
+          }
+        }
+      }
+    },
+    "error.wrongEmailOrPassword" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That email or password isn’t right."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email 或密碼錯誤。"
           }
         }
       }
@@ -3449,6 +3517,176 @@
         }
       }
     },
+    "login.email" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with Email"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Email 登入"
+          }
+        }
+      }
+    },
+    "login.email.address" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email"
+          }
+        }
+      }
+    },
+    "login.email.create" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Account"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "註冊新帳號"
+          }
+        }
+      }
+    },
+    "login.email.forgot" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forgot Password?"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忘記密碼"
+          }
+        }
+      }
+    },
+    "login.email.mode" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign In or Create Account"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登入或註冊"
+          }
+        }
+      }
+    },
+    "login.email.password" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密碼"
+          }
+        }
+      }
+    },
+    "login.email.password.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use at least 6 characters."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密碼至少 6 個字元。"
+          }
+        }
+      }
+    },
+    "login.email.reset.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If this email has an account, you’ll get a link to reset the password. Check your spam folder if it doesn’t arrive."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果這個信箱註冊過，會收到重設密碼的信。沒收到時，請看看垃圾郵件。"
+          }
+        }
+      }
+    },
+    "login.email.reset.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Your Email"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請查看信箱"
+          }
+        }
+      }
+    },
+    "login.email.signIn" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign In"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登入"
+          }
+        }
+      }
+    },
     "login.error.title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3625,13 +3863,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Demo mode: either button signs you in as a demo player without contacting Apple or Google."
+            "value" : "Demo mode: any button signs you in as a demo player without contacting outside services."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "示範模式：按任一登入按鈕都會以「示範玩家」登入，不會連到 Apple 或 Google。"
+            "value" : "示範模式：按任一登入按鈕都會以「示範玩家」登入，不會連到外部服務。"
           }
         }
       }
@@ -4120,6 +4358,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用 Apple 帳號登入"
+          }
+        }
+      }
+    },
+    "settings.account.email" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signed in with Email"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Email 登入"
           }
         }
       }

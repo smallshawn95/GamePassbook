@@ -145,6 +145,23 @@ struct AdaptiveAIServiceTests {
         #expect(try await analyzedBy(service) == "gemini")
     }
 
+    /// 正式模式的完整順序：Apple 模型 → Gemini → 內建規則
+    @Test func rulesTakeOverWhenGeminiIsBlocked() async throws {
+        let cloud = AdaptiveAIService(
+            onDevice: StubAI(source: .gemini, error: .aiUnavailable),
+            fallback: StubAI(source: .mock),
+            isOnDeviceAvailable: { true }
+        )
+        let service = AdaptiveAIService(
+            onDevice: StubAI(source: .onDevice),
+            fallback: cloud,
+            isOnDeviceAvailable: { false }
+        )
+        #expect(service.source == .gemini)
+        #expect(try await parsedBy(service) == "mock")
+        #expect(service.source == .mock)
+    }
+
     @Test func blockedContentStaysOnDevice() async {
         let service = service(error: .aiBlocked, fallback: .mock)
         await #expect(throws: ServiceError.aiBlocked) { try await parsedBy(service) }
