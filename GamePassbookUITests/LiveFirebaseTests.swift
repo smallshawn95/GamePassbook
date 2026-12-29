@@ -59,7 +59,17 @@ final class LiveFirebaseTests: XCTestCase {
         result.tap()
         let save = app.buttons["儲存"].firstMatch
         XCTAssertTrue(save.waitForExistence(timeout: 20))
+        // 從 Steam 搜尋會帶入目前售價；從 Firestore 共用資料選的只有原價，購買金額要自己填
+        if !save.isEnabled {
+            let price = app.textFields["purchase.price"].firstMatch
+            XCTAssertTrue(price.waitForExistence(timeout: 5))
+            price.tap()
+            price.typeText("327")
+        }
+        for _ in 0..<5 where !save.isEnabled { try await Task.sleep(for: .seconds(1)) }
+        XCTAssertTrue(save.isEnabled, "填好金額後應該可以儲存")
         save.tap()
+        XCTAssertTrue(app.navigationBars["購買資訊"].waitForNonExistence(timeout: 10), "儲存後表單應該關閉")
         XCTAssertTrue(app.staticTexts["Cuphead"].firstMatch.waitForExistence(timeout: 10))
         Screenshots.save(app, "live-1-added")
 

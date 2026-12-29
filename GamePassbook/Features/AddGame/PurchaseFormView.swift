@@ -61,6 +61,7 @@ struct PurchaseFormView: View {
                     PriceField(title: "form.originalPrice", value: $draft.originalPrice)
                 }
                 PriceField(title: "form.purchasePrice", value: $draft.purchasePrice)
+                    .accessibilityIdentifier("purchase.price")
             } header: {
                 Text("form.section.price")
             } footer: {
