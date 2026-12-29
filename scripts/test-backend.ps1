@@ -4,7 +4,7 @@
 # Windows 上的 Node 22.11 載入 node_modules 裡的套件會直接當掉（0xC0000005），
 # 所以複製到只有英文的路徑再安裝和執行。路徑只有英文時，也可以直接在 worker/ 或 firestore-tests/ 執行 npm test。
 #
-# 需要：Node.js、Java 21 以上（Firebase 模擬器用）
+# 需要：Node.js、Java 25 以上（Firebase 模擬器用）
 # 用法：pwsh scripts/test-backend.ps1 [-WorkerOnly] [-RulesOnly]
 
 param(
