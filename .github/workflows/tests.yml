@@ -36,15 +36,16 @@ jobs:
       - name: Build app and tests
         run: |
           set -o pipefail
-          for scheme in GamePassbook GamePassbookScreenshots; do
+          # 單元測試放在 App 裡面，要最後編譯，否則會被另一個 scheme 的編譯清掉
+          for scheme in GamePassbookScreenshots GamePassbook; do
             xcodebuild build-for-testing \
               -project GamePassbook.xcodeproj -scheme "$scheme" \
               -destination "$DESTINATION" \
               -derivedDataPath DerivedData -clonedSourcePackagesDirPath SourcePackages \
               COMPILER_INDEX_STORE_ENABLE=NO \
-              | tee "build-$scheme.log" | grep -E "error:|\*\* " || { tail -60 "build-$scheme.log"; exit 1; }
+              | tee "build-$scheme.log" | grep --line-buffered -E "error:|\*\* " || { tail -60 "build-$scheme.log"; exit 1; }
           done
-          ls DerivedData/Build/Products
+          ls DerivedData/Build/Products DerivedData/Build/Products/*/GamePassbook.app/PlugIns
           # 打包成 tar，保留執行權限和符號連結
           tar -czf products.tar.gz -C DerivedData/Build Products
       - uses: actions/upload-artifact@v7
@@ -110,7 +111,7 @@ jobs:
             -xctestrun Build/Products/"$SCHEME"_*.xctestrun \
             -destination "id=$UDID" -parallel-testing-enabled NO \
             -resultBundlePath result.xcresult ${args[@]+"${args[@]}"} \
-            2>&1 | tee test.log | grep -E "error:|\*\* TEST|Test Case .*(passed|failed|skipped)|✘|Test run with|Executed [0-9]+ test"
+            2>&1 | tee test.log | grep --line-buffered -E "error:|\*\* TEST|Test Case .*(passed|failed|skipped)|✘|Test run with|Executed [0-9]+ test"
       - name: Summary
         if: always()
         run: |
@@ -187,7 +188,7 @@ jobs:
             -xctestrun Build/Products/GamePassbookScreenshots_*.xctestrun \
             -destination "id=$UDID" -parallel-testing-enabled NO \
             -only-testing:GamePassbookUITests/LiveFirebaseTests \
-            2>&1 | grep -E "error:|\*\* TEST|Test Case .*(passed|failed|skipped)|Executed [0-9]+ test" | tee summary.txt
+            2>&1 | grep --line-buffered -E "error:|\*\* TEST|Test Case .*(passed|failed|skipped)|Executed [0-9]+ test" | tee summary.txt
           grep -E "Executed|\*\* TEST" summary.txt | sort -u >> "$GITHUB_STEP_SUMMARY"
           # 略過不算通過
           ! grep -q "skipped" summary.txt
