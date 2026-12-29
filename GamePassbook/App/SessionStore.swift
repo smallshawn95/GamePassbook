@@ -27,7 +27,7 @@ final class SessionStore {
     @ObservationIgnored private let leaderboard: any LeaderboardServicing
     @ObservationIgnored private let steamLinks: any SteamLinkServicing
     @ObservationIgnored private let defaults: UserDefaults
-    @ObservationIgnored private let logger = Logger(subsystem: "com.example.gamepassbook", category: "Session")
+    @ObservationIgnored private let logger = Logger(subsystem: "com.smallshawn95.gamepassbook", category: "Session")
     @ObservationIgnored private var statsUploadTask: Task<Void, Never>?
 
     private static let guestKey = "session.guest"

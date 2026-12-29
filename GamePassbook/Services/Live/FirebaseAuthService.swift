@@ -12,7 +12,7 @@ import UIKit
 /// - Secrets.xcconfig 填 GOOGLE_REVERSED_CLIENT_ID（GoogleService-Info.plist 裡的 REVERSED_CLIENT_ID）
 @MainActor
 final class FirebaseAuthService: AuthServicing {
-    private let logger = Logger(subsystem: "com.example.gamepassbook", category: "Auth")
+    private let logger = Logger(subsystem: "com.smallshawn95.gamepassbook", category: "Auth")
 
     /// 最近一次 Apple 登入拿到的 authorization code。刪除帳號時用來撤銷 Apple 的 token。
     /// 只存在記憶體：刪除帳號前一定會重新驗證，那時會拿到新的 code。

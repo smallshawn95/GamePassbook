@@ -7,7 +7,7 @@ import OSLog
 /// 再寫回 Firestore 讓其他人共用。
 final class FirestoreGameCatalogService: GameCatalogServicing {
     private let store: SteamStoreService
-    private let logger = Logger(subsystem: "com.example.gamepassbook", category: "Catalog")
+    private let logger = Logger(subsystem: "com.smallshawn95.gamepassbook", category: "Catalog")
 
     init(store: SteamStoreService = SteamStoreService()) {
         self.store = store

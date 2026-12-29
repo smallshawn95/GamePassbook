@@ -11,7 +11,7 @@ import OSLog
 struct AppleAIService: AIServicing {
     let source = AISource.onDevice
 
-    private static let logger = Logger(subsystem: "com.example.gamepassbook", category: "AppleAI")
+    private static let logger = Logger(subsystem: "com.smallshawn95.gamepassbook", category: "AppleAI")
 
     /// 裝置支援、已開啟 Apple Intelligence、模型下載完成，而且支援 App 目前的語言
     static var isAvailable: Bool {

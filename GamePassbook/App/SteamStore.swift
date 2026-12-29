@@ -32,7 +32,7 @@ final class SteamStore {
 
     @ObservationIgnored private let playtime: any SteamPlaytimeServicing
     @ObservationIgnored private let links: any SteamLinkServicing
-    @ObservationIgnored private let logger = Logger(subsystem: "com.example.gamepassbook", category: "Steam")
+    @ObservationIgnored private let logger = Logger(subsystem: "com.smallshawn95.gamepassbook", category: "Steam")
 
     init(playtime: any SteamPlaytimeServicing, links: any SteamLinkServicing) {
         self.playtime = playtime

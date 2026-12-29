@@ -951,7 +951,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.gamepassbook.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smallshawn95.gamepassbook.uitests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = GamePassbook;
@@ -971,7 +971,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.gamepassbook;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smallshawn95.gamepassbook;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -1050,7 +1050,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.gamepassbook.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smallshawn95.gamepassbook.tests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GamePassbook.app/GamePassbook";
@@ -1070,7 +1070,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.gamepassbook;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smallshawn95.gamepassbook;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -1086,7 +1086,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.gamepassbook.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smallshawn95.gamepassbook.uitests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = GamePassbook;
@@ -1103,7 +1103,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.gamepassbook.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smallshawn95.gamepassbook.tests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GamePassbook.app/GamePassbook";

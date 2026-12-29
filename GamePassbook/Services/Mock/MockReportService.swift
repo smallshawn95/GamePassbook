@@ -3,7 +3,7 @@ import OSLog
 
 /// 示範模式的申訴與檢舉：只寫 log，畫面上照樣顯示「已送出」。
 struct MockReportService: ReportServicing {
-    private let logger = Logger(subsystem: "com.example.gamepassbook", category: "Report")
+    private let logger = Logger(subsystem: "com.smallshawn95.gamepassbook", category: "Report")
 
     func submit(_ report: Report, reporterUid: String) async throws {
         try await Task.sleep(for: .milliseconds(300))

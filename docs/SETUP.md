@@ -99,13 +99,13 @@
 
 ## 3. 改成自己的 Bundle ID 和開發團隊
 
-Bundle ID 是 App 在全世界唯一的識別碼，`com.example.gamepassbook` 只是佔位用，要改成你自己的，例如 `com.你的名字.gamepassbook`（全部小寫英文、數字、點和減號）。
+Bundle ID 是 App 在全世界唯一的識別碼，專案目前用的是 `com.smallshawn95.gamepassbook`。如果你要用自己的 Firebase 專案或開發者帳號，要改成你自己的，例如 `com.你的名字.gamepassbook`（全部小寫英文、數字、點和減號）。
 
 1. 打開根目錄的 `project.yml`，修改：
 
    ```yaml
    options:
-     bundleIdPrefix: com.你的名字          # 原本是 com.example
+     bundleIdPrefix: com.你的名字          # 原本是 com.smallshawn95
 
    settings:
      base:
