@@ -1,6 +1,7 @@
 # 完整測試：iOS 單元測試、UI 測試、Firestore 安全規則、Cloudflare Worker。
 #
-# 用 GitHub 的雲端 Mac 執行。這裡沒有 GoogleService-Info.plist，所以 App 以示範模式執行。
+# 用 GitHub 的雲端 Mac 執行。單元測試和 UI 測試一律使用示範資料；
+# 只有 Live Firebase 這組會登入正式的 Firebase，需要在 GitHub 設定測試帳號（見 docs/SETUP.md）。
 # UI 測試的截圖可以在執行結果頁面最下方的 Artifacts 下載。
 name: Tests
 
@@ -71,12 +72,12 @@ jobs:
           - name: UI tests (account, leaderboard)
             id: ui-account
             scheme: GamePassbookScreenshots
-            tests: testLogin testGuestSettings testDeleteAccount testLeaderboard testLeaderboardGuest testGroups testReportNickname testLeaderboardSettings
+            tests: testLogin testGuestSettings testDeleteAccount testLeaderboard testLeaderboardGuest testGroups testReportNickname testLeaderboardSettings testEmailLogin
           # 其餘的測試都在這一組執行，之後新增的測試不會漏掉
           - name: UI tests (Steam, language, others)
             id: ui-others
             scheme: GamePassbookScreenshots
-            skip: testLibrary testAddGameFromSteam testStats testAIQuickAdd testAIInsight testOnDeviceAI testTips testAddGameTip testLogin testGuestSettings testDeleteAccount testLeaderboard testLeaderboardGuest testGroups testReportNickname testLeaderboardSettings
+            skip: testLibrary testAddGameFromSteam testStats testAIQuickAdd testAIInsight testOnDeviceAI testTips testAddGameTip testLogin testGuestSettings testDeleteAccount testLeaderboard testLeaderboardGuest testGroups testReportNickname testLeaderboardSettings testEmailLogin
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -130,6 +131,73 @@ jobs:
           name: ${{ matrix.id }}-xcresult
           path: result.tar.gz
           retention-days: 7
+
+  live:
+    name: Live Firebase
+    needs: build
+    # 只在 main 執行，同時只跑一個，避免兩次測試改到同一個帳號
+    if: github.ref == 'refs/heads/main'
+    runs-on: xcode-27
+    timeout-minutes: 30
+    concurrency:
+      group: live-firebase
+      cancel-in-progress: false
+    env:
+      TEST_RUNNER_GP_EMAIL: ${{ secrets.FIREBASE_TEST_EMAIL }}
+      TEST_RUNNER_GP_PASSWORD: ${{ secrets.FIREBASE_TEST_PASSWORD }}
+    steps:
+      - name: Check test account
+        id: account
+        run: |
+          if [ -n "$TEST_RUNNER_GP_EMAIL" ] && [ -n "$TEST_RUNNER_GP_PASSWORD" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Skipped: add the FIREBASE_TEST_EMAIL and FIREBASE_TEST_PASSWORD secrets to run this test."
+          fi
+      - uses: actions/checkout@v7
+        if: steps.account.outputs.ready
+      - uses: actions/download-artifact@v8
+        if: steps.account.outputs.ready
+        with:
+          name: products
+      - name: Start simulator
+        if: steps.account.outputs.ready
+        run: |
+          mkdir -p Build && tar -xzf products.tar.gz -C Build && rm products.tar.gz
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          for runtime, devices in json.load(sys.stdin)['devices'].items():
+              if runtime.endswith('iOS-27-2'):
+                  for device in devices:
+                      if device['name'] == 'iPhone 17':
+                          print(device['udid']); sys.exit()
+          ")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+      # test.log 可能含有輸入的文字，所以不上傳，只留下截圖
+      - name: Test
+        if: steps.account.outputs.ready
+        run: |
+          set -o pipefail
+          plist=Configs/GoogleService-Info.plist
+          export TEST_RUNNER_GP_API_KEY=$(/usr/libexec/PlistBuddy -c "Print API_KEY" "$plist")
+          export TEST_RUNNER_GP_PROJECT_ID=$(/usr/libexec/PlistBuddy -c "Print PROJECT_ID" "$plist")
+          xcodebuild test-without-building \
+            -xctestrun Build/Products/GamePassbookScreenshots_*.xctestrun \
+            -destination "id=$UDID" -parallel-testing-enabled NO \
+            -only-testing:GamePassbookUITests/LiveFirebaseTests \
+            2>&1 | grep -E "error:|\*\* TEST|Test Case .*(passed|failed|skipped)|Executed [0-9]+ test" | tee summary.txt
+          grep -E "Executed|\*\* TEST" summary.txt | sort -u >> "$GITHUB_STEP_SUMMARY"
+          # 略過不算通過
+          ! grep -q "skipped" summary.txt
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.account.outputs.ready
+        with:
+          name: live-firebase
+          path: /tmp/gp-shots
+          if-no-files-found: ignore
+          retention-days: 14
 
   backend:
     name: Firestore rules and Worker
