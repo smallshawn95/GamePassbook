@@ -177,21 +177,18 @@ final class PromoScenes: XCTestCase {
         finish()
     }
 
+    /// 執行前由 workflow 用 simctl ui 把模擬器切成深色；測試裡切換在雲端不會生效
     @MainActor
     func test09DarkMode() {
-        XCUIDevice.shared.appearance = .light
         start("dark")
-        tap(app.tabBars.buttons.element(boundBy: 1))
-        pause(2)
-        mark("dark")
-        XCUIDevice.shared.appearance = .dark
-        pause(2.5)
-        shot("15-dark-stats")
-        tap(app.tabBars.buttons.element(boundBy: 0))
         pause(2.5)
         shot("16-dark-library")
+        tap(app.tabBars.buttons.element(boundBy: 1))
+        pause(2.5)
+        shot("15-dark-stats")
+        scroll(0.55)
+        pause(2)
         finish()
-        XCUIDevice.shared.appearance = .light
     }
 
     @MainActor

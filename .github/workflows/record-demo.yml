@@ -55,14 +55,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - id: a
-            tests: test01Login test02Library
-          - id: b
-            tests: test03AddFromSteam test04AIQuickAdd test10English
-          - id: c
-            tests: test05Stats test06Insight test09DarkMode
-          - id: d
-            tests: test07Leaderboard test08SteamImport
+          # 只列出要重錄的場景；其他場景在前一次執行已經錄好
+          - id: login
+            appearance: light
+            tests: test01Login
+          - id: dark
+            appearance: dark
+            tests: test09DarkMode
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -84,10 +83,13 @@ jobs:
           xcrun simctl spawn "$UDID" defaults write -g AppleLocale zh_TW
           # 固定用英文鍵盤，否則 hades 會被當成注音
           xcrun simctl spawn "$UDID" defaults write -g AppleKeyboards -array "en_US@sw=QWERTY;hw=Automatic"
+          # 不顯示滑行輸入教學，否則會蓋住鍵盤
+          xcrun simctl spawn "$UDID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
           xcrun simctl shutdown "$UDID"
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 \
             --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --operatorName ""
+          xcrun simctl ui "$UDID" appearance ${{ matrix.appearance }}
           # 等開機後的背景工作結束，錄影才會順
           sleep 45
       - name: Record
