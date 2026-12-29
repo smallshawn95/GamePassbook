@@ -1,0 +1,121 @@
+# 在雲端 Mac 的模擬器上自動操作 App，錄下畫面並截圖，用來剪輯宣傳影片。
+# 只在 promo-video 分支執行，使用示範資料，不連正式的 Firebase。
+name: Record demo
+
+on:
+  push:
+    branches: [promo-video]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: record-demo
+  cancel-in-progress: true
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+  DESTINATION: platform=iOS Simulator,name=iPhone 17,OS=27.2
+
+jobs:
+  build:
+    name: Build
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v6
+        with:
+          path: SourcePackages
+          key: spm-${{ hashFiles('**/Package.resolved') }}
+      - name: Build
+        run: |
+          set -o pipefail
+          # 接在現有的測試檔後面，不用為了錄影改 Xcode 專案
+          cat promo/PromoScenes.swift >> GamePassbookUITests/ScreenshotTests.swift
+          xcodebuild build-for-testing \
+            -project GamePassbook.xcodeproj -scheme GamePassbookScreenshots \
+            -destination "$DESTINATION" \
+            -derivedDataPath DerivedData -clonedSourcePackagesDirPath SourcePackages \
+            COMPILER_INDEX_STORE_ENABLE=NO \
+            | tee build.log | grep --line-buffered -E "error:|\*\* " || { tail -60 build.log; exit 1; }
+          tar -czf products.tar.gz -C DerivedData/Build Products
+      - uses: actions/upload-artifact@v7
+        with:
+          name: products
+          path: products.tar.gz
+          retention-days: 1
+
+  record:
+    name: Record ${{ matrix.id }}
+    needs: build
+    runs-on: xcode-27
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: a
+            tests: test01Login test02Library
+          - id: b
+            tests: test03AddFromSteam test04AIQuickAdd test10English
+          - id: c
+            tests: test05Stats test06Insight test09DarkMode
+          - id: d
+            tests: test07Leaderboard test08SteamImport
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: products
+      - name: Start simulator
+        run: |
+          mkdir -p Build && tar -xzf products.tar.gz -C Build && rm products.tar.gz
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          for runtime, devices in json.load(sys.stdin)['devices'].items():
+              if runtime.endswith('iOS-27-2'):
+                  for device in devices:
+                      if device['name'] == 'iPhone 17':
+                          print(device['udid']); sys.exit()
+          ")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array zh-Hant-TW
+          xcrun simctl spawn "$UDID" defaults write -g AppleLocale zh_TW
+          # 固定用英文鍵盤，否則 hades 會被當成注音
+          xcrun simctl spawn "$UDID" defaults write -g AppleKeyboards -array "en_US@sw=QWERTY;hw=Automatic"
+          xcrun simctl shutdown "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 \
+            --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --operatorName ""
+          # 等開機後的背景工作結束，錄影才會順
+          sleep 45
+      - name: Record
+        env:
+          TESTS: ${{ matrix.tests }}
+        run: |
+          mkdir -p /tmp/gp-promo
+          xcrun simctl io "$UDID" recordVideo --codec h264 --force /tmp/gp-promo/recording.mov 2> /tmp/recorder.log &
+          RECORDER=$!
+          for _ in $(seq 1500); do grep -q "Recording started" /tmp/recorder.log && break; sleep 0.02; done
+          python3 -c "import time; print(time.time())" > /tmp/gp-promo/recording-start.txt
+          cat /tmp/recorder.log
+          STATUS=0
+          args=()
+          for t in test00Warmup $TESTS; do args+=("-only-testing:GamePassbookUITests/PromoScenes/$t"); done
+          xcodebuild test-without-building \
+            -xctestrun Build/Products/GamePassbookScreenshots_*.xctestrun \
+            -destination "id=$UDID" -parallel-testing-enabled NO \
+            "${args[@]}" \
+            > test.log 2>&1 || STATUS=$?
+          kill -INT $RECORDER; wait $RECORDER || true
+          grep -E "error:|\*\* TEST|Test Case .*(passed|failed|skipped)" test.log || tail -60 test.log
+          ls -lR /tmp/gp-promo
+          exit $STATUS
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: demo-${{ matrix.id }}
+          path: /tmp/gp-promo
+          if-no-files-found: ignore
+          retention-days: 5
