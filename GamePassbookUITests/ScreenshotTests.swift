@@ -96,7 +96,7 @@ final class ScreenshotTests: XCTestCase {
         apple.tap()
         XCTAssertTrue(app.buttons["library.add"].waitForExistence(timeout: 10))
 
-        app.tabBars.buttons.element(boundBy: 3).tap()
+        app.openTab(.settings)
         XCTAssertTrue(app.buttons["settings.signOut"].waitForExistence(timeout: 5))
         snap(app, "settings-signed-in")
 
@@ -126,7 +126,7 @@ final class ScreenshotTests: XCTestCase {
         submit.tap()
 
         XCTAssertTrue(app.buttons["library.add"].firstMatch.waitForExistence(timeout: 15))
-        app.tabBars.buttons.element(boundBy: 3).tap()
+        app.openTab(.settings)
         XCTAssertTrue(app.buttons["settings.signOut"].waitForExistence(timeout: 5))
         snap(app, "settings-email")
     }
@@ -134,7 +134,7 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testGuestSettings() {
         let app = launch()
-        app.tabBars.buttons.element(boundBy: 3).tap()
+        app.openTab(.settings)
         let signIn = app.buttons["settings.signIn"]
         XCTAssertTrue(signIn.waitForExistence(timeout: 5))
         snap(app, "settings-guest")
@@ -173,7 +173,7 @@ final class ScreenshotTests: XCTestCase {
 
     @MainActor
     private func selectLanguage(_ name: String, in app: XCUIApplication) {
-        app.tabBars.buttons.element(boundBy: 3).tap()
+        app.openTab(.settings)
         let picker = app.buttons["settings.language"]
         for _ in 0..<3 where !(picker.exists && picker.isHittable) { app.swipeUp() }
         XCTAssertTrue(picker.waitForExistence(timeout: 5))
@@ -191,7 +191,7 @@ final class ScreenshotTests: XCTestCase {
         apple.tap()
         XCTAssertTrue(app.buttons["library.add"].waitForExistence(timeout: 10))
 
-        app.tabBars.buttons.element(boundBy: 3).tap()
+        app.openTab(.settings)
         let delete = app.buttons["settings.deleteAccount"]
         // 刪除帳號在設定頁最下方，清單是延遲建立的，要先捲過去
         for _ in 0..<4 where !delete.exists {
@@ -216,7 +216,7 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testLeaderboard() {
         let app = launchSignedIn()
-        app.tabBars.buttons.element(boundBy: 2).tap()
+        app.openTab(.leaderboard)
         XCTAssertTrue(app.buttons["metric.totalHours"].waitForExistence(timeout: 10))
         Thread.sleep(forTimeInterval: 2)
         snap(app, "leaderboard")
@@ -228,7 +228,7 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testLeaderboardGuest() {
         let app = launch()
-        app.tabBars.buttons.element(boundBy: 2).tap()
+        app.openTab(.leaderboard)
         XCTAssertTrue(app.buttons["leaderboard.signIn"].waitForExistence(timeout: 5))
         snap(app, "leaderboard-guest")
     }
@@ -236,7 +236,7 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testGroups() {
         let app = launchSignedIn()
-        app.tabBars.buttons.element(boundBy: 2).tap()
+        app.openTab(.leaderboard)
         let groupsButton = app.buttons["leaderboard.groups"]
         XCTAssertTrue(groupsButton.waitForExistence(timeout: 10))
         groupsButton.tap()
@@ -269,7 +269,7 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testReportNickname() {
         let app = launchSignedIn()
-        app.tabBars.buttons.element(boundBy: 2).tap()
+        app.openTab(.leaderboard)
         let first = app.staticTexts["BacklogKing"].firstMatch
         XCTAssertTrue(first.waitForExistence(timeout: 10))
         first.press(forDuration: 1.2)
@@ -288,7 +288,7 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testLeaderboardSettings() {
         let app = launchSignedIn()
-        app.tabBars.buttons.element(boundBy: 3).tap()
+        app.openTab(.settings)
         let toggle = app.switches["settings.showAmounts"].firstMatch
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
         snap(app, "settings-leaderboard")
@@ -311,7 +311,7 @@ final class ScreenshotTests: XCTestCase {
         // 公開金額後，金額排行就會出現自己
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
         toggle.switches.firstMatch.tap()
-        app.tabBars.buttons.element(boundBy: 2).tap()
+        app.openTab(.leaderboard)
         XCTAssertTrue(app.buttons["metric.totalSpent"].waitForExistence(timeout: 10))
         app.buttons["metric.totalSpent"].tap()
         Thread.sleep(forTimeInterval: 1.5)
@@ -321,7 +321,7 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testSteamID() {
         let app = launchSignedIn()
-        app.tabBars.buttons.element(boundBy: 3).tap()
+        app.openTab(.settings)
         let steamRow = app.buttons["settings.steam"].firstMatch
 
         /// 每個情境都重新開啟頁面，拿到空白的輸入欄位；送出用鍵盤的「前往」（輸入結尾的 \n）
@@ -379,7 +379,7 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testSteamSync() {
         let app = launchSignedIn()
-        app.tabBars.buttons.element(boundBy: 3).tap()
+        app.openTab(.settings)
         let steamRow = app.buttons["settings.steam"].firstMatch
         XCTAssertTrue(steamRow.waitForExistence(timeout: 5))
         steamRow.tap()
@@ -390,7 +390,7 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.buttons["steamID.unlink"].firstMatch.waitForExistence(timeout: 8))
 
         // 剛同步過，下拉更新會提示要等 10 分鐘
-        app.tabBars.buttons.element(boundBy: 0).tap()
+        app.openTab(.library)
         let top = app.cells.element(boundBy: 1)
         XCTAssertTrue(top.waitForExistence(timeout: 5))
         let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))
@@ -404,7 +404,7 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testSteamImport() {
         let app = launchSignedIn()
-        app.tabBars.buttons.element(boundBy: 3).tap()
+        app.openTab(.settings)
         let steamRow = app.buttons["settings.steam"].firstMatch
         XCTAssertTrue(steamRow.waitForExistence(timeout: 5))
         steamRow.tap()
@@ -467,7 +467,7 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testAIInsight() {
         let app = launch()
-        app.tabBars.buttons.element(boundBy: 1).tap()
+        app.openTab(.stats)
         let card = app.buttons["stats.aiInsight"].firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 5))
         snap(app, "ai-insight-card")
@@ -491,13 +491,13 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testOnDeviceAI() throws {
         let app = launch(["-uiTestOnDeviceAI", "YES"])
-        app.tabBars.buttons.element(boundBy: 3).tap()
+        app.openTab(.settings)
         let source = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Apple Intelligence'")).firstMatch
         try XCTSkipUnless(source.waitForExistence(timeout: 5), "這台 Mac 不能使用 Apple 裝置端模型")
         snap(app, "on-device-settings")
 
         // 消費分析
-        app.tabBars.buttons.element(boundBy: 1).tap()
+        app.openTab(.stats)
         app.buttons["stats.aiInsight"].firstMatch.tap()
         let share = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'share' OR label CONTAINS '分享'")).firstMatch
         let finished = share.waitForExistence(timeout: 40)
@@ -506,7 +506,7 @@ final class ScreenshotTests: XCTestCase {
         app.buttons["aiInsight.done"].firstMatch.tap()
 
         // 一句話新增
-        app.tabBars.buttons.element(boundBy: 0).tap()
+        app.openTab(.library)
         app.buttons["library.add"].firstMatch.tap()
         let aiEntry = app.buttons["add.ai"].firstMatch
         XCTAssertTrue(aiEntry.waitForExistence(timeout: 5))
@@ -549,7 +549,7 @@ final class ScreenshotTests: XCTestCase {
         // 重新啟動再看排行榜，比關掉搜尋列和新增畫面穩定
         app.terminate()
         let leaderboardApp = launchSignedIn(["-uiTestTips", "show"])
-        leaderboardApp.tabBars.buttons.element(boundBy: 2).tap()
+        leaderboardApp.openTab(.leaderboard)
         XCTAssertTrue(leaderboardApp.buttons["leaderboard.groups"].firstMatch.waitForExistence(timeout: 8))
         snap(leaderboardApp, "tip-leaderboard")
     }
@@ -568,11 +568,11 @@ final class ScreenshotTests: XCTestCase {
         let app = launch(["-AppleLanguages", "(en)", "-AppleLocale", "en_US"])
         XCTAssertTrue(app.buttons["library.add"].firstMatch.waitForExistence(timeout: 10))
         snap(app, "en-library")
-        app.tabBars.buttons.element(boundBy: 1).tap()
+        app.openTab(.stats)
         snap(app, "en-stats")
-        app.tabBars.buttons.element(boundBy: 3).tap()
+        app.openTab(.settings)
         snap(app, "en-settings")
-        app.tabBars.buttons.element(boundBy: 0).tap()
+        app.openTab(.library)
         app.buttons["library.add"].firstMatch.tap()
         XCTAssertTrue(app.buttons["add.ai"].firstMatch.waitForExistence(timeout: 5))
         snap(app, "en-add")
@@ -584,11 +584,11 @@ final class ScreenshotTests: XCTestCase {
         let app = launch(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"])
         XCTAssertTrue(app.buttons["library.add"].firstMatch.waitForExistence(timeout: 10))
         snap(app, "xl-library")
-        app.tabBars.buttons.element(boundBy: 1).tap()
+        app.openTab(.stats)
         snap(app, "xl-stats")
-        app.tabBars.buttons.element(boundBy: 3).tap()
+        app.openTab(.settings)
         snap(app, "xl-settings")
-        app.tabBars.buttons.element(boundBy: 0).tap()
+        app.openTab(.library)
         app.buttons["library.add"].firstMatch.tap()
         XCTAssertTrue(app.buttons["add.ai"].firstMatch.waitForExistence(timeout: 5))
         snap(app, "xl-add")
@@ -614,5 +614,24 @@ enum Screenshots {
         let directory = URL(fileURLWithPath: "/tmp/gp-shots")
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try? app.screenshot().pngRepresentation.write(to: directory.appendingPathComponent("\(name).png"))
+    }
+}
+
+extension XCUIApplication {
+    enum Tab: Int {
+        case library, stats, leaderboard, settings
+    }
+
+    /// 點分頁並確認真的切換過去。畫面剛切換完時按鈕可能還不能點，慢的機器上直接點會沒有反應。
+    @MainActor
+    func openTab(_ tab: Tab, file: StaticString = #filePath, line: UInt = #line) {
+        let button = tabBars.buttons.element(boundBy: tab.rawValue)
+        XCTAssertTrue(button.waitForExistence(timeout: 10), file: file, line: line)
+        for _ in 0..<10 {
+            if button.isSelected { return }
+            if button.isHittable { button.tap() }
+            Thread.sleep(forTimeInterval: 1)
+        }
+        XCTAssertTrue(button.isSelected, "無法切換到 \(tab) 分頁", file: file, line: line)
     }
 }

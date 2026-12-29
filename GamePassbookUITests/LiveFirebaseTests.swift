@@ -39,12 +39,12 @@ final class LiveFirebaseTests: XCTestCase {
 
         // 1. 用 Email 登入正式的 Firebase
         signIn(app, account)
-        app.tabBars.buttons.element(boundBy: 3).tap()
+        app.openTab(.settings)
         XCTAssertTrue(app.staticTexts["收藏庫已備份到雲端"].waitForExistence(timeout: 20), "設定頁應該顯示已連上 Firebase")
         // 設定頁會顯示信箱，而公開專案的截圖任何人都能下載，所以這裡不截圖
 
         // 2. 新增一款遊戲
-        app.tabBars.buttons.element(boundBy: 0).tap()
+        app.openTab(.library)
         app.buttons["library.add"].firstMatch.tap()
         let search = app.searchFields.firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 5))
@@ -78,12 +78,12 @@ final class LiveFirebaseTests: XCTestCase {
             gameCount = try await account.backend.leaderboardGameCount(login)
         }
         XCTAssertEqual(gameCount, existing.count + 1)
-        app.tabBars.buttons.element(boundBy: 2).tap()
+        app.openTab(.leaderboard)
         XCTAssertTrue(app.buttons["leaderboard.groups"].firstMatch.waitForExistence(timeout: 10))
         Screenshots.save(app, "live-2-leaderboard")
 
         // 5. 清除手機上的資料再登入，遊戲應該從雲端還原
-        app.tabBars.buttons.element(boundBy: 3).tap()
+        app.openTab(.settings)
         app.buttons["settings.signOut"].firstMatch.tap()
         let clear = app.buttons["清除本機資料並登出"].firstMatch
         XCTAssertTrue(clear.waitForExistence(timeout: 5))
