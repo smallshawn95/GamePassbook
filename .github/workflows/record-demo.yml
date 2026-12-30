@@ -1,5 +1,7 @@
 # 在雲端 Mac 的模擬器上自動操作 App，錄下畫面並截圖，用來剪輯宣傳影片。
-# 只在 promo-video 分支執行，使用示範資料，不連正式的 Firebase。
+# 只在 promo-video 分支執行，使用示範模式，不連正式的 Firebase。
+# 收藏庫來自 DEMO_LIBRARY secret，只在錄影時讀入，不會進到編譯檔和執行紀錄。
+# 錄影和截圖用 promo/recording-public-key.pem 加密後才上傳，私鑰不在 GitHub 上。
 name: Record demo
 
 on:
@@ -55,14 +57,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # 只列出要重錄的場景；其他場景在前一次執行已經錄好
-          - id: login
-            appearance: light
-            tests: test01Login
-          - id: dark
-            appearance: dark
-            tests: test09DarkMode
+          - id: a
+            tests: test01Login test02Library
+          - id: b
+            tests: test03AddFromSteam test04AIQuickAdd
+          - id: c
+            tests: test05Stats test06Insight
+          - id: d
+            tests: test07Leaderboard test10English
     steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: promo
       - uses: actions/download-artifact@v8
         with:
           name: products
@@ -89,13 +95,18 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 \
             --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --operatorName ""
-          xcrun simctl ui "$UDID" appearance ${{ matrix.appearance }}
+          xcrun simctl ui "$UDID" appearance dark
           # 等開機後的背景工作結束，錄影才會順
           sleep 45
       - name: Record
         env:
           TESTS: ${{ matrix.tests }}
+          LIBRARY: ${{ secrets.DEMO_LIBRARY }}
         run: |
+          umask 077
+          [ -n "$LIBRARY" ] || { echo "DEMO_LIBRARY is missing"; exit 1; }
+          printf %s "$LIBRARY" | base64 -d > /tmp/gp-seed.json
+          unset LIBRARY
           mkdir -p /tmp/gp-promo
           xcrun simctl io "$UDID" recordVideo --codec h264 --force /tmp/gp-promo/recording.mov 2> /tmp/recorder.log &
           RECORDER=$!
@@ -111,13 +122,22 @@ jobs:
             "${args[@]}" \
             > test.log 2>&1 || STATUS=$?
           kill -INT $RECORDER; wait $RECORDER || true
-          grep -E "error:|\*\* TEST|Test Case .*(passed|failed|skipped)" test.log || tail -60 test.log
-          ls -lR /tmp/gp-promo
+          # 紀錄是公開的，只印出每個測試有沒有通過；完整紀錄放進加密檔
+          grep -oE "Test Case .*(passed|failed|skipped)" test.log || true
+          cp test.log /tmp/gp-promo/
           exit $STATUS
+      - name: Encrypt
+        if: always()
+        run: |
+          mkdir -p out
+          openssl rand -hex 32 > /tmp/key
+          tar -czf - -C /tmp gp-promo | openssl enc -aes-256-cbc -pbkdf2 -salt -pass file:/tmp/key -out out/recording.enc
+          openssl pkeyutl -encrypt -pubin -inkey promo/recording-public-key.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/key -out out/key.enc
+          rm -rf /tmp/key /tmp/gp-promo /tmp/gp-seed.json
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: demo-${{ matrix.id }}
-          path: /tmp/gp-promo
+          path: out
           if-no-files-found: ignore
-          retention-days: 5
+          retention-days: 1

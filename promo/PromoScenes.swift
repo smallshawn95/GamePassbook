@@ -6,6 +6,19 @@ final class PromoScenes: XCTestCase {
     private var app: XCUIApplication!
     private var scene = ""
 
+    /// 收藏庫和要操作的遊戲都從執行時才有的檔案讀入，不寫在腳本裡
+    private struct Script: Decodable {
+        let detail: String, steamQuery: String, steamAppID: Int, steamName: String
+        let aiText: [String], aiAppID: Int, aiName: String
+    }
+    private struct Seed: Decodable { let scenes: Script }
+    private static let seedPath = "/tmp/gp-seed.json"
+    private lazy var script: Script = {
+        let data = FileManager.default.contents(atPath: Self.seedPath) ?? Data()
+        // swiftlint:disable:next force_try
+        return try! JSONDecoder().decode(Seed.self, from: data).scenes
+    }()
+
     override func setUp() {
         continueAfterFailure = false
     }
@@ -16,7 +29,7 @@ final class PromoScenes: XCTestCase {
     @MainActor
     func test00Warmup() {
         start("warmup")
-        for _ in 0..<3 { scroll(0.4) }
+        for _ in 0..<7 { scroll(0.55); pause(0.8) }
         pause(4)
         finish()
     }
@@ -41,11 +54,12 @@ final class PromoScenes: XCTestCase {
         start("library")
         pause(2)
         shot("02-library")
-        scroll(0.42)
-        pause(0.8)
-        scroll(-0.5)
-        pause(0.8)
-        tap(app.staticTexts["Hades"].firstMatch)
+        scroll(0.55)
+        pause(0.6)
+        let row = app.staticTexts[script.detail].firstMatch
+        for _ in 0..<5 where !(row.exists && row.frame.midY < app.frame.height * 0.8) { scroll(0.35) }
+        pause(1)
+        tap(row)
         pause(2)
         shot("03-game-detail")
         scroll(0.3)
@@ -55,15 +69,15 @@ final class PromoScenes: XCTestCase {
 
     @MainActor
     func test03AddFromSteam() {
-        start("steam")
+        start("steam", exclude: script.steamAppID)
         pause(1)
         tap(app.buttons["library.add"].firstMatch)
-        type("hades", into: app.searchFields.firstMatch)
+        type(script.steamQuery, into: app.searchFields.firstMatch)
         let search = app.buttons["add.searchSteam"].firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 15))
         pause(0.6)
         tap(search)
-        let result = app.buttons["result.1145350"].firstMatch
+        let result = app.buttons["result.\(script.steamAppID)"].firstMatch
         XCTAssertTrue(result.waitForExistence(timeout: 30))
         pause(2)
         shot("04-steam-search")
@@ -73,14 +87,14 @@ final class PromoScenes: XCTestCase {
         pause(2.5)
         shot("05-purchase-form")
         tap(save)
-        XCTAssertTrue(app.staticTexts["Hades II"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts[script.steamName].firstMatch.waitForExistence(timeout: 10))
         pause(2.5)
         finish()
     }
 
     @MainActor
     func test04AIQuickAdd() {
-        start("ai")
+        start("ai", exclude: script.aiAppID)
         pause(1)
         tap(app.buttons["library.add"].firstMatch)
         tap(app.buttons["add.ai"].firstMatch)
@@ -88,7 +102,7 @@ final class PromoScenes: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 10))
         pause(0.8)
         mark("type")
-        for part in ["昨天", "特賣", " 120 塊", "買了", "死亡", "細胞"] { field.typeText(part) }
+        for part in script.aiText { field.typeText(part) }
         mark("typed")
         pause(0.8)
         tap(app.buttons["aiAdd.parse"].firstMatch)
@@ -98,7 +112,7 @@ final class PromoScenes: XCTestCase {
         pause(2.5)
         shot("06-ai-quick-add")
         tap(save)
-        XCTAssertTrue(app.staticTexts["Dead Cells"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts[script.aiName].firstMatch.waitForExistence(timeout: 10))
         pause(2.5)
         finish()
     }
@@ -151,47 +165,6 @@ final class PromoScenes: XCTestCase {
     }
 
     @MainActor
-    func test08SteamImport() {
-        start("import", ["-uiTestSession", "signedOut"], ready: "login.apple")
-        app.buttons["login.apple"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["library.add"].firstMatch.waitForExistence(timeout: 20))
-        tap(app.tabBars.buttons.element(boundBy: 3))
-        pause(1.5)
-        shot("13-settings")
-        tap(app.buttons["settings.steam"].firstMatch)
-        type("76561198000000000\n", into: app.textFields["steamID.field"].firstMatch, chunk: 6)
-        XCTAssertTrue(app.buttons["steamID.unlink"].firstMatch.waitForExistence(timeout: 15))
-        pause(2)
-        tap(app.navigationBars.buttons.element(boundBy: 0))
-        tap(app.buttons["settings.steamImport"].firstMatch)
-        let game = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'steamImport.game.'")).firstMatch
-        XCTAssertTrue(game.waitForExistence(timeout: 15))
-        pause(1.5)
-        tap(game)
-        type("299", into: app.textFields.firstMatch, chunk: 3)
-        pause(0.8)
-        shot("14-steam-import")
-        tap(app.buttons["steamImport.import"].firstMatch)
-        XCTAssertTrue(app.buttons["steamImport.done.ok"].firstMatch.waitForExistence(timeout: 20))
-        pause(2)
-        finish()
-    }
-
-    /// 執行前由 workflow 用 simctl ui 把模擬器切成深色；測試裡切換在雲端不會生效
-    @MainActor
-    func test09DarkMode() {
-        start("dark")
-        pause(2.5)
-        shot("16-dark-library")
-        tap(app.tabBars.buttons.element(boundBy: 1))
-        pause(2.5)
-        shot("15-dark-stats")
-        scroll(0.55)
-        pause(2)
-        finish()
-    }
-
-    @MainActor
     func test10English() {
         start("english", language: "en", locale: "en_US")
         pause(2)
@@ -207,7 +180,7 @@ final class PromoScenes: XCTestCase {
     @MainActor
     private func start(
         _ name: String, _ arguments: [String] = [], ready: String = "library.add",
-        language: String = "zh-Hant", locale: String = "zh_TW"
+        language: String = "zh-Hant", locale: String = "zh_TW", exclude: Int = 0
     ) {
         scene = name
         app = XCUIApplication()
@@ -215,6 +188,7 @@ final class PromoScenes: XCTestCase {
             "-seedSampleData", "YES", "-uiTestSession", "guest",
             "-AppleLanguages", "(\(language))", "-AppleLocale", locale,
         ] + arguments
+        app.launchEnvironment = ["GP_SEED": Self.seedPath, "GP_EXCLUDE": String(exclude)]
         app.launch()
         XCTAssertTrue(app.buttons[ready].firstMatch.waitForExistence(timeout: 30))
         pause(1)

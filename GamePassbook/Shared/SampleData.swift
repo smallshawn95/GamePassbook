@@ -5,6 +5,9 @@ import SwiftData
 /// 遊戲名稱是專有名詞，不需要翻譯；類型使用 Steam 繁中商店的名稱。
 enum SampleData {
     static func games(now: Date = .now, calendar: Calendar = .current) -> [OwnedGame] {
+        #if DEBUG
+        if let games = gamesFromFile(calendar: calendar) { return games }
+        #endif
         func daysAgo(_ days: Int) -> Date { calendar.date(byAdding: .day, value: -days, to: now) ?? now }
         let cdn = "https://cdn.akamai.steamstatic.com/steam/apps"
         func game(_ appID: Int, _ name: String, _ original: Int, _ paid: Int, _ days: Int, _ hours: Double?, _ genres: [String]) -> OwnedGame {
@@ -31,6 +34,31 @@ enum SampleData {
     }
 
     #if DEBUG
+    /// 錄影用：從環境變數 GP_SEED 指定的檔案讀入收藏庫，GP_EXCLUDE 的 appID 先不放入
+    private static func gamesFromFile(calendar: Calendar) -> [OwnedGame]? {
+        struct Seed: Decodable {
+            struct Game: Decodable {
+                let appID: Int, name: String, cover: String, original: Int, paid: Int
+                let date: String, hours: Double?, genres: [String]
+            }
+            let games: [Game]
+        }
+        let environment = ProcessInfo.processInfo.environment
+        guard let path = environment["GP_SEED"] else { return nil }
+        guard let data = FileManager.default.contents(atPath: path),
+              let seed = try? JSONDecoder().decode(Seed.self, from: data) else { fatalError("GP_SEED unreadable") }
+        let excluded = Int(environment["GP_EXCLUDE"] ?? "")
+        return seed.games.filter { $0.appID != excluded }.map { game in
+            let parts = game.date.split(separator: "-").compactMap { Int($0) }
+            let day = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12)) ?? .now
+            return OwnedGame(
+                appID: game.appID, name: game.name, headerImageURL: game.cover,
+                originalPrice: game.original, genres: game.genres, purchasePrice: game.paid,
+                purchaseDate: day, playtimeHours: game.hours
+            )
+        }
+    }
+
     /// 啟動參數 `-seedSampleData YES` 且收藏庫是空的時候，放入範例資料。
     /// UI 測試（同時有 `-uiTestSession`）每次啟動都重設成範例資料，避免上一個測試新增的遊戲影響下一個測試。
     @MainActor
