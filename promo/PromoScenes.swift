@@ -9,8 +9,13 @@ final class PromoScenes: XCTestCase {
     /// 收藏庫和要操作的遊戲都從執行時才有的檔案讀入，不寫在腳本裡
     private struct Script: Decodable {
         let detail: String, steamQuery: String, steamAppID: Int, steamName: String
-        let aiText: [String], aiAppID: Int, aiName: String
+        let aiKeys: [Typing], aiAppID: Int, aiName: String
     }
+    /// 一段連續的打字：用哪個鍵盤、按哪些鍵、按完後輸入框要多出什麼字
+    private struct Typing: Decodable {
+        let keyboard: Keyboard, keys: String, text: String
+    }
+    private enum Keyboard: String, Decodable { case zhuyin, digits, english }
     private struct Seed: Decodable { let scenes: Script }
     private static let seedPath = "/tmp/gp-seed.json"
     private lazy var script: Script = {
@@ -72,7 +77,13 @@ final class PromoScenes: XCTestCase {
         start("steam", exclude: script.steamAppID)
         pause(1)
         tap(app.buttons["library.add"].firstMatch)
-        type(script.steamQuery, into: app.searchFields.firstMatch)
+        let field = app.searchFields.firstMatch
+        tap(field)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
+        pause(0.8)
+        mark("type")
+        press([Typing(keyboard: .english, keys: script.steamQuery, text: script.steamQuery)], into: field)
+        mark("typed")
         let search = app.buttons["add.searchSteam"].firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 15))
         pause(0.6)
@@ -102,7 +113,7 @@ final class PromoScenes: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 10))
         pause(0.8)
         mark("type")
-        for part in script.aiText { field.typeText(part) }
+        press(script.aiKeys, into: field)
         mark("typed")
         pause(0.8)
         tap(app.buttons["aiAdd.parse"].firstMatch)
@@ -114,6 +125,27 @@ final class PromoScenes: XCTestCase {
         tap(save)
         XCTAssertTrue(app.staticTexts[script.aiName].firstMatch.waitForExistence(timeout: 10))
         pause(2.5)
+        finish()
+    }
+
+    /// 記下各鍵盤的按鍵，按鍵找不到時用來查原因
+    @MainActor
+    func test90KeyboardProbe() {
+        start("probe")
+        tap(app.buttons["library.add"].firstMatch)
+        tap(app.buttons["add.ai"].firstMatch)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
+        pause(1)
+        dump("1-first")
+        key(["more", "123", "數字"], fallback: Self.moreKey).tap(); pause(1)
+        dump("2-more")
+        key(["more", "注音", "ㄅㄆㄇ", "ABC"], fallback: Self.moreKey).tap(); pause(1)
+        key(Self.globe, fallback: Self.globeKey).tap(); pause(1)
+        dump("3-after-globe")
+        key(Self.globe, fallback: Self.globeKey).tap(); pause(1)
+        for symbol in ["ㄊ", "ㄜ", "ˋ", "ㄇ", "ㄞ", "ˋ"] { app.keyboards.keys[symbol].firstMatch.tap() }
+        pause(1)
+        dump("4-candidates")
         finish()
     }
 
@@ -227,6 +259,87 @@ final class PromoScenes: XCTestCase {
             rest = rest.dropFirst(chunk)
         }
         mark("typed")
+    }
+
+    // MARK: - 真的按鍵盤
+
+    private static let globe = ["Next keyboard", "下一個鍵盤", "globe", "dictation-globe"]
+    private static let moreKey = CGVector(dx: 0.07, dy: 0.897)
+    private static let globeKey = CGVector(dx: 0.105, dy: 0.955)
+
+    /// 依序切到需要的鍵盤並一個鍵一個鍵按；結果和預期不同就讓測試失敗，不用程式補字
+    @MainActor
+    private func press(_ typing: [Typing], into field: XCUIElement) {
+        var expected = ""
+        for part in typing {
+            show(part.keyboard)
+            pause(0.4)
+            for character in part.keys {
+                if part.keyboard == .english, character.isUppercase {
+                    key(["shift"], fallback: CGVector(dx: 0.07, dy: 0.837)).tap()
+                }
+                let name = character == " " ? "space" : String(character)
+                let button = app.keyboards.keys.matching(NSPredicate(
+                    format: "label ==[c] %@ OR identifier ==[c] %@ OR label == %@", name, name, character == " " ? "空格" : name
+                )).firstMatch
+                if !button.exists { dump("missing-key") }
+                XCTAssertTrue(button.exists, "missing key")
+                button.tap()
+            }
+            if part.keyboard == .zhuyin {
+                pause(0.5)
+                let candidate = app.descendants(matching: .any).matching(
+                    NSPredicate(format: "label == %@ AND NOT (identifier BEGINSWITH 'aiAdd')", part.text)
+                ).firstMatch
+                if !candidate.waitForExistence(timeout: 5) { dump("missing-candidate") }
+                XCTAssertTrue(candidate.exists, "missing candidate")
+                candidate.tap()
+            }
+            pause(0.3)
+            expected += part.text
+            let value = (field.value as? String ?? "").replacingOccurrences(of: "\u{200B}", with: "")
+            if value.lowercased() != expected.lowercased() { dump("mismatch") }
+            XCTAssertEqual(value.lowercased(), expected.lowercased())
+        }
+    }
+
+    @MainActor
+    private func show(_ keyboard: Keyboard) {
+        let keys = app.keyboards.keys
+        func current() -> Keyboard {
+            if keys["ㄅ"].exists { return .zhuyin }
+            return keys["1"].exists ? .digits : .english
+        }
+        for _ in 0..<4 where current() != keyboard {
+            // 數字和文字之間按左下角的切換鍵，注音和英文之間按地球鍵
+            if keyboard == .digits || current() == .digits {
+                key(["more"], fallback: Self.moreKey).tap()
+            } else {
+                key(Self.globe, fallback: Self.globeKey).tap()
+            }
+            pause(0.7)
+        }
+        if current() != keyboard { dump("wrong-keyboard") }
+        XCTAssertEqual(current(), keyboard)
+    }
+
+    /// 用名稱找鍵盤上的按鍵，找不到就用位置
+    @MainActor
+    private func key(_ names: [String], fallback: CGVector) -> XCUICoordinate {
+        let match = app.keyboards.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier IN %@ OR label IN %@", names, names)).firstMatch
+        return match.exists
+            ? match.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            : app.coordinate(withNormalizedOffset: fallback)
+    }
+
+    /// 畫面結構和截圖只寫進加密檔
+    @MainActor
+    private func dump(_ name: String) {
+        shot("debug-\(name)")
+        try? app.debugDescription.write(
+            to: Self.directory.appendingPathComponent("\(scene)-\(name).txt"), atomically: true, encoding: .utf8
+        )
     }
 
     /// 正數往下捲、負數往上捲，單位是螢幕高度的比例

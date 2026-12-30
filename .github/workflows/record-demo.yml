@@ -57,14 +57,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - id: a
-            tests: test01Login test02Library
-          - id: b
-            tests: test03AddFromSteam test04AIQuickAdd
-          - id: c
-            tests: test05Stats test06Insight
-          - id: d
-            tests: test07Leaderboard test10English
+          # 只列出要重錄的場景
+          - id: steam
+            tests: test03AddFromSteam
+          - id: ai
+            tests: test04AIQuickAdd
+          - id: probe
+            tests: test90KeyboardProbe
     steps:
       - uses: actions/checkout@v7
         with:
@@ -87,8 +86,10 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array zh-Hant-TW
           xcrun simctl spawn "$UDID" defaults write -g AppleLocale zh_TW
-          # 固定用英文鍵盤，否則 hades 會被當成注音
-          xcrun simctl spawn "$UDID" defaults write -g AppleKeyboards -array "en_US@sw=QWERTY;hw=Automatic"
+          # 注音和英文兩個鍵盤，用地球鍵切換；Expanded 讓系統不再自動加入其他鍵盤
+          xcrun simctl spawn "$UDID" defaults write -g AppleKeyboards -array \
+            "zh_Hant-Zhuyin@sw=Zhuyin;hw=Automatic" "en_US@sw=QWERTY;hw=Automatic"
+          xcrun simctl spawn "$UDID" defaults write -g AppleKeyboardsExpanded -int 1
           # 不顯示滑行輸入教學，否則會蓋住鍵盤
           xcrun simctl spawn "$UDID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
           xcrun simctl shutdown "$UDID"
