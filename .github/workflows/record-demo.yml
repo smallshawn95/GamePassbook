@@ -58,12 +58,8 @@ jobs:
       matrix:
         include:
           # 只列出要重錄的場景
-          - id: steam
-            tests: test03AddFromSteam
           - id: ai
             tests: test04AIQuickAdd
-          - id: probe
-            tests: test90KeyboardProbe
     steps:
       - uses: actions/checkout@v7
         with:

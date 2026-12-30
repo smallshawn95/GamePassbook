@@ -275,10 +275,12 @@ final class PromoScenes: XCTestCase {
             show(part.keyboard)
             pause(0.4)
             for character in part.keys {
-                if part.keyboard == .english, character.isUppercase {
+                let shift = app.keyboards.buttons["shift"].firstMatch
+                if part.keyboard == .english, character.isUppercase, !shift.isSelected {
                     key(["shift"], fallback: CGVector(dx: 0.07, dy: 0.837)).tap()
                 }
-                let name = character == " " ? "space" : String(character)
+                // 三聲鍵在系統裡的名稱不是「ˇ」
+                let name = [" ": "space", "ˇ": "三聲、"][character] ?? String(character)
                 let button = app.keyboards.keys.matching(NSPredicate(
                     format: "label ==[c] %@ OR identifier ==[c] %@ OR label == %@", name, name, character == " " ? "空格" : name
                 )).firstMatch
