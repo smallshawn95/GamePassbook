@@ -346,6 +346,7 @@ App Check 確認呼叫 Firebase 的確實是你的 App，避免 Gemini 額度被
 > **注意**：
 > - 每個模擬器、每次重新安裝 App 都會產生新的 token，換裝置時要再登記一次。
 > - Debug token 等於通行證，不要貼在公開的地方。
+> - GitHub 的雲端測試用另一組 debug token，存在 Secrets 的 `FIREBASE_APP_CHECK_DEBUG_TOKEN`。用 `firebase appcheck:debugtokens:create --no-save-local` 建立，沒有設定時 Live Gemini 測試會略過。
 
 ### 8.3 開啟強制執行（Enforcement）
 

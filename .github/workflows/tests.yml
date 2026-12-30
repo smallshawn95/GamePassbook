@@ -1,7 +1,8 @@
 # 完整測試：iOS 單元測試、UI 測試、Firestore 安全規則、Cloudflare Worker。
 #
 # 用 GitHub 的雲端 Mac 執行。單元測試和 UI 測試一律使用示範資料；
-# 只有 Live Firebase 這組會登入正式的 Firebase，需要在 GitHub 設定測試帳號（見 docs/SETUP.md）。
+# 只有 Live Firebase（登入和雲端資料）和 Live Gemini（AI）會連到正式服務，
+# 需要在 GitHub 設定測試帳號和 App Check debug token（見 docs/SETUP.md）。
 # UI 測試的截圖可以在執行結果頁面最下方的 Artifacts 下載。
 name: Tests
 
@@ -117,7 +118,7 @@ jobs:
           args=()
           for t in $TESTS; do args+=("-only-testing:GamePassbookUITests/ScreenshotTests/$t"); done
           for t in $SKIP; do args+=("-skip-testing:GamePassbookUITests/ScreenshotTests/$t"); done
-          [ -n "$SKIP" ] && args+=("-skip-testing:GamePassbookUITests/LiveFirebaseTests")
+          [ -n "$SKIP" ] && args+=("-skip-testing:GamePassbookUITests/LiveFirebaseTests" "-skip-testing:GamePassbookUITests/LiveGeminiTests")
           # 雲端機器較慢，讀取畫面偶爾會逾時，UI 測試失敗時重跑一次
           if [ "$SCHEME" = GamePassbookScreenshots ]; then args+=(-retry-tests-on-failure -test-iterations 2); fi
           xcodebuild test-without-building \
@@ -147,26 +148,38 @@ jobs:
           retention-days: 7
 
   live:
-    name: Live Firebase
+    name: ${{ matrix.name }}
     needs: build
     # 只在 main 執行，同時只跑一個，避免兩次測試改到同一個帳號
     if: github.ref == 'refs/heads/main'
     runs-on: xcode-27
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # 分成兩台機器執行：Gemini 測試用訪客和範例資料，不能和測試帳號的資料混在一起
+        include:
+          - id: live-firebase
+            name: Live Firebase
+            class: LiveFirebaseTests
+          - id: live-gemini
+            name: Live Gemini
+            class: LiveGeminiTests
     concurrency:
-      group: live-firebase
+      group: ${{ matrix.id }}
       cancel-in-progress: false
     env:
-      TEST_RUNNER_GP_EMAIL: ${{ secrets.FIREBASE_TEST_EMAIL }}
-      TEST_RUNNER_GP_PASSWORD: ${{ secrets.FIREBASE_TEST_PASSWORD }}
+      TEST_RUNNER_GP_EMAIL: ${{ matrix.id == 'live-firebase' && secrets.FIREBASE_TEST_EMAIL || '' }}
+      TEST_RUNNER_GP_PASSWORD: ${{ matrix.id == 'live-firebase' && secrets.FIREBASE_TEST_PASSWORD || '' }}
+      TEST_RUNNER_GP_APP_CHECK_TOKEN: ${{ matrix.id == 'live-gemini' && secrets.FIREBASE_APP_CHECK_DEBUG_TOKEN || '' }}
     steps:
-      - name: Check test account
+      - name: Check secrets
         id: account
         run: |
-          if [ -n "$TEST_RUNNER_GP_EMAIL" ] && [ -n "$TEST_RUNNER_GP_PASSWORD" ]; then
+          if [ -n "$TEST_RUNNER_GP_APP_CHECK_TOKEN" ] || { [ -n "$TEST_RUNNER_GP_EMAIL" ] && [ -n "$TEST_RUNNER_GP_PASSWORD" ]; }; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::Skipped: add the FIREBASE_TEST_EMAIL and FIREBASE_TEST_PASSWORD secrets to run this test."
+            echo "::warning::Skipped: add the secrets listed in docs/SETUP.md to run this test."
           fi
       - uses: actions/checkout@v7
         if: steps.account.outputs.ready
@@ -204,7 +217,7 @@ jobs:
           xcodebuild test-without-building \
             -xctestrun Build/Products/GamePassbookScreenshots_*.xctestrun \
             -destination "id=$UDID" -parallel-testing-enabled NO \
-            -only-testing:GamePassbookUITests/LiveFirebaseTests \
+            -only-testing:GamePassbookUITests/${{ matrix.class }} \
             2>&1 | grep --line-buffered -E "error:|\*\* TEST|Test Case .*(passed|failed|skipped)|Executed [0-9]+ test" | tee summary.txt
           grep -E "Executed|\*\* TEST" summary.txt | sort -u >> "$GITHUB_STEP_SUMMARY"
           # 略過不算通過
@@ -212,7 +225,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always() && steps.account.outputs.ready
         with:
-          name: live-firebase
+          name: ${{ matrix.id }}
           path: /tmp/gp-shots
           if-no-files-found: ignore
           retention-days: 14
