@@ -1,5 +1,7 @@
-# macOS
+# macOS、Windows
 .DS_Store
+Thumbs.db
+desktop.ini
 
 # Xcode
 xcuserdata/
@@ -10,30 +12,54 @@ build/
 *.ipa
 *.dSYM.zip
 *.dSYM
+*.xcresult
+*.xctestrun
 
 # Swift Package Manager
 .build/
 .swiftpm/
+SourcePackages/
 
 # 私密設定（不能進 git）
 # Configs/GoogleService-Info.plist 是刻意公開的：它只是專案識別資料，不是密碼，
 # 資料由 firestore.rules 保護（說明見 docs/SETUP.md）
 Configs/Secrets.xcconfig
 Secrets.xcconfig
+.env
+.env.*
+!.env.example
+
+# 憑證和私鑰
+*.p8
+*.p12
+*.pem
+*.cer
+*.mobileprovision
 
 # Cloudflare Worker
 worker/.dev.vars
+worker/.dev.vars.*
+!worker/.dev.vars.example
 worker/node_modules/
 worker/.wrangler/
 
 # 編輯器
 .vscode/
 .idea/
+.claude/settings.local.json
 
 # UI 測試截圖
 .screenshots/
 
 # Firestore 規則測試
 firestore-tests/node_modules/
-firebase-debug.log
-firestore-debug.log
+.firebase/
+
+# 紀錄檔（包含 firebase-debug.log、firestore-debug.log）
+*.log
+
+# 宣傳影片和截圖含有個人的 Steam 購買紀錄，只留在本機
+/promo/
+
+# 開發用的個人筆記
+/開發Prompt.md
